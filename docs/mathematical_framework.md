@@ -122,3 +122,43 @@ $$\text{OR}_{sr} = \frac{|\mathcal{E}_{sr}|}{|\mathcal{E}| \cdot p^{\text{rand}}
 2. **Optical/segmentation spillover:** High $Q$ confined strictly to touching distances ($d \le 12\,\mu\text{m}$) that vanishes at $12 < d \le 30\,\mu\text{m}$ may reflect transcript bleed from adjacent cells.
 3. **Single-sample vs biological replicates:** Cells within one tissue section are spatially autocorrelated and are **not** independent replicates. Population-level claims require patient/tumour-level aggregation (as in PDAC `13 tumours / 16 sections`).
 4. **Denominator suppression:** When $M^{\text{exact}}_{sr}$ is small relative to the global mean, $Q_{sr} = E_{sr}/M^{\text{exact}}_{sr}$ can be large and statistically significant under `global_label` even when $E_{sr}$ itself is below null expectation ($z_E < 0$). Evaluating $Q_{sr}$ under `within_type_expr` and `within_type_tile_expr` eliminates this denominator artifact.
+
+---
+
+## 6. Downstream Response Verification, Decoy Audit, and Evidence Ledger (Cycle 2 — AAAI 2027 Integration)
+
+Implemented in [`experiments/matched_ccc_baseline/evidence_gate.py`](../experiments/matched_ccc_baseline/evidence_gate.py) and [`experiments/matched_ccc_baseline/decoy_audit.py`](../experiments/matched_ccc_baseline/decoy_audit.py) (10/10 unit tests passing), incorporating methods from the repository's three submitted AAAI 2027 manuscripts (`Phantom Claims`, `Passing the Null Is Not Enough`, `AAAI Bridge 2027`).
+
+### 6.1 Receiver Exposure & Nested Conditioning Covariates
+For each receiver cell $i \in \mathcal{C}_r$ and signaling radius $r = 30\,\mu\text{m}$:
+
+$$E_i^{(A)} = \sum_{\substack{j \in \mathcal{C}_s \\ 0 < d_{ij} \le r}} x_{L,j} \exp\!\left(-\frac{2 d_{ij}}{r}\right), \qquad N_{A,i} = |\{j \in \mathcal{C}_s : 0 < d_{ij} \le r\}|, \qquad D_i = |\{j \ne i : 0 < d_{ij} \le r\}|,$$
+
+plus competing-sender exposure $E_i^{(-A)} = \sum_{j \notin \mathcal{C}_s,\, 0 < d_{ij} \le r} x_{L,j} e^{-2 d_{ij}/r}$ and $\log(1 + \ell_i)$ where $\ell_i$ is total transcript count. Library-size normalized expression follows $x = \log(1 + c\,\bar{\ell}/\ell)$.
+
+The within-tile exposure–response statistic centers $E^{(A)}$, the mean $z$-scored target readout $Y$ (excluding $L$, $R$, and sender-type marker genes), and covariate matrix $C$ within square tiles ($200\,\mu\text{m}$ on Breast 2-FOV; $250\,\mu\text{m}$ default on full sections), projects orthogonal to $C$ via SVD, and evaluates the partial Pearson $\rho$ under a within-tile permutation null (add-one $p_{+1}$). Five nested specifications are tracked:
+1. `unadj`: tile-centered, no covariates.
+2. `dens_lib`: adds local density $D_i$ and $\log(1 + \ell_i)$.
+3. `sender_count` (*Adjusted Level 4*): adds $N_{A,i}$ to break collinearity between summed ligand exposure and nearby sender count.
+4. `full_cond`: adds competing-sender exposure $E_i^{(-A)}$ to address misattribution across co-localized sender types.
+5. `full_raw_robust`: additionally requires survival on unnormalized `log1p(counts)` to guard against library-size/density artifacts.
+
+### 6.2 Spatial Autocorrelation, Effective Blocks, Power, and Specificity
+Within each tile/block $b$ with $\ge 10$ receivers, partial correlation $r_b$ is transformed to Fisher's $z_b = \operatorname{arctanh}(\operatorname{clip}(r_b, -0.999, 0.999))$. Rook-neighbor Moran's $I$ adjusts the effective block count:
+
+$$I = \frac{n \sum_{(u,v)} d_u d_v}{W \sum_u d_u^2}, \qquad n_{\text{eff}} = \begin{cases} \max\!\left(2,\; n \frac{1 - I}{1 + I}\right), & I > 0.2, \\ n, & \text{otherwise}. \end{cases}$$
+
+The 80%-power minimum detectable effect is $\text{MDE}_z = (t_{1-\alpha^*/2,\nu} + t_{0.80,\nu})\,\text{SE}_z$ with $\nu = \max(1, n_{\text{eff}} - 1)$. Non-target specificity compares $|z_{b,\text{target}}| - |z_{b,\text{ref}}|$ across blocks against receiver-enriched non-target genes (one-sided 95% lower CI $> 0$).
+
+### 6.3 Base-Rate Law & Binding Reporting Ceiling
+For a candidate list with true-claim prevalence $\pi$, true-pass rate $\tau$, and false-pass rate $\varphi$:
+
+$$\text{PR}^+ = \frac{(1 - \pi)\varphi}{\pi\tau + (1 - \pi)\varphi}.$$
+
+Every claim receives an explicit `E1`–`E4` status (`supported`, `not_supported`, `underpowered`, or `untestable` when $< 3$ curated targets are measured—abstention, never refutation) and a binding reporting ceiling:
+
+$$\lambda(c) = \max\!\Big(\{b(c)\} \cup \{\text{lev}(e) : e \in \mathcal{R}(c),\; \text{lev}(e) \in \{2, 3, 4\},\; \text{stat}(e) = \text{supported}\}\Big) \in \{0,1,2,3,4\}.$$
+
+### 6.4 Six-Class Real-Tissue Decoy Audit
+Construct validity is evaluated by planting known controls directly into real integer counts: `ligand_plant`, `half_ligand_plant` (exact binomial split $L_{\text{drive}} + L_{\text{obs}} = L_{\text{counts}}$), `count_only_decoy` ($N_{A,i}$ only), `regional_field_decoy` (150 µm Gaussian KDE), `carry_over_decoy` ($\text{Poisson}(\alpha \sum c_{\text{target},j})$ spillover), and `shifted_sender_null` (150–400 µm wrapped shift).
+

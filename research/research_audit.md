@@ -80,3 +80,43 @@ Artifacts: [`results/benchmark_summary.csv`](../results/benchmark_summary.csv), 
   - `scGPT`: `274/280` (`97.86%`) direct overlap; prior baseline **negative** (silhouette `0.1359` vs PCA `0.1476`; GraphSAGE link-pred AUC `0.7011` vs PCA `0.9786`).
   - `CellGemma`: **INCOMPATIBLE directly** (`1.41%` of `19,881` vocab; `4.6%` median fill of `1,000` prompt slots; no `ExpressionDecoder`; local 8 GB VRAM insufficient for `bfloat16` ~15–16 GB). See [`experiments/cellgemma/compatibility_matrix.md`](../experiments/cellgemma/compatibility_matrix.md).
   - `Arc State` / `Arc Stack`: Audited specs, licenses (`CC BY-NC-SA 4.0` / non-commercial weights), and VRAM requirements. See [`experiments/arc_models/compatibility_matrix.md`](../experiments/arc_models/compatibility_matrix.md).
+
+---
+
+## 6. Cycle 2 Key Results — AAAI 2027 Verification Gate, Decoy Audit & Evidence Ledger Integration
+
+Modules: [`evidence_gate.py`](../experiments/matched_ccc_baseline/evidence_gate.py), [`decoy_audit.py`](../experiments/matched_ccc_baseline/decoy_audit.py), [`run_aaai_audit.py`](../experiments/matched_ccc_baseline/run_aaai_audit.py) (`10/10` unit tests passing in [`test_evidence_gate_and_decoys.py`](../experiments/matched_ccc_baseline/test_evidence_gate_and_decoys.py)).
+
+Raw integer counts from `data/raw/10x_xenium_breast/cell_feature_matrix.h5` aligned identically to `xenium_breast_baseline.h5ad` (`7,163 × 280`, exact integers, `sum == n_counts`).
+
+### 6.1 Library-Size vs Local-Density Confound (`r = 30 µm`)
+Artifact: [`aaai_library_density_confound.csv`](../experiments/matched_ccc_baseline/outputs/aaai_library_density_confound.csv)
+- `epithelial` (`n = 5,355`): Spearman `ρ = -0.203`, `p = 5.31e-51`
+- `endothelial` (`n = 49`): `ρ = -0.360`, `p = 0.011`
+- `immune` (`n = 361`): `ρ = -0.126`, `p = 0.017`
+- `fibroblast` (`n = 1,398`): `ρ = -0.029`, `p = 0.274` (n.s.)
+- Confirms cell-type-specific library-size/density coupling inside Breast Xenium 2-FOV (*Phantom Claims* Fig. 12 pattern).
+
+### 6.2 Real-Tissue `E1–E4` Evidence Ledger & Binding Ceiling `λ(c)` (8 Focal Axes, `tile = 200 µm`, `r = 30 µm`, `1,000` perms)
+Artifact: [`aaai_real_breast_evidence_ledger.csv`](../experiments/matched_ccc_baseline/outputs/aaai_real_breast_evidence_ledger.csv)
+- **`0/8` focal axes reach `E4 = supported` (`λ = 4`).**
+- `CXCL12→CXCR4 (fib→imm)`: `E1=True, E2=supported, E3=not_supported, E4=not_supported` (**`λ = 2`**); `corr(exposure, sender_count) = 0.860`; `e4_unadj ρ = +0.023 (p = 0.353)`, `e4_sender_count ρ = -0.041 (p = 0.774)`, `e4_full_cond ρ = -0.046 (p = 0.792)`, `e4_raw_sender_count ρ = -0.033 (p = 0.721)`, Moran's `I = -0.314`, `n_eff = 12.0`, `MDE_z = 0.218` (underpowered for `z_ref ~ 0.066`!).
+- `CXCL12→CXCR4 (epi→fib)` & `(fib→fib)`: **`λ = 3`** via `E3` (`Q > 1` surviving `wtt100`, though `epi→fib` exhibits spillover bleed in Cycle 1), `E4 = not_supported` (fail all 5 checks: `sender_count`, `competing_sender`, `raw_count`, `split_half`, `nontarget_specificity`).
+- `CXCL12→CXCR4 (epi→imm)`: **`λ = 1`** (`E2`, `E3`, `E4` all `not_supported`).
+- `PTN→SDC4 (fib→epi, epi→fib)`, `CD86→CTLA4 (imm→imm)`, `CD274→PDCD1 (epi→imm)`: properly marked **`E4 = untestable`** (`0 < 3` curated panel targets — abstention, never false rejection).
+
+### 6.3 Six-Class Real-Tissue Decoy Audit (`fibroblast → immune`, `CXCL12–CXCR4`, `30` reps/class, `FC = 2.0`, `200` perms)
+Artifacts: [`aaai_decoy_audit_summary.csv`](../experiments/matched_ccc_baseline/outputs/aaai_decoy_audit_summary.csv), [`aaai_base_rate_pr_plus.csv`](../experiments/matched_ccc_baseline/outputs/aaai_base_rate_pr_plus.csv)
+
+| Claim Class | `unadj` | `+ dens & log-lib` | `+ sender count (Adj. L4)` | `+ competing sender` | `+ raw-count robust` |
+|---|---:|---:|---:|---:|---:|
+| `ligand_plant` (should pass) | 1.000 | 1.000 | **1.000** | **1.000** | **0.967** |
+| `half_ligand_plant` (should pass) | 1.000 | 1.000 | **0.700** | **0.667** | **0.567** |
+| `count_only_decoy` (should reject) | **1.000** | **1.000** | **0.100** | **0.100** | **0.033** |
+| `carry_over_decoy` (should reject) | **0.967** | **0.967** | **0.133** | **0.133** | **0.133** |
+| `regional_field_decoy` (should reject) | **0.700** | **0.600** | **0.267** | **0.200** | **0.133** |
+| `shifted_sender_null` (should reject) | 0.100 | 0.100 | 0.067 | 0.100 | 0.067 |
+
+- **Base-rate law (`PR+`, count-only decoys):** Even for `pass_full_raw_robust` (`τ = 0.967, φ = 0.033`), `PR+` is **`0.487`** at `π = 0.035`, `0.237` at `π = 0.10`, `0.094` at `π = 0.25`, and `0.033` at `π = 0.50`.
+- **Caveat:** `FC = 2.0` is stronger than real-tissue effect sizes (`|z| ~ 0.05–0.12`), so planted retention here is an upper-bound construct-validity check, not expected real-tissue power.
+
