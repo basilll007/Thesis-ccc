@@ -1,0 +1,71 @@
+{
+  "dataset": "data\\processed\\xenium_breast_baseline.h5ad",
+  "n_cells": 7163,
+  "n_genes": 280,
+  "n_edges_6nn": 42978,
+  "n_edges_15um": 40618,
+  "reproduction_6nn_vs_phase1_and_edge_null": {
+    "n_rows_matched": 22,
+    "max_abs_diff_comp_obs": 4.440892098500626e-16,
+    "max_abs_diff_comp_z": 3.552713678800501e-14,
+    "max_abs_diff_comp_p_plus1": 7.19910242530375e-17,
+    "max_abs_diff_matched_legacy_obs": 1.7763568394002505e-15,
+    "max_abs_diff_matched_legacy_z": 3.907985046680551e-14,
+    "max_abs_diff_edge_obs": 1.4210854715202004e-14,
+    "max_abs_diff_edge_z": 6.750155989720952e-14,
+    "max_abs_diff_edge_p_legacy": 0.0,
+    "max_abs_diff_ratio_obs": 1.9984014443252818e-15,
+    "max_abs_diff_ratio_z": 1.1546319456101628e-13,
+    "max_abs_diff_vs_spatial_edge_null_obs": 7.105427357601002e-15,
+    "max_abs_diff_vs_spatial_edge_null_z": 3.552713678800501e-14
+  },
+  "reproduction_6nn_pass_1e_8": true,
+  "reproduction_15um_4axes": [
+    {
+      "axis": "CXCL12 -> CXCR4",
+      "n_edges": 560,
+      "obs_score": 14.94964434013171,
+      "z_recomputed": 36.20397205902039,
+      "z_reported": 36.2,
+      "p_legacy_recomputed": 0.0,
+      "p_legacy_reported": 0.0,
+      "p_plus1": 0.004975124378109453,
+      "exact_match_rounded": true
+    },
+    {
+      "axis": "PTN -> SDC4",
+      "n_edges": 2264,
+      "obs_score": 3.579943538422444,
+      "z_recomputed": -1.3558944233526182,
+      "z_reported": -1.36,
+      "p_legacy_recomputed": 0.92,
+      "p_legacy_reported": 0.92,
+      "p_plus1": 0.9203980099502488,
+      "exact_match_rounded": true
+    },
+    {
+      "axis": "CD86 -> CTLA4",
+      "n_edges": 602,
+      "obs_score": 0.19074954680604303,
+      "z_recomputed": 3.5565912319506254,
+      "z_reported": 3.56,
+      "p_legacy_recomputed": 0.035,
+      "p_legacy_reported": 0.035,
+      "p_plus1": 0.03980099502487562,
+      "exact_match_rounded": true
+    },
+    {
+      "axis": "CD274 -> PDCD1",
+      "n_edges": 325,
+      "obs_score": 0.0,
+      "z_recomputed": 0.0,
+      "z_reported": 0.0,
+      "p_legacy_recomputed": 1.0,
+      "p_legacy_reported": 1.0,
+      "p_plus1": 1.0,
+      "exact_match_rounded": true
+    }
+  ],
+  "reproduction_15um_all_exact_match": true,
+  "runtime_sec": 0.76
+}

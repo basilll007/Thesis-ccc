@@ -1,0 +1,4 @@
+setting,n_interactions,n_evaluated,n_glob_comp_sig,n_glob_matched_exact_sig,n_glob_edge_sig,n_glob_ratio_sig,n_wt_ratio_sig,n_wt_ratio_sig_bh,n_wtt100_ratio_sig,n_wtt100_ratio_sig_bh,n_exp15_wt_ratio_sig_bh,n_blk100_ratio_sig,n_disentangled_local_beyond_zonation,n_disentangled_zonation,n_disentangled_expression_only,max_abs_self_loop_bias_pct
+6nn_marker,64,64,30,22,12,6,12,9,8,5,7,3,8,4,15,2.040816326530608
+15um_marker,64,64,30,22,14,12,8,7,6,0,5,6,6,2,15,2.040816326530608
+6nn_leiden,36,36,19,15,9,3,6,6,4,0,4,8,4,2,11,0.1577287066246205
