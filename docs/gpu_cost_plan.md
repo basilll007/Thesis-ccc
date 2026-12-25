@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|
 | **Stage 1 (Done in Cycle 1)** | Repository audit, reproduction check, matched dyadic CCC math/tests, sensitivity sweeps, panel overlap audit | Local CPU | ~2 min | \$0.00 | No |
 | **Stage 2A (Optional Local Smoke Test)** | Install `arc-state` in isolated env; test `SE-600M` embedding inference on 256-cell micro-batch (fp16/bf16, check VRAM < 6 GB) | Local RTX 5060 (8 GB) | 0.5 h | \$0.00 | No (optional) |
-| **Stage 2B (CellGemma Inference Smoke Test)** | Run `google/cellgemma-e4b` (`bfloat16`, ~15–16 GB VRAM) + official `ExpressionDecoder` on documented public perturbation example (Tahoe-100M breast cell line / K562) | **Cloud 1× RTX 4090 (24 GB)** or **A100 (40/80 GB)** | 1–2 GPU-hours | **~\$0.70–\$3.00** (on-demand ~\$0.35–\$1.50/hr) | **Yes — required** |
+| **Stage 2B (DONE locally in Cycle 3!)** | Ran `google/cellgemma-e4b` (**4-bit NF4 + CPU PLE lookup**, `nf4_ple_cpu`) + official `ExpressionDecoder` on `tahoe`/`k562` `controls_sample.json` (Exp A smoke/determinism + Exp B 7×3=21 runs + Exp C counterfactual CCC) | **Local RTX 5060 Laptop (8 GB)** (`4.20–4.34 GB` peak VRAM, `7.27–7.64 tok/s`) | ~40 min wall (incl. 12 min download) | **\$0.00** | No (completed locally) |
 | **Stage 3 (Controlled Foundation-Model Benchmark)** | Extract `Arc State SE-600M` + `Arc Stack-Large` embeddings on PDAC CosMx (16 sections) & Breast Xenium; run CellGemma + State ST + Stack perturbation benchmark on shared Tahoe-100M breast subset | **Cloud 1× A100-40GB/80GB** (or L40S-48GB) | 4–8 GPU-hours | **~\$4.00–\$16.00** | **Yes — required** |
 | **Stage 4 (Full Benchmark & External Validation)** | Only execute if Stage 2B/3 pass predefined gates (foundation model improves held-out prediction beyond PCA/XGBoost by meaningful CI-bounded margin) | Cloud 1× A100-80GB | TBD after Stage 3 | TBD after Stage 3 | **Yes — required** |
 
@@ -34,13 +34,12 @@
 1. **Free-tier Google Colab / Kaggle (T4 16 GB or L4 24 GB):**
    - `Arc State SE-600M` (~700M params) and `Arc Stack-Large` (~217M params) run comfortably on a free/low-cost T4/L4.
    - `google/cellgemma-e4b` (`bfloat16` ~15–16 GB weights) is borderline/OOM on T4 16 GB (needs KV cache + activations) → **requires ≥ 24 GB VRAM (L4/RTX 4090/A100)** or verified 4-bit/8-bit quantization (unvalidated for gene-token accuracy).
-2. **Quantization check:** Only test INT8/INT4 CellGemma after benchmarking exact `bfloat16` output fidelity on reference examples; do not treat quantized outputs as equivalent without verification.
+2. **Quantization caveat (Cycle 3 update):** Local 4-bit NF4 (`nf4_ple_cpu`) achieved 100.0% valid HGNC tokens, bit-exact greedy determinism, and biologically coherent `K562 MYC` KD signatures at \$0.00 cloud cost (`4.20–4.34 GB` peak VRAM). However, exact numeric parity vs unquantized `bfloat16` (and full `max_new_tokens=2048–8192` vs 512) has **not** yet been benchmarked on a ≥ 24 GB GPU; keep that as an explicit optional validation before claiming quantitative LFC equivalence.
 3. **Avoid fine-tuning:** Zero-shot inference and matched perturbation evaluation answer H2/H3 at <1% of fine-tuning cost.
 
 ---
 
-## 4. Approval Request Summary (Not Executed)
+## 4. Next Compute Decision (No Paid Jobs Launched)
 
-Before allocating any paid cloud GPU:
-- **Recommended first paid run:** Stage 2B — 1× RTX 4090 (24 GB) or L40S (48 GB), ~2 GPU-hours, **est. \$0.80–\$2.50**, to run CellGemma Experiment A/B/C on a valid whole-transcriptome breast-cancer perturbation subset (Tahoe-100M) with official `ExpressionDecoder`.
-- **Fallback if budget is \$0:** Proceed with CPU/local-GPU `Arc State`/`Stack` compatibility check, external spatial validation on public multi-patient breast Xenium/CosMx datasets, and `CellPhoneDB`/`CellChat`/`LIANA+`/`COMMOT` matched-resource benchmarking.
+- **Stage 2B is COMPLETE locally (\$0.00).** The next highest-value \$0.00 GPU step is **Stage 2A**: run `Arc State SE-600M` (~700M params) and `Arc Stack-Large` (~217M params) locally on the RTX 5060 (both ungated and fit comfortably in fp16/bf16 inside 8 GB VRAM) to evaluate H2 on identical patient-grouped CV splits.
+- **Optional future paid check (only if needed for final PLOS revision):** 1× RTX 4090 / L40S (~1 GPU-hour, **est. \$0.40–\$1.50**) to verify 4-bit NF4 vs unquantized `bfloat16` CellGemma fidelity at `max_new_tokens=2048`.

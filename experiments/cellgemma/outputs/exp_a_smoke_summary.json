@@ -1,0 +1,509 @@
+{
+  "experiment": "Phase 2 Experiment A - Local RTX 5060 CellGemma Smoke Test",
+  "evidence_status": "MODEL_PREDICTION_SMOKE_TEST",
+  "total_wall_seconds": 949.57,
+  "load_telemetry": {
+    "model_id": "google/cellgemma-e4b",
+    "strategy_used": "nf4_all_embed_cpu",
+    "cpu_bridged_modules": [
+      "embed_tokens_per_layer",
+      "embed_tokens"
+    ],
+    "load_smoke_check": {
+      "smoke_tokens": 4,
+      "smoke_seconds": 1.86,
+      "vram_allocated_mb": 2052.0
+    },
+    "prior_strategy_errors": [
+      {
+        "strategy": "nf4_ple_cpu",
+        "error": "RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!"
+      }
+    ],
+    "load_seconds": 37.21,
+    "vram_allocated_mb": 2060.6,
+    "vram_reserved_mb": 3554.7,
+    "vram_peak_load_mb": 3506.8,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "device_map_summary": {
+      "module_counts_by_device": {
+        "cpu": 3,
+        "0": 45
+      },
+      "embedding_placements": {
+        "model.embed_tokens_per_layer": "cpu",
+        "model.embed_tokens": "cpu"
+      },
+      "n_mapped_entries": 48
+    },
+    "torch_version": "2.11.0+cu128"
+  },
+  "selected_max_new_tokens": 512,
+  "calibration_probe": {
+    "seed": 42,
+    "do_sample": false,
+    "temperature": 0.0,
+    "max_new_tokens": 512,
+    "prompt_tokens": 4128,
+    "generated_tokens": 512,
+    "hit_eos": false,
+    "truncated": true,
+    "wall_seconds": 152.38,
+    "tokens_per_sec": 3.36,
+    "peak_vram_mb": 3744.3,
+    "parse_stats": {
+      "n_whitespace_tokens": 256,
+      "n_signed_tokens": 256,
+      "n_valid_signed_raw": 256,
+      "valid_token_fraction": 1.0,
+      "n_up_valid_unique": 127,
+      "n_down_valid_unique": 125,
+      "n_duplicates_dropped": 4
+    },
+    "text_preview": "+HSP90B1 -MDM2 +HSPA5 -SMAD3 +PDIA4 -PTPRJ +CALR -CA12 +H1-0 -FNDC3B +H3-3B -GRB10 +MYH9 -SOD2 +AREG -GBE1 +HSP90AA1 -NDRG1 +ARL6IP1 -SPTBN1 +JPT1 -PTK2 +CALM1 -NRIP1 +CALM2 -USP34 +PABPC1 -KANSL1 +ALDOA -AKT3 +RPS5 -ITSN2 +SAT1 -PARD3 +DHRS2 -SLC41A2 +MLEC -PDE4D +NOLC1 -STRN3 +ACTG1 -USP3 +RPL35 -FMNL2 +MKI67 -NPEPPS +RRM2 -TRPM7 +TOP2A -CHD2 +ZSWIM6 -MET +PRKDC -ITGB1 +CRISPLD2 -CD44 +EEF2 -RIC"
+  },
+  "determinism_check_panobinostat_greedy": {
+    "exact_text_match": true,
+    "max_abs_lfc_diff": 0.0,
+    "run1_stats": {
+      "seed": 42,
+      "do_sample": false,
+      "temperature": 0.0,
+      "max_new_tokens": 512,
+      "prompt_tokens": 4128,
+      "generated_tokens": 512,
+      "hit_eos": false,
+      "truncated": true,
+      "wall_seconds": 146.78,
+      "tokens_per_sec": 3.49,
+      "peak_vram_mb": 3744.3
+    },
+    "run2_stats": {
+      "seed": 42,
+      "do_sample": false,
+      "temperature": 0.0,
+      "max_new_tokens": 512,
+      "prompt_tokens": 4128,
+      "generated_tokens": 512,
+      "hit_eos": false,
+      "truncated": true,
+      "wall_seconds": 146.65,
+      "tokens_per_sec": 3.49,
+      "peak_vram_mb": 3744.3
+    },
+    "run1_parse": {
+      "n_whitespace_tokens": 256,
+      "n_signed_tokens": 256,
+      "n_valid_signed_raw": 256,
+      "valid_token_fraction": 1.0,
+      "n_up_valid_unique": 127,
+      "n_down_valid_unique": 125,
+      "n_duplicates_dropped": 4
+    },
+    "top_degs_run1": {
+      "top_up_lfc": [
+        {
+          "gene": "MYH9",
+          "lfc": 0.3342,
+          "residual": 0.1922
+        },
+        {
+          "gene": "HSP90AA1",
+          "lfc": 0.2585,
+          "residual": 0.1769
+        },
+        {
+          "gene": "HSP90AB1",
+          "lfc": 0.2479,
+          "residual": 0.1092
+        },
+        {
+          "gene": "CALR",
+          "lfc": 0.2375,
+          "residual": 0.1902
+        },
+        {
+          "gene": "HSP90B1",
+          "lfc": 0.2353,
+          "residual": 0.2275
+        },
+        {
+          "gene": "EEF2",
+          "lfc": 0.2235,
+          "residual": 0.1127
+        },
+        {
+          "gene": "PABPC1",
+          "lfc": 0.2165,
+          "residual": 0.1882
+        },
+        {
+          "gene": "PDIA4",
+          "lfc": 0.1988,
+          "residual": 0.1833
+        },
+        {
+          "gene": "ARL6IP1",
+          "lfc": 0.1932,
+          "residual": 0.1725
+        },
+        {
+          "gene": "AREG",
+          "lfc": 0.1884,
+          "residual": 0.1645
+        },
+        {
+          "gene": "CALM2",
+          "lfc": 0.1866,
+          "residual": 0.1536
+        },
+        {
+          "gene": "H3-3B",
+          "lfc": 0.1774,
+          "residual": 0.1849
+        },
+        {
+          "gene": "H1-0",
+          "lfc": 0.1691,
+          "residual": 0.1791
+        },
+        {
+          "gene": "HSPA5",
+          "lfc": 0.1669,
+          "residual": 0.2053
+        },
+        {
+          "gene": "TPM3",
+          "lfc": 0.1642,
+          "residual": 0.08
+        }
+      ],
+      "top_down_lfc": [
+        {
+          "gene": "FNDC3B",
+          "lfc": -0.3409,
+          "residual": -0.3105
+        },
+        {
+          "gene": "MDM2",
+          "lfc": -0.2925,
+          "residual": -0.3104
+        },
+        {
+          "gene": "NDRG1",
+          "lfc": -0.2904,
+          "residual": -0.2618
+        },
+        {
+          "gene": "CA12",
+          "lfc": -0.2758,
+          "residual": -0.2675
+        },
+        {
+          "gene": "GRB10",
+          "lfc": -0.2525,
+          "residual": -0.2396
+        },
+        {
+          "gene": "PTK2",
+          "lfc": -0.2521,
+          "residual": -0.2326
+        },
+        {
+          "gene": "PTPRJ",
+          "lfc": -0.252,
+          "residual": -0.252
+        },
+        {
+          "gene": "SMAD3",
+          "lfc": -0.25,
+          "residual": -0.2868
+        },
+        {
+          "gene": "USP34",
+          "lfc": -0.2458,
+          "residual": -0.2193
+        },
+        {
+          "gene": "PDE4D",
+          "lfc": -0.2439,
+          "residual": -0.2009
+        },
+        {
+          "gene": "GBE1",
+          "lfc": -0.2407,
+          "residual": -0.237
+        },
+        {
+          "gene": "PARD3",
+          "lfc": -0.2302,
+          "residual": -0.1901
+        },
+        {
+          "gene": "SOD2",
+          "lfc": -0.2251,
+          "residual": -0.2393
+        },
+        {
+          "gene": "KANSL1",
+          "lfc": -0.2132,
+          "residual": -0.2048
+        },
+        {
+          "gene": "AKT3",
+          "lfc": -0.2107,
+          "residual": -0.1957
+        }
+      ]
+    }
+  },
+  "stochastic_check_panobinostat_temp07": {
+    "lfc_pearson_r_seed42_vs_43": 0.8817,
+    "jaccard_up_top50": 0.4286,
+    "jaccard_down_top50": 0.6129,
+    "seed42_stats": {
+      "seed": 42,
+      "do_sample": true,
+      "temperature": 0.7,
+      "max_new_tokens": 512,
+      "prompt_tokens": 4128,
+      "generated_tokens": 512,
+      "hit_eos": false,
+      "truncated": true,
+      "wall_seconds": 154.88,
+      "tokens_per_sec": 3.31,
+      "peak_vram_mb": 3744.3
+    },
+    "seed43_stats": {
+      "seed": 43,
+      "do_sample": true,
+      "temperature": 0.7,
+      "max_new_tokens": 512,
+      "prompt_tokens": 4128,
+      "generated_tokens": 512,
+      "hit_eos": false,
+      "truncated": true,
+      "wall_seconds": 154.89,
+      "tokens_per_sec": 3.31,
+      "peak_vram_mb": 3744.3
+    },
+    "seed42_parse": {
+      "n_whitespace_tokens": 256,
+      "n_signed_tokens": 256,
+      "n_valid_signed_raw": 256,
+      "valid_token_fraction": 1.0,
+      "n_up_valid_unique": 126,
+      "n_down_valid_unique": 123,
+      "n_duplicates_dropped": 7
+    },
+    "seed43_parse": {
+      "n_whitespace_tokens": 256,
+      "n_signed_tokens": 256,
+      "n_valid_signed_raw": 256,
+      "valid_token_fraction": 1.0,
+      "n_up_valid_unique": 126,
+      "n_down_valid_unique": 124,
+      "n_duplicates_dropped": 6
+    },
+    "seed42_text_preview": "+HSPA5 -MDM2 +HSP90B1 -CA12 +H1-0 -SMAD3 +SAT1 -PTPRJ +H3-3B -GBE1 +HSP90AA1 -FNDC3B +LRPPRC -NDRG1 +DHRS2 -SPTBN1 +PDIA4 -GRB10 +RPS5 -PDE4D +NOLC1 -AKT3 +PABPC1 -ITSN2 +MYH9 -SOD2 +DDX21 -NRIP1 +CALM1 -MYO1E +CALR -KANSL1 +MLEC -ITGB1 +CALM2 -PTK2 +TPM3 -WSB1 +HSP90AB1 -USP34 +RPS17 -BIRC6 +EXT1 -MET +PLEC -ARHGAP5 +PRKDC -CHD2 +ALDOA -IGFBP3 +RPL35 -DOCK5 +PSAP -ZNF292 +SMYD3 -USP9Y +EEF2 -PARD",
+    "seed43_text_preview": "+H1-0 -MDM2 +MKI67 -CA12 +RRM2 -SERPINE1 +H3-3B -FNDC3B +HSP90AA1 -SMAD3 +DHRS2 -PTPRJ +TOP2A -GBE1 +AREG -GRB10 +RPS5 -SPTBN1 +EGR1 -NDRG1 +NOLC1 -USP34 +CENPF -PTPRJ +JPT1 -SOD2 +ARL6IP1 -PTK2 +CALM2 -CBLB +ZSWIM6 -CD44 +CALM1 -NRIP1 +SPTAN1 -KANSL1 +EEF2 -KYNU +PABPC1 -USP3 +NCL -AKT3 +MYH9 -PDE4D +RPL35 -PARD3 +PLEC -ITSN2 +ACTG1 -SLC41A2 +SMC1A -FMNL2 +ALDOA -RICTOR +ACSL3 -CLINT1 +YWHAB -ARH"
+  },
+  "k562_myc_knockdown_ref": {
+    "cell_meta": {
+      "cell_id": "GGGACCTGTCATGGCC-1"
+    },
+    "stats": {
+      "seed": 42,
+      "do_sample": false,
+      "temperature": 0.0,
+      "max_new_tokens": 512,
+      "prompt_tokens": 4484,
+      "generated_tokens": 512,
+      "hit_eos": false,
+      "truncated": true,
+      "wall_seconds": 151.19,
+      "tokens_per_sec": 3.39,
+      "peak_vram_mb": 3763.9
+    },
+    "parse": {
+      "n_whitespace_tokens": 256,
+      "n_signed_tokens": 256,
+      "n_valid_signed_raw": 256,
+      "valid_token_fraction": 1.0,
+      "n_up_valid_unique": 63,
+      "n_down_valid_unique": 188,
+      "n_duplicates_dropped": 5
+    },
+    "myc_sanity_check": {
+      "ctrl_expr": 0.9823,
+      "baseline_expr": 0.8441,
+      "predicted_expr": 0.8441,
+      "predicted_lfc": -0.1382,
+      "residual_delta": 0.0,
+      "in_predicted_down": false,
+      "down_rank": null,
+      "in_predicted_up": false
+    },
+    "top_degs": {
+      "top_up_lfc": [
+        {
+          "gene": "TXNIP",
+          "lfc": 0.416,
+          "residual": 0.1137
+        },
+        {
+          "gene": "BTG1",
+          "lfc": 0.3507,
+          "residual": 0.0579
+        },
+        {
+          "gene": "ALAS2",
+          "lfc": 0.3343,
+          "residual": 0.1737
+        },
+        {
+          "gene": "HBZ",
+          "lfc": 0.3243,
+          "residual": 0.1674
+        },
+        {
+          "gene": "UQCRH",
+          "lfc": 0.318,
+          "residual": 0.3516
+        },
+        {
+          "gene": "SH3BGRL3",
+          "lfc": 0.3107,
+          "residual": 0.0775
+        },
+        {
+          "gene": "GYPB",
+          "lfc": 0.3053,
+          "residual": 0.1714
+        },
+        {
+          "gene": "RPS8",
+          "lfc": 0.2935,
+          "residual": 0.3422
+        },
+        {
+          "gene": "BLVRB",
+          "lfc": 0.2883,
+          "residual": 0.2142
+        },
+        {
+          "gene": "RPL11",
+          "lfc": 0.2877,
+          "residual": 0.3145
+        },
+        {
+          "gene": "RPL4",
+          "lfc": 0.2875,
+          "residual": 0.3221
+        },
+        {
+          "gene": "SLC25A37",
+          "lfc": 0.2869,
+          "residual": 0.1891
+        },
+        {
+          "gene": "LGALS1",
+          "lfc": 0.2587,
+          "residual": 0.0699
+        },
+        {
+          "gene": "RPS27A",
+          "lfc": 0.2358,
+          "residual": 0.2459
+        },
+        {
+          "gene": "BTG2",
+          "lfc": 0.2355,
+          "residual": 0.0337
+        }
+      ],
+      "top_down_lfc": [
+        {
+          "gene": "C1QBP",
+          "lfc": -0.6832,
+          "residual": -0.4929
+        },
+        {
+          "gene": "PAICS",
+          "lfc": -0.6808,
+          "residual": -0.527
+        },
+        {
+          "gene": "NOLC1",
+          "lfc": -0.6783,
+          "residual": -0.5163
+        },
+        {
+          "gene": "SRM",
+          "lfc": -0.6459,
+          "residual": -0.4915
+        },
+        {
+          "gene": "PHB1",
+          "lfc": -0.5916,
+          "residual": -0.4491
+        },
+        {
+          "gene": "TSR1",
+          "lfc": -0.5689,
+          "residual": -0.4678
+        },
+        {
+          "gene": "CMBL",
+          "lfc": -0.5659,
+          "residual": -0.4794
+        },
+        {
+          "gene": "DCTPP1",
+          "lfc": -0.5368,
+          "residual": -0.4217
+        },
+        {
+          "gene": "HSPD1",
+          "lfc": -0.5334,
+          "residual": -0.3136
+        },
+        {
+          "gene": "COCH",
+          "lfc": -0.5313,
+          "residual": -0.3854
+        },
+        {
+          "gene": "NCL",
+          "lfc": -0.525,
+          "residual": -0.3233
+        },
+        {
+          "gene": "VIM",
+          "lfc": -0.4718,
+          "residual": -0.5286
+        },
+        {
+          "gene": "HSPE1",
+          "lfc": -0.4683,
+          "residual": -0.2319
+        },
+        {
+          "gene": "MRPL15",
+          "lfc": -0.4635,
+          "residual": -0.4102
+        },
+        {
+          "gene": "NOP56",
+          "lfc": -0.4612,
+          "residual": -0.3215
+        }
+      ]
+    },
+    "text_preview": "+BLVRB -VIM +HBZ -PAICS +SLC25A37 -NOLC1 +GYPB -C1QBP +ALAS2 -SRM +HBG2 -CMBL +HBG1 -TSR1 +CCND3 -PHB1 +GYPC -NDUFAF2 +TXNIP -SKIC8 +CRYM -DCTPP1 +ACP5 -MRPL15 +CPXM1 -PPAT +SH3BGRL3 -COCH +LGALS1 -CCT3 +TSC22D1 -NCL +PRDX5 -HSPD1 +BTG1 -RSL1D1 +FAM210B -NOP16 +NENF -SNRPD1 +TRAPPC6A -NOP56 +CD63 -ZNF593 +MYL4 -LYAR +BTG2 -TCP1 +CARHSP1 -PHB2 +UROD -UCHL5 +SLC4A1 -PPA1 +C17ORF99 -HSPE1 +SMIM1 -NPM"
+  },
+  "tahoe_cell_0_meta": {
+    "cell_id": "95_006_105-lib_1873"
+  },
+  "predictions_csv": "F:\\Thesis\\experiments\\cellgemma\\outputs\\exp_a_predictions.csv"
+}

@@ -1,0 +1,111 @@
+{
+  "experiment": "Phase 2 Experiment C - Counterfactual CCC + AAAI Evidence Gate Propagation",
+  "evidence_status": "MODEL_BASED_COUNTERFACTUAL_HYPOTHESIS",
+  "disclaimer": "All shifts represent model-predicted intracellular expression changes propagated onto fixed Breast Xenium geometry. They are NOT experimentally measured signaling changes.",
+  "wall_seconds": 17.17,
+  "n_ccc_rows": 2240,
+  "n_ledger_comparisons": 84,
+  "n_lambda_ceiling_changes": 0,
+  "seeds_used": [
+    42,
+    43,
+    44
+  ],
+  "per_perturbation": [
+    {
+      "pert_id": "tahoe_panobinostat",
+      "n_overlap_panel_genes": 273,
+      "n_nonzero_lr_genes": 7,
+      "max_abs_lr_gene_lfc": 0.0731,
+      "max_abs_delta_M_exact_uniform": 0.13964,
+      "max_abs_delta_Q_uniform": 0.22093,
+      "max_abs_delta_Q_paracrine": 0.09653,
+      "n_cells_targeted_uniform": 5355,
+      "n_cells_pos_paracrine": 3814,
+      "mean_w_paracrine_among_target": 0.2254,
+      "rationale": "HDACi acting on epithelial/tumour compartment (paracrine gate: immune/stroma proximity)"
+    },
+    {
+      "pert_id": "tahoe_trametinib",
+      "n_overlap_panel_genes": 273,
+      "n_nonzero_lr_genes": 7,
+      "max_abs_lr_gene_lfc": 0.0263,
+      "max_abs_delta_M_exact_uniform": 0.05213,
+      "max_abs_delta_Q_uniform": 0.22093,
+      "max_abs_delta_Q_paracrine": 0.08772,
+      "n_cells_targeted_uniform": 5355,
+      "n_cells_pos_paracrine": 3604,
+      "mean_w_paracrine_among_target": 0.2206,
+      "rationale": "MEKi acting on epithelial/tumour compartment (paracrine gate: fibroblast proximity)"
+    },
+    {
+      "pert_id": "tahoe_palbociclib",
+      "n_overlap_panel_genes": 273,
+      "n_nonzero_lr_genes": 7,
+      "max_abs_lr_gene_lfc": 0.0263,
+      "max_abs_delta_M_exact_uniform": 0.05213,
+      "max_abs_delta_Q_uniform": 0.22093,
+      "max_abs_delta_Q_paracrine": 0.09653,
+      "n_cells_targeted_uniform": 5355,
+      "n_cells_pos_paracrine": 3814,
+      "mean_w_paracrine_among_target": 0.2254,
+      "rationale": "CDK4/6i acting on epithelial/tumour compartment (paracrine gate: TME proximity)"
+    },
+    {
+      "pert_id": "tahoe_ifng_zeroshot",
+      "n_overlap_panel_genes": 273,
+      "n_nonzero_lr_genes": 7,
+      "max_abs_lr_gene_lfc": 0.0263,
+      "max_abs_delta_M_exact_uniform": 0.05213,
+      "max_abs_delta_Q_uniform": 0.22093,
+      "max_abs_delta_Q_paracrine": 0.02884,
+      "n_cells_targeted_uniform": 5716,
+      "n_cells_pos_paracrine": 1186,
+      "mean_w_paracrine_among_target": 0.0548,
+      "rationale": "IFN-gamma hypothesis on epithelial/immune receivers (paracrine gate: immune neighborhood)"
+    },
+    {
+      "pert_id": "tahoe_tgfb1_zeroshot",
+      "n_overlap_panel_genes": 273,
+      "n_nonzero_lr_genes": 7,
+      "max_abs_lr_gene_lfc": 0.0263,
+      "max_abs_delta_M_exact_uniform": 0.05213,
+      "max_abs_delta_Q_uniform": 0.22094,
+      "max_abs_delta_Q_paracrine": 0.14093,
+      "n_cells_targeted_uniform": 6753,
+      "n_cells_pos_paracrine": 6752,
+      "mean_w_paracrine_among_target": 0.6577,
+      "rationale": "TGF-beta hypothesis on fibroblast/epithelial receivers (paracrine gate: local stroma/tumour)"
+    },
+    {
+      "pert_id": "k562_cxcr4_kd",
+      "n_overlap_panel_genes": 259,
+      "n_nonzero_lr_genes": 5,
+      "max_abs_lr_gene_lfc": 0.0215,
+      "max_abs_delta_M_exact_uniform": 0.04018,
+      "max_abs_delta_Q_uniform": 0.03272,
+      "max_abs_delta_Q_paracrine": 0.01856,
+      "n_cells_targeted_uniform": 1759,
+      "n_cells_pos_paracrine": 1549,
+      "mean_w_paracrine_among_target": 0.3922,
+      "rationale": "Hypothetical CXCR4 knockdown in receiver types (paracrine gate: CXCL12-rich fibroblast niche)"
+    },
+    {
+      "pert_id": "k562_myc_kd",
+      "n_overlap_panel_genes": 259,
+      "n_nonzero_lr_genes": 5,
+      "max_abs_lr_gene_lfc": 0.0215,
+      "max_abs_delta_M_exact_uniform": 0.04031,
+      "max_abs_delta_Q_uniform": 0.00726,
+      "max_abs_delta_Q_paracrine": 0.01289,
+      "n_cells_targeted_uniform": 5355,
+      "n_cells_pos_paracrine": 855,
+      "mean_w_paracrine_among_target": 0.056,
+      "rationale": "MYC knockdown reference on epithelial compartment"
+    }
+  ],
+  "outputs": {
+    "ccc_csv": "F:\\Thesis\\experiments\\cellgemma\\outputs\\exp_c_counterfactual_ccc.csv",
+    "ledger_csv": "F:\\Thesis\\experiments\\cellgemma\\outputs\\exp_c_evidence_ceiling_comparison.csv"
+  }
+}

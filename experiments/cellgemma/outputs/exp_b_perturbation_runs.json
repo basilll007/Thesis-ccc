@@ -1,0 +1,3249 @@
+{
+  "experiment": "Phase 2 Experiment B - Breast-TME & LR Perturbation Screen",
+  "evidence_status": "MODEL_PREDICTED_EXPRESSION_NOT_EXPERIMENTAL_MEASUREMENT",
+  "total_wall_seconds": 1435.81,
+  "load_telemetry": {
+    "model_id": "google/cellgemma-e4b",
+    "strategy_used": "nf4_ple_cpu",
+    "cpu_bridged_modules": [
+      "embed_tokens_per_layer"
+    ],
+    "load_smoke_check": {
+      "smoke_tokens": 4,
+      "smoke_seconds": 1.21,
+      "vram_allocated_mb": 3497.1
+    },
+    "prior_strategy_errors": [],
+    "load_seconds": 19.17,
+    "vram_allocated_mb": 3505.6,
+    "vram_reserved_mb": 3554.7,
+    "vram_peak_load_mb": 3512.5,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "device_map_summary": {
+      "module_counts_by_device": {
+        "cpu": 1,
+        "0": 47
+      },
+      "embedding_placements": {
+        "model.embed_tokens_per_layer": "cpu",
+        "model.embed_tokens": "0"
+      },
+      "n_mapped_entries": 48
+    },
+    "torch_version": "2.11.0+cu128"
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "max_new_tokens": 512,
+  "perturbations": [
+    {
+      "pert_id": "tahoe_panobinostat",
+      "label": "Panobinostat (0.5 uM, HDACi)",
+      "dataset": "tahoe",
+      "cell_idx": 80,
+      "cell_id": "95_109_003-lib_1902",
+      "pert_class": "small_molecule",
+      "transfer_mode": "in_distribution_decoder_and_control",
+      "smiles_source": "google/cellgemma-e4b README.md",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4128,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 70.44,
+            "tokens_per_sec": 7.27,
+            "peak_vram_mb": 4199.9
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 126,
+            "n_down_valid_unique": 127,
+            "n_duplicates_dropped": 3
+          },
+          "raw_text": "+HSPA5 -MDM2 +HSP90B1 -SMAD3 +ARL6IP1 -GRB10 +H1-0 -PTPRJ +H3-3B -PARD3 +MYH9 -FNDC3B +DHRS2 -ERO1A +CALM2 -USP3 +CALR -BHLHE40 +P4HB -TRIO +JPT1 -FMNL2 +TFPI2 -PUM2 +ALDOA -ITGB1 +CALM1 -PTPRJ +PDIA4 -KCTD9 +CENPF -ANKRD11 +HYCC1 -RBPJ +CDCA2 -WAC +MLEC -HELZ +TPM3 -RNF145 +SPTAN1 -CSNK1G1 +SETX -KRT7 +MKI67 -CUL3 +NCL -CA12 +ARHGAP26 -KLF6 +RRM2 -SETD5 +TYW1B -QKI +ACTG1 -IGFBP4 +PABPC1 -AKT3 +CDK2AP2 -STRN3 +ACTN4 -KCMF1 +EGR1 -NPEPPS +VCL -DENND5A +CEP55 -PTK2 +SMYD3 -ETNK1 +RPS5 -MYOF +DYNC1H1 -ACTR3 +HSPA8 -KANSL1 +AREG -USP34 +RPL3 -RASA2 +HYOU1 -MSI2 +SND1 -RICTOR +EIF4A1 -TBK1 +CRISPLD2 -CD44 +RAB11FIP1 -ITSN2 +PSAP -SAMD4A +YWHAB -SLC25A37 +MTHFD2 -KMT2C +LMNA -BIRC6 +PLEC -SBF2 +SAT1 -AGFG1 +RALY -CTBP2 +EEF2 -UBR5 +ATAD2 -SPPL2A +SPIDR -IGF1R +TYW1B -BDP1 +AHNAK2 -RAB6A +PPM1G -ARID2 +NUSAP1 -MARCHF6 +ZSWIM6 -SOD2 +CFL1 -KMT2E +CLU -RBM39 +ACSL3 -DENND1A +RPS3 -ZNF292 +WDR70 -SREK1 +UBAP2 -WSB1 +NOLC1 -TNIP1 +TAOK3 -NCKAP1 +LMCD1 -ZFAND3 +PCNA -B4GALT5 +SDC4 -DHX15 +H1-4 -NBAS +TUFT1 -MKLN1 +FSCN1 -CPNE8 +SLC9A1 -NFKB1 +CPEB4 -BRWD1 +CEP128 -PTBP3 +STK4 -FGD6 +GRB2 -MED13 +CALCOCO2 -TM9SF3 +NUP98 -DENND4C +NCAPD2 -ERBIN +PTPN1 -USP47 +ABHD2 -TNFRSF10B +CAP1 -VEZT +EPB41L2 -CNOT2 +CAVIN1 -NCOR1 +APLP2 -TCERG1 +SUN1 -MSANTD3 +EIF4A3 -UBAP1 +PPP1CC -RAB1A +SEL1L -MLLT10 +GALNT10 -EREG +SRSF7 -BMPR1A +PRKDC -EIF4G2 +DDX5 -PPP4R1 +PDCD11 -ELOVL7 +HSP90AB1 -MET +MYL6 -CDC73 +STIP1 -GPI +RHOA -MARCHF7 +VPS53 -YBX3 +CENPP -CDK17 +MPRIP -RAP1B +TOP2A -TRAF3 +PITRM1 -FHIP2A +INCENP -ZMYM2 +ALDH3A2 -ANXA2 +RABEP1 -ATAD2B +NCAPG2 -TGFBR1 +RECQL -PDE8A +NONO -DYRK1A +OSBPL8 -RSF1 +TOR1AIP2 -BIRC2 +AATF -NRIP1 +GMCL1 -ITGA3 +H1-2 -SNX9 +CDK2AP2 -MORF4L2 +ATP6V1D -KPNB1 +DNM2 -TLK1 +CDC37 -TRA2A +COTL1 -NF1 +FOS -FBXL2 +AAMDC -ASCC3 +RTN3 -ARID4B +CIT -ITCH +TOM1L2 -ELF2 +DNAJB1 -PAN3",
+          "top_up_tokens": [
+            "HSPA5",
+            "HSP90B1",
+            "ARL6IP1",
+            "H1-0",
+            "H3-3B",
+            "MYH9",
+            "DHRS2",
+            "CALM2",
+            "CALR",
+            "P4HB",
+            "JPT1",
+            "TFPI2",
+            "ALDOA",
+            "CALM1",
+            "PDIA4",
+            "CENPF",
+            "HYCC1",
+            "CDCA2",
+            "MLEC",
+            "TPM3",
+            "SPTAN1",
+            "SETX",
+            "MKI67",
+            "NCL",
+            "ARHGAP26"
+          ],
+          "top_down_tokens": [
+            "MDM2",
+            "SMAD3",
+            "GRB10",
+            "PTPRJ",
+            "PARD3",
+            "FNDC3B",
+            "ERO1A",
+            "USP3",
+            "BHLHE40",
+            "TRIO",
+            "FMNL2",
+            "PUM2",
+            "ITGB1",
+            "KCTD9",
+            "ANKRD11",
+            "RBPJ",
+            "WAC",
+            "HELZ",
+            "RNF145",
+            "CSNK1G1",
+            "KRT7",
+            "CUL3",
+            "CA12",
+            "KLF6",
+            "SETD5"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4128,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.51,
+            "tokens_per_sec": 7.58,
+            "peak_vram_mb": 4199.9
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 123,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 7
+          },
+          "raw_text": "+HSPA5 -MDM2 +HSP90B1 -MDM2 +H1-0 -SMAD3 +ARHGAP26 -PTPRJ +MYH9 -BHLHE40 +H3-3B -USP3 +PLEC -ERO1A +CALR -FNDC3B +AREG -GRB10 +PDIA4 -PARD3 +NOLC1 -KCTD9 +CCL20 -IGFBP4 +TPM3 -TRIO +CENPF -HELZ +NCL -PUM2 +P4HB -PTPRJ +TOP2A -RNF145 +ARL6IP1 -ANKRD11 +MLEC -ITGB1 +ALDOA -FMNL2 +SDC4 -RBPJ +CALM2 -KLF6 +CDCA2 -WAC +SPTAN1 -KRT7 +EGR1 -TBK1 +MXD1 -STRN3 +HYCC1 -KANSL1 +PSAP -QKI +RALY -RICTOR +TUFT1 -KCMF1 +ACTN4 -CA12 +JPT1 -RASA2 +SETX -VEZT +EPB41L2 -ZNF292 +SPIDR -DENND5A +CALM1 -WSB1 +SND1 -NBAS +CDK2AP2 -UBR5 +PABPC1 -ACTR3 +APLP2 -MSI2 +HYOU1 -AKT3 +LMNA -NPEPPS +ATAD2 -SBF2 +MKI67 -BDP1 +YWHAB -DHX15 +PPM1G -SETD5 +TYW1B -AGFG1 +ZSWIM6 -PTK2 +EXT1 -BIRC6 +CRISPLD2 -DENND4C +TAOK3 -USP34 +RRM2 -ANXA4 +MTHFD2 -SLC25A37 +CAP1 -ITSN2 +ATF3 -CD44 +UBAP2 -NCKAP1 +DDX5 -ARID2 +RALGAPA2 -CPNE8 +RPS5 -RAP1B +DHRS2 -TCERG1 +ACSL3 -ERBIN +TYW1B -USP47 +GRB2 -GPI +STK4 -FGD6 +HSPA8 -NCOR1 +SEL1L -IGF1R +NCAPD2 -GPCPD1 +H1-4 -SAMD4A +COTL1 -RAB6A +WDR62 -KMT2C +CPEB4 -LUC7L2 +LMCD1 -TRPM7 +EIF4A3 -RBM39 +PRKDC -MYOF +CEP128 -CNOT2 +NONO -ELOVL7 +DNAJB1 -MLLT10 +PPP1CC -MET +BLM -ELF2 +ATP6V1D -CTBP2 +CEP55 -DYRK1A +VCL -TM9SF3 +EIF5B -MSANTD3 +ACTG1 -JMJD1C +SRSF7 -ZMYM2 +DYNC1H1 -TGFBR1 +SPAG9 -BRWD1 +MED29 -WDR45B +ANLN -CDK17 +EIF4A1 -AKAP10 +ABHD2 -FA2H +H1-10 -TRAF3 +SMYD3 -NRIP1 +SMC1A -PPP4R1 +ABTB3 -DENND1A +NUSAP1 -MED13 +SYAP1 -KMT2E +CDCA2 -SEPTIN7 +AHNAK2 -PNISR +LMCD1 -FTH1 +NUP98 -SREK1 +CAVIN1 -WWP1 +SETX -PDE8A +TOR1AIP2 -CUL3 +OSBPL8 -ATAD2B +CLTA -FBXL2 +CDC6 -RYK +RTN3 -FOSL1 +STMN1 -UBAP1 +STIP1 -PTBP3 +CALCOCO2 -NFKB1 +ACLY -SPPL2A +VPS53 -NUMB +BSG -ASH1L +TFPI2 -ASCC3 +FSCN1 -PGK1 +AFMID -RAD23B +PNN -BMPR1A +CFL1 -SEC24A +POLA1 -ADNP +PTPN1 -MARCHF7 +MPRIP -EREG +PDCD11 -ITGA3 +FOS -TRA2A +BIRC3 -SP3 +FANCB -RAB1A +HPCAL1 -RUFY2 +VPS53 -RBM33",
+          "top_up_tokens": [
+            "HSPA5",
+            "HSP90B1",
+            "H1-0",
+            "ARHGAP26",
+            "MYH9",
+            "H3-3B",
+            "PLEC",
+            "CALR",
+            "AREG",
+            "PDIA4",
+            "NOLC1",
+            "CCL20",
+            "TPM3",
+            "CENPF",
+            "NCL",
+            "P4HB",
+            "TOP2A",
+            "ARL6IP1",
+            "MLEC",
+            "ALDOA",
+            "SDC4",
+            "CALM2",
+            "CDCA2",
+            "SPTAN1",
+            "EGR1"
+          ],
+          "top_down_tokens": [
+            "MDM2",
+            "SMAD3",
+            "PTPRJ",
+            "BHLHE40",
+            "USP3",
+            "ERO1A",
+            "FNDC3B",
+            "GRB10",
+            "PARD3",
+            "KCTD9",
+            "IGFBP4",
+            "TRIO",
+            "HELZ",
+            "PUM2",
+            "RNF145",
+            "ANKRD11",
+            "ITGB1",
+            "FMNL2",
+            "RBPJ",
+            "KLF6",
+            "WAC",
+            "KRT7",
+            "TBK1",
+            "STRN3",
+            "KANSL1"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4128,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.55,
+            "tokens_per_sec": 7.58,
+            "peak_vram_mb": 4199.9
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 124,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 6
+          },
+          "raw_text": "+HSPA5 -MDM2 +PDIA4 -PTPRJ +HSP90B1 -BHLHE40 +H1-0 -PARD3 +CALR -SMAD3 +EXT1 -USP3 +MYH9 -GRB10 +ARL6IP1 -TRIO +P4HB -FNDC3B +MLEC -KRT7 +NOLC1 -KCTD9 +ALDOA -IGFBP4 +H3-3B -ERO1A +RALY -HELZ +TPM3 -ITGB1 +H1-4 -RBPJ +SPTAN1 -RNF145 +SND1 -CA12 +JPT1 -PUM2 +TYW1B -ANKRD11 +CALM1 -FGD6 +CRISPLD2 -MYOF +CALM2 -VEZT +EIF4A1 -SPTBN1 +TAOK3 -WSB1 +VCL -KLF6 +ZSWIM6 -WAC +SPIDR -DENND5A +GRB2 -RASA2 +AREG -ANXA4 +ZKSCAN1 -SAMD4A +TUFT1 -BIRC6 +VPS53 -KCMF1 +PLEC -MSI2 +UBAP2 -QKI +GALNT10 -STRN3 +ACSL3 -TBK1 +MKI67 -FMNL2 +PABPC1 -MARCHF6 +LMCD1 -CD44 +APLP2 -KANSL1 +RAB11FIP1 -NCKAP1 +SMYD3 -DHX15 +CPEB4 -SEPTIN7 +DHRS2 -PTK2 +STK4 -SETD5 +CDK2AP2 -PTBP3 +P4HA1 -AKT3 +MAGI1 -ZNF292 +PTPN1 -SPPL2A +AHNAK2 -IGF1R +TEAD1 -CUL3 +ATP6V1D -CDK17 +SETX -FTH1 +PRKDC -MSANTD3 +TFPI2 -CTBP2 +CDK2AP2 -CNOT2 +TOP2A -FOSL1 +NUP98 -RICTOR +HYCC1 -CDC73 +CDCA2 -NBAS +NCL -AGFG1 +MAP2K3 -SLC25A37 +GMDS -RBM39 +ACTN4 -TNIP1 +SMC1A -SREK1 +PSAP -MAP4K5 +ARHGAP26 -DENND1A +DNAJB1 -NFKB1 +TOM1L2 -ARID2 +WDR70 -CPNE8 +TYW1B -ANXA5 +PDCD11 -AKAP10 +RPS5 -TFG +MTHFD2 -ACTR3 +DDX5 -ELOVL7 +TOR1AIP2 -TCERG1 +SQSTM1 -UBR5 +PPM1G -ITSN2 +HIVEP3 -CTBP2 +HSPA8 -KPNB1 +SNX29 -ATAD2B +ACLY -NPEPPS +HYOU1 -KIF21A +DYNC1H1 -PPP4R1 +H1-2 -MORF4L2 +GAN -GPCPD1 +MXD1 -MARCHF7 +RALGAPA2 -TM9SF3 +DNAJC1 -KMT2E +RBBP5 -LHFPL2 +RABEP1 -FA2H +COTL1 -RAD23B +PPFIA1 -EREG +CENPF -S100A10 +GLCE -LITAF +INPP5F -BRWD1 +HERC1 -WWP1 +PNN -MKLN1 +CFL1 -YBX3 +EGR1 -RAP1B +FSCN1 -RUFY2 +SEL1L -TRAF3 +RTN3 -ERBIN +DNM2 -BMPR1A +AAMDC -FBXL2 +CALCOCO2 -TRA2A +ACACA -ARID2 +LPIN1 -LSM14A +CDC6 -AXL +VPS53 -RYK +NME7 -ELF2 +SUN1 -NRIP1 +HPCAL1 -PRRC2B +TRAPPC9 -SEC24A +CCNYL1 -MED13 +BAIAP2 -ETNK1 +CAP1 -LUC7L2 +MYO9B -IGFBP3 +TTLL5 -FHIP2A +STIP1 -EIF4G2 +SEL1L -PLS3 +GMCL1 -MLLT10 +ACTG1 -DENND4C +CDC37 -ZMYM2 +MYLIP -ANXA2 +MYH10 -DYRK1A +PCBP3 -NCOR1",
+          "top_up_tokens": [
+            "HSPA5",
+            "PDIA4",
+            "HSP90B1",
+            "H1-0",
+            "CALR",
+            "EXT1",
+            "MYH9",
+            "ARL6IP1",
+            "P4HB",
+            "MLEC",
+            "NOLC1",
+            "ALDOA",
+            "H3-3B",
+            "RALY",
+            "TPM3",
+            "H1-4",
+            "SPTAN1",
+            "SND1",
+            "JPT1",
+            "TYW1B",
+            "CALM1",
+            "CRISPLD2",
+            "CALM2",
+            "EIF4A1",
+            "TAOK3"
+          ],
+          "top_down_tokens": [
+            "MDM2",
+            "PTPRJ",
+            "BHLHE40",
+            "PARD3",
+            "SMAD3",
+            "USP3",
+            "GRB10",
+            "TRIO",
+            "FNDC3B",
+            "KRT7",
+            "KCTD9",
+            "IGFBP4",
+            "ERO1A",
+            "HELZ",
+            "ITGB1",
+            "RBPJ",
+            "RNF145",
+            "CA12",
+            "PUM2",
+            "ANKRD11",
+            "FGD6",
+            "MYOF",
+            "VEZT",
+            "SPTBN1",
+            "WSB1"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "MYH9",
+          "mean_lfc": 0.3413,
+          "mean_res": 0.1993
+        },
+        {
+          "gene": "HSP90B1",
+          "mean_lfc": 0.2332,
+          "mean_res": 0.2254
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": 0.2331,
+          "mean_res": 0.1093
+        },
+        {
+          "gene": "CALR",
+          "mean_lfc": 0.2277,
+          "mean_res": 0.1805
+        },
+        {
+          "gene": "TPM3",
+          "mean_lfc": 0.2269,
+          "mean_res": 0.1426
+        },
+        {
+          "gene": "ARL6IP1",
+          "mean_lfc": 0.1872,
+          "mean_res": 0.1664
+        },
+        {
+          "gene": "PLEC",
+          "mean_lfc": 0.1803,
+          "mean_res": 0.1032
+        },
+        {
+          "gene": "PDIA4",
+          "mean_lfc": 0.1787,
+          "mean_res": 0.1632
+        },
+        {
+          "gene": "H3-3B",
+          "mean_lfc": 0.1775,
+          "mean_res": 0.1851
+        },
+        {
+          "gene": "H1-0",
+          "mean_lfc": 0.1758,
+          "mean_res": 0.1858
+        },
+        {
+          "gene": "SPTAN1",
+          "mean_lfc": 0.1719,
+          "mean_res": 0.1224
+        },
+        {
+          "gene": "CALM2",
+          "mean_lfc": 0.17,
+          "mean_res": 0.1369
+        },
+        {
+          "gene": "HSPA5",
+          "mean_lfc": 0.1672,
+          "mean_res": 0.2056
+        },
+        {
+          "gene": "MLEC",
+          "mean_lfc": 0.159,
+          "mean_res": 0.1426
+        },
+        {
+          "gene": "ALDOA",
+          "mean_lfc": 0.1468,
+          "mean_res": 0.1526
+        },
+        {
+          "gene": "HSPA8",
+          "mean_lfc": 0.1455,
+          "mean_res": 0.0314
+        },
+        {
+          "gene": "PPP1R15A",
+          "mean_lfc": 0.1442,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "PABPC1",
+          "mean_lfc": 0.1375,
+          "mean_res": 0.1091
+        },
+        {
+          "gene": "HSP90AB1",
+          "mean_lfc": 0.1373,
+          "mean_res": -0.0014
+        },
+        {
+          "gene": "JPT1",
+          "mean_lfc": 0.1299,
+          "mean_res": 0.1214
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "MDM2",
+          "mean_lfc": -0.3812,
+          "mean_res": -0.3991
+        },
+        {
+          "gene": "PARD3",
+          "mean_lfc": -0.2955,
+          "mean_res": -0.2553
+        },
+        {
+          "gene": "FNDC3B",
+          "mean_lfc": -0.2944,
+          "mean_res": -0.264
+        },
+        {
+          "gene": "USP3",
+          "mean_lfc": -0.271,
+          "mean_res": -0.271
+        },
+        {
+          "gene": "ERO1A",
+          "mean_lfc": -0.2624,
+          "mean_res": -0.2324
+        },
+        {
+          "gene": "SMAD3",
+          "mean_lfc": -0.2612,
+          "mean_res": -0.298
+        },
+        {
+          "gene": "PTPRJ",
+          "mean_lfc": -0.2533,
+          "mean_res": -0.2532
+        },
+        {
+          "gene": "GRB10",
+          "mean_lfc": -0.2516,
+          "mean_res": -0.2387
+        },
+        {
+          "gene": "TRIO",
+          "mean_lfc": -0.2423,
+          "mean_res": -0.2456
+        },
+        {
+          "gene": "KCTD9",
+          "mean_lfc": -0.2381,
+          "mean_res": -0.2238
+        },
+        {
+          "gene": "ITGB1",
+          "mean_lfc": -0.2207,
+          "mean_res": -0.2303
+        },
+        {
+          "gene": "BHLHE40",
+          "mean_lfc": -0.2142,
+          "mean_res": -0.2489
+        },
+        {
+          "gene": "HELZ",
+          "mean_lfc": -0.2109,
+          "mean_res": -0.2223
+        },
+        {
+          "gene": "IGFBP4",
+          "mean_lfc": -0.209,
+          "mean_res": -0.1862
+        },
+        {
+          "gene": "MT-CO3",
+          "mean_lfc": -0.2026,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "RBPJ",
+          "mean_lfc": -0.1994,
+          "mean_res": -0.1835
+        },
+        {
+          "gene": "PUM2",
+          "mean_lfc": -0.1955,
+          "mean_res": -0.2023
+        },
+        {
+          "gene": "ANKRD11",
+          "mean_lfc": -0.1886,
+          "mean_res": -0.2059
+        },
+        {
+          "gene": "KRT7",
+          "mean_lfc": -0.1777,
+          "mean_res": -0.1683
+        },
+        {
+          "gene": "MT-ND1",
+          "mean_lfc": -0.1685,
+          "mean_res": 0.0
+        }
+      ]
+    },
+    {
+      "pert_id": "tahoe_trametinib",
+      "label": "Trametinib (0.5 uM, MEKi)",
+      "dataset": "tahoe",
+      "cell_idx": 80,
+      "cell_id": "95_109_003-lib_1902",
+      "pert_class": "small_molecule",
+      "transfer_mode": "in_distribution_decoder_and_control",
+      "smiles_source": "PubChem CID 11707110",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4165,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 69.0,
+            "tokens_per_sec": 7.42,
+            "peak_vram_mb": 4208.2
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 123,
+            "n_down_valid_unique": 128,
+            "n_duplicates_dropped": 5
+          },
+          "raw_text": "+PPP1R15A -FTH1 +ANKRD33B -GRB10 +CCN1 -ITGB1 +FAT1 -MORF4L2 +CAVIN1 -KCTD9 +ATF3 -FMNL2 +EIF4G2 -LRP1 +CCL2 -COPA +NCL -TNFRSF10B +PLK2 -RICTOR +NFKBIA -ARHGAP26 +MAP3K8 -MCTP1 +GADD45B -SRPK1 +SFPQ -DIP2B +EZR -MT-CO3 +LMNA -NDEL1 +TGFB2 -ITGA3 +CALM2 -PTPN12 +NUAK2 -GNB1 +SQSTM1 -LAMC2 +PRPF40A -ATG7 +SET -NF1 +KTN1 -MT-ATP6 +EDN1 -PTGS2 +DSTN -SSH1 +EIF5B -SEMA4B +PNRC1 -KDM7A +MSH6 -PAK4 +PABPC1 -MT-CO1 +SIRT1 -CAPNS1 +H2AJ -PRAG1 +DRAM1 -ERRFI1 +RPS7 -CD59 +EIF4G2 -DUSP16 +ARHGAP42 -ATP13A3 +DNAJA1 -ZC3H11A +MAP3K8 -SLC6A6 +PABPN1 -CD68 +COX6C -MICAL2 +RPS13 -RGS17 +PTPN14 -SOS2 +CHD2 -CEP95 +EPB41L2 -BAIAP2L1 +TNIP1 -ITGA2 +TXNRD1 -IQGAP1 +RPS27A -STC1 +RBMX -FOXK1 +RPL18 -PLCXD1 +H2AJ -LENG8 +TSPAN15 -FRMD6 +EEF1A1 -APP +ANKRD33B -ENTPD7 +GPRC5B -ELL2 +RPL7 -CDCP1 +SLC25A3 -ELK3 +HNRNPH3 -TANC2 +SSB -MT-ND4L +MYL6 -ITGB5 +HNRNPA0 -HRH1 +RAN -PYGL +RSL1D1 -PLAUR +C12ORF75 -POLR2A +RPL17 -ABHD17C +BBC3 -EFNA5 +GPX4 -SHANK2 +YWHAH -SMOX +SLIRP -EHD1 +TAGLN2 -ARHGAP5 +MB21D2 -BACH1 +CHD3 -PAQR5 +IRF1 -SEPTIN10 +B2M -LRCH3 +ATF5 -RAP1GAP2 +SLC7A6 -BLZF1 +ID3 -CCDC88A +RPL21 -KBTBD2 +KMT2B -CAPRIN2 +NOCT -EHD2 +EIF2S2 -DUSP5 +RPL13A -PDGFA +PFKFB3 -CCND1 +SLC7A5 -CHD1L +MYPN -SNX14 +PDZK1IP1 -SMTN +CFD -MT-ND1 +EIF4B -NHSL1 +NUDCD2 -PITPNC1 +CFL2 -MAP3K7 +RAN -RESF1 +CYB5A -RNF13 +TENT4B -MTSS1 +ISCU -ERN1 +COX7C -SP3 +ID2 -HMGA2 +COL4A1 -FRAS1 +IFT57 -MUC5AC +HKDC1 -DCUN1D3 +NOS1AP -JUNB +ENY2 -HIPK2 +EFNA1 -SPRED1 +CNN3 -LIF +PPP1R9B -CSGALNACT2 +RPAIN -CEMIP +EIF5A -ABCA2 +JAK1 -RASGRF2 +DLG2 -AADAC +HSPA1A -ADGRE2 +CD24 -ARHGEF4 +TLCD1 -ST6GAL2 +SERPINA3 -IGFBP1 +MATN3 -PLBD2 +JOSD2 -F2RL1 +MGST3 -CLMP +PSME2 -SHLD1 +EIF3C -RIN1 +SAA2-SAA4 -DSCAML1 +SAA1 -GPR39 +RPS18 -PDE4B +IFFO2 -DNAH17 +INO80B -MMP1 +CSF1 -GM2A +RPL32 -SAMD5 +RPS19 -ARID3B +PTPRK -CDH4 +CMIP -ANXA5 +EDN2 -C3 +RPS8 -ARHGAP1 +MYOCD -ETV5",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "ANKRD33B",
+            "CCN1",
+            "FAT1",
+            "CAVIN1",
+            "ATF3",
+            "EIF4G2",
+            "CCL2",
+            "NCL",
+            "PLK2",
+            "NFKBIA",
+            "MAP3K8",
+            "GADD45B",
+            "SFPQ",
+            "EZR",
+            "LMNA",
+            "TGFB2",
+            "CALM2",
+            "NUAK2",
+            "SQSTM1",
+            "PRPF40A",
+            "SET",
+            "KTN1",
+            "EDN1",
+            "DSTN"
+          ],
+          "top_down_tokens": [
+            "FTH1",
+            "GRB10",
+            "ITGB1",
+            "MORF4L2",
+            "KCTD9",
+            "FMNL2",
+            "LRP1",
+            "COPA",
+            "TNFRSF10B",
+            "RICTOR",
+            "ARHGAP26",
+            "MCTP1",
+            "SRPK1",
+            "DIP2B",
+            "MT-CO3",
+            "NDEL1",
+            "ITGA3",
+            "PTPN12",
+            "GNB1",
+            "LAMC2",
+            "ATG7",
+            "NF1",
+            "MT-ATP6",
+            "PTGS2",
+            "SSH1"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4165,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.66,
+            "tokens_per_sec": 7.57,
+            "peak_vram_mb": 4208.2
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 121,
+            "n_down_valid_unique": 127,
+            "n_duplicates_dropped": 8
+          },
+          "raw_text": "+PPP1R15A -FTH1 +CAVIN1 -GRB10 +KTN1 -MORF4L2 +NCL -ATP13A3 +PNRC1 -KCTD9 +SFPQ -TNFRSF10B +SIRT1 -ITGB1 +EIF4G2 -LRP1 +RBMX -MT-CO1 +HNRNPH3 -ATG7 +GADD45B -ZFAND6 +EPB41L2 -COPA +SQSTM1 -SSH1 +PTPN14 -SRPK1 +SIRT1 -ITGA3 +LMNA -FMNL2 +SSB -CEP95 +RPS7 -MCTP1 +DSTN -POLR2A +DNAJA1 -RICTOR +FAT1 -MT-CO3 +ATF3 -NF1 +RAN -LENG8 +RPS13 -SEMA4B +TRIO -PAK4 +TXNRD1 -LAMC2 +PPA1 -ELL2 +TAGLN2 -SIPA1L3 +SERBP1 -PTPN12 +ANKRD33B -PLCXD1 +TSPAN15 -EFNA5 +H2AJ -NDEL1 +PABPN1 -FNDC3B +EIF2S2 -APP +PRPF40A -SLC6A6 +JAK1 -UBASH3B +SET -SHANK2 +EDN1 -HM13 +PABPC1 -FOXK1 +CCN1 -PRAG1 +EZR -MT-ND5 +CCL2 -MT-ATP6 +EIF5B -PLAUR +YWHAH -CHD1L +MAP3K8 -EHD2 +MSH6 -MICAL2 +COX6C -ZC3H11A +GPX4 -ERRFI1 +TXN -RGS17 +TGFB2 -HDLBP +MAP3K8 -CAPNS1 +NPM1 -SMOX +RPL21 -PITPNC1 +GPRC5B -SP3 +GATA6 -FRMD6 +NFIL3 -ARF1 +ARHGAP42 -JUNB +CCL2 -PDXDC1 +RPS27A -CD59 +RPS10 -KDM7A +DRAM1 -ERLEC1 +MYL6 -PTGS2 +RPS8 -ANXA5 +NUDCD2 -COL7A1 +EIF4G2 -LAMA5 +SLIRP -HPCAL1 +CFL2 -CD68 +HSPB1 -KBTBD2 +RPL18 -ETV5 +CYB5A -DIP2B +RPS3 -CAPRIN2 +B2M -ELK3 +SLC25A3 -IQGAP1 +HSPE1 -PYGL +RPL11 -WDR26 +RPS15A -ITGA2 +RPL17 -SPRED1 +SLC7A5 -THSD4 +EIF5A -PANX1 +HNRNPA0 -NIBAN2 +RAN -MT-ND4L +NAP1L1 -DUSP16 +RPL7 -OSBPL10 +MRTFA -ARHGAP5 +GSTP1 -PSD3 +MT-ATP8 -SEPTIN10 +IRF1 -CDH4 +RHOA -EHD1 +PSME2 -BMERB1 +S100A6 -ADGRL2 +ATP2B4 -HRH1 +TLCD1 -TGFB1 +MRPL57 -NT5E +KLRG2 -HIPK2 +RPS29 -GPR39 +SPECC1 -SLC25A51 +IFFO2 -SOS2 +SLC7A6 -AGRN +CLCF1 -MUC5AC +TSPAN15 -TANK +MGST3 -FOSB +JADE1 -STC1 +ID3 -BORCS5 +ISCU -GNB1 +RPL5 -FRMD6 +EEF1A1 -RAP1GAP2 +RPL13A -ADAMTS9 +CDV3 -ZFP36 +STX4 -MMP1 +RPAIN -CNKSR2 +CFLAR -FMNL1 +ATP5F1E -HAS3 +C12ORF75 -COL4A3 +EDN2 -PAQR5 +MYPN -GLRX +PDZK1IP1 -SHLD1 +AQP3 -ARHGEF4 +TM4SF20 -DSCAML1 +FGG -RESF1 +CFD -FLVCR1 +COX6C -PODXL +ALPK2 -ZNF875 +SAA2-SAA4 -TGFA +SAA2 -GM2A +TIMELESS -ERN1 +SAA1 -ZNF460 +MACC1 -VCL +APOL1 -CD55",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "CAVIN1",
+            "KTN1",
+            "NCL",
+            "PNRC1",
+            "SFPQ",
+            "SIRT1",
+            "EIF4G2",
+            "RBMX",
+            "HNRNPH3",
+            "GADD45B",
+            "EPB41L2",
+            "SQSTM1",
+            "PTPN14",
+            "LMNA",
+            "SSB",
+            "RPS7",
+            "DSTN",
+            "DNAJA1",
+            "FAT1",
+            "ATF3",
+            "RAN",
+            "RPS13",
+            "TRIO",
+            "TXNRD1"
+          ],
+          "top_down_tokens": [
+            "FTH1",
+            "GRB10",
+            "MORF4L2",
+            "ATP13A3",
+            "KCTD9",
+            "TNFRSF10B",
+            "ITGB1",
+            "LRP1",
+            "MT-CO1",
+            "ATG7",
+            "ZFAND6",
+            "COPA",
+            "SSH1",
+            "SRPK1",
+            "ITGA3",
+            "FMNL2",
+            "CEP95",
+            "MCTP1",
+            "POLR2A",
+            "RICTOR",
+            "MT-CO3",
+            "NF1",
+            "LENG8",
+            "SEMA4B",
+            "PAK4"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4165,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.19,
+            "tokens_per_sec": 7.62,
+            "peak_vram_mb": 4208.2
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 125,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 5
+          },
+          "raw_text": "+FTL -GRB10 +RPS17 -FTH1 +RPL31 -ATP13A3 +RPLP1 -ITGB1 +RPS19 -TNFRSF10B +RPS27A -MORF4L2 +RPS8 -SRPK1 +RPS13 -PTPN12 +RPL19 -ITGA3 +RPL7 -CCDC88A +RPL11 -SP3 +RPS3 -PRAG1 +RPL13A -DIP2B +RPL18 -BAIAP2L1 +RPL12 -ATG7 +RPL26 -FRMD6 +COX6B1 -FMNL2 +RPS16 -RICTOR +RPL36A -IQGAP1 +TPT1 -MCTP1 +RPS23 -GNB1 +RPS14 -LENG8 +RPS11 -ZC3H11A +RPS12 -LRP1 +RPL37A -CEP95 +RPL8 -PTGS2 +RPL23 -NFAT5 +RPL7A -DGKD +RPS29 -IRAK2 +RPL32 -MT-CO3 +RPLP2 -ARIH1 +RPL36 -ELL2 +RPL17 -NDEL1 +RPL27 -KDM7A +RPL15 -LAMC2 +RPS6 -OSBPL8 +RPL28 -SSH1 +RPS27 -MT-CO1 +PABPC1 -MICAL2 +RHOA -DUSP16 +SLC25A3 -CRY1 +NPM1 -ARF1 +RPS10 -FBXO11 +TXN -ATP2B1 +RPLP0 -ARHGAP26 +NAP1L1 -SLC6A6 +RPL35 -SMURF2 +SET -ERRFI1 +RPS5 -SEMA4B +NCL -NF1 +RPS21 -EHD2 +RPL5 -SMTN +RPS2 -CAPRIN2 +DSTN -FOXK1 +GSTP1 -EHD1 +RPL10A -MAML3 +GPX4 -KBTBD2 +RAN -PITPNC1 +EIF4G2 -LRCH3 +ENO1 -ANXA5 +MAP3K8 -PAK4 +RPS7 -PLCXD1 +SERBP1 -PDE4B +SQSTM1 -ZFP36 +COX6C -JUNB +COX7C -GPR39 +RPL21 -DUSP5 +TKT -SPRED1 +RBMX -POLR2A +HNRNPA1 -GPATCH2L +EIF5A -PLAUR +RPL38 -MT-ATP6 +EEF1A1 -CAPNS1 +RPS15A -EPHA2 +PABPN1 -USP34 +KTN1 -CHD1L +PPP1R15A -ARID3B +EIF4A1 -PSD3 +SLIRP -SPRED2 +KRT18 -SYNJ2 +RPL23A -VCL +TXNRD1 -TRIB1 +MYL6 -AKIRIN1 +RPAIN -COPA +TGFBI -ELK3 +PDCD5 -ARHGAP5 +EIF2S2 -FRMD6 +ATP5F1E -SOS2 +EIF5B -ENTPD7 +PRPF40A -PAQR5 +NACA -PARD3 +RPL37 -PANX1 +RPS25 -ABHD17C +TAGLN2 -PRKCA +HSPD1 -ARL4C +H2AJ -LENG8 +EEF1D -TBX20 +PSME2 -SMOX +PNN -LRRC8C +TPI1 -SLIT3 +S100A6 -ARHGEF4 +RPL4 -CD68 +CCL2 -TGFB1 +NUDCD2 -ADGRL2 +RSL24D1 -GM2A +RSL1D1 -NT5E +ANP32B -TXNDC11 +RPL13 -RGS17 +EIF4B -MBP +RPL3 -MUC5AC +CAVIN1 -CDCP1 +RPL34 -MAP3K5 +SPTSSA -BMP6 +UQCRB -MT1X +EIF4G2 -SOCS6 +DRAM1 -AMN1 +NCL -FOSB +RAN -SHANK2 +SRSF1 -LAMA5 +EEF1G -RPGR +B2M -SAMD5 +SSB -STEAP3 +EZR -CREBBP +RPL9 -CACNG7 +RPS18 -ADGRE2 +TOMM40 -RAP1GAP2 +MGST3 -ITGB4 +DDX21 -PHLDA1",
+          "top_up_tokens": [
+            "FTL",
+            "RPS17",
+            "RPL31",
+            "RPLP1",
+            "RPS19",
+            "RPS27A",
+            "RPS8",
+            "RPS13",
+            "RPL19",
+            "RPL7",
+            "RPL11",
+            "RPS3",
+            "RPL13A",
+            "RPL18",
+            "RPL12",
+            "RPL26",
+            "COX6B1",
+            "RPS16",
+            "RPL36A",
+            "TPT1",
+            "RPS23",
+            "RPS14",
+            "RPS11",
+            "RPS12",
+            "RPL37A"
+          ],
+          "top_down_tokens": [
+            "GRB10",
+            "FTH1",
+            "ATP13A3",
+            "ITGB1",
+            "TNFRSF10B",
+            "MORF4L2",
+            "SRPK1",
+            "PTPN12",
+            "ITGA3",
+            "CCDC88A",
+            "SP3",
+            "PRAG1",
+            "DIP2B",
+            "BAIAP2L1",
+            "ATG7",
+            "FRMD6",
+            "FMNL2",
+            "RICTOR",
+            "IQGAP1",
+            "MCTP1",
+            "GNB1",
+            "LENG8",
+            "ZC3H11A",
+            "LRP1",
+            "CEP95"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "PPP1R15A",
+          "mean_lfc": 0.2889,
+          "mean_res": 0.1446
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": 0.2747,
+          "mean_res": 0.1508
+        },
+        {
+          "gene": "EIF4G2",
+          "mean_lfc": 0.1695,
+          "mean_res": 0.143
+        },
+        {
+          "gene": "SET",
+          "mean_lfc": 0.1682,
+          "mean_res": 0.0876
+        },
+        {
+          "gene": "RPS3",
+          "mean_lfc": 0.1657,
+          "mean_res": 0.0657
+        },
+        {
+          "gene": "KTN1",
+          "mean_lfc": 0.1644,
+          "mean_res": 0.1203
+        },
+        {
+          "gene": "NPM1",
+          "mean_lfc": 0.1613,
+          "mean_res": 0.0394
+        },
+        {
+          "gene": "SQSTM1",
+          "mean_lfc": 0.1586,
+          "mean_res": 0.1102
+        },
+        {
+          "gene": "RPS12",
+          "mean_lfc": 0.1578,
+          "mean_res": 0.0438
+        },
+        {
+          "gene": "SFPQ",
+          "mean_lfc": 0.1554,
+          "mean_res": 0.1085
+        },
+        {
+          "gene": "MYH9",
+          "mean_lfc": 0.142,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "HSP90AB1",
+          "mean_lfc": 0.1387,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "PABPC1",
+          "mean_lfc": 0.138,
+          "mean_res": 0.1096
+        },
+        {
+          "gene": "RPS17",
+          "mean_lfc": 0.1339,
+          "mean_res": 0.0728
+        },
+        {
+          "gene": "RPS13",
+          "mean_lfc": 0.1315,
+          "mean_res": 0.1229
+        },
+        {
+          "gene": "RPL7",
+          "mean_lfc": 0.1304,
+          "mean_res": 0.0781
+        },
+        {
+          "gene": "RPS27A",
+          "mean_lfc": 0.1255,
+          "mean_res": 0.0977
+        },
+        {
+          "gene": "RPS7",
+          "mean_lfc": 0.1243,
+          "mean_res": 0.0774
+        },
+        {
+          "gene": "ATF3",
+          "mean_lfc": 0.124,
+          "mean_res": 0.0944
+        },
+        {
+          "gene": "GADD45B",
+          "mean_lfc": 0.1227,
+          "mean_res": 0.0969
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "MT-CO3",
+          "mean_lfc": -0.3407,
+          "mean_res": -0.1381
+        },
+        {
+          "gene": "ITGB1",
+          "mean_lfc": -0.2739,
+          "mean_res": -0.2835
+        },
+        {
+          "gene": "MT-CO1",
+          "mean_lfc": -0.269,
+          "mean_res": -0.1472
+        },
+        {
+          "gene": "GRB10",
+          "mean_lfc": -0.2684,
+          "mean_res": -0.2555
+        },
+        {
+          "gene": "FTH1",
+          "mean_lfc": -0.2558,
+          "mean_res": -0.2658
+        },
+        {
+          "gene": "MORF4L2",
+          "mean_lfc": -0.2397,
+          "mean_res": -0.2307
+        },
+        {
+          "gene": "MT-ATP6",
+          "mean_lfc": -0.2323,
+          "mean_res": -0.0824
+        },
+        {
+          "gene": "TNFRSF10B",
+          "mean_lfc": -0.2119,
+          "mean_res": -0.2213
+        },
+        {
+          "gene": "FMNL2",
+          "mean_lfc": -0.2108,
+          "mean_res": -0.2156
+        },
+        {
+          "gene": "RICTOR",
+          "mean_lfc": -0.1949,
+          "mean_res": -0.1786
+        },
+        {
+          "gene": "KCTD9",
+          "mean_lfc": -0.1826,
+          "mean_res": -0.1683
+        },
+        {
+          "gene": "ATP13A3",
+          "mean_lfc": -0.1751,
+          "mean_res": -0.1933
+        },
+        {
+          "gene": "MT-ND1",
+          "mean_lfc": -0.1733,
+          "mean_res": -0.0048
+        },
+        {
+          "gene": "SRPK1",
+          "mean_lfc": -0.1696,
+          "mean_res": -0.1634
+        },
+        {
+          "gene": "ATG7",
+          "mean_lfc": -0.1666,
+          "mean_res": -0.133
+        },
+        {
+          "gene": "PTPN12",
+          "mean_lfc": -0.1653,
+          "mean_res": -0.1414
+        },
+        {
+          "gene": "ITGA3",
+          "mean_lfc": -0.1609,
+          "mean_res": -0.1532
+        },
+        {
+          "gene": "NF1",
+          "mean_lfc": -0.1524,
+          "mean_res": -0.1095
+        },
+        {
+          "gene": "LRP1",
+          "mean_lfc": -0.1515,
+          "mean_res": -0.1445
+        },
+        {
+          "gene": "GNB1",
+          "mean_lfc": -0.1396,
+          "mean_res": -0.081
+        }
+      ]
+    },
+    {
+      "pert_id": "tahoe_palbociclib",
+      "label": "Palbociclib (0.5 uM, CDK4/6i)",
+      "dataset": "tahoe",
+      "cell_idx": 80,
+      "cell_id": "95_109_003-lib_1902",
+      "pert_class": "small_molecule",
+      "transfer_mode": "in_distribution_decoder_and_control",
+      "smiles_source": "PubChem CID 5330286",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4149,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.42,
+            "tokens_per_sec": 7.59,
+            "peak_vram_mb": 4205.6
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 128,
+            "n_down_valid_unique": 123,
+            "n_duplicates_dropped": 5
+          },
+          "raw_text": "+PPP1R15A -USP34 +FAT1 -TFG +TM4SF1 -COPA +HES1 -MORF4L2 +NUAK2 -ATG7 +ATF3 -NDEL1 +EIF4G2 -PIK3C2A +TNFAIP3 -SEC24D +NCL -MSI2 +PLK2 -MON2 +NFKBIA -NDEL1 +SQSTM1 -VRK2 +BHLHE40 -IGFBP3 +CCL2 -VCL +EZR -COPB1 +HSP90AB1 -ANXA4 +CRIM1 -RCOR1 +CHD2 -ZCCHC7 +MAFF -PARD3 +EIF4A1 -IBTK +UBC -STRN3 +NPM1 -GPCPD1 +DUSP1 -SOS2 +PA2G4 -MAGT1 +DDIT4 -EIF2AK3 +RPL21 -KAT6B +RPL31 -TMEM165 +PFKFB3 -SEC23A +PABPC1 -DAPK1 +RPS13 -CDC42BPA +PLOD2 -ERN1 +ETS1 -NCOA2 +RPS7 -PDLIM5 +RPLP2 -PDIA5 +RSL1D1 -TPM4 +SERBP1 -GARRE1 +DDX21 -GOSR1 +HSPD1 -ERLEC1 +SRRM2 -USP34 +TNIP1 -AP3B1 +RPL11 -PCNX4 +HSPA8 -SLCO1B3-SLCO1B7 +RPL36A -BMPR2 +RPL8 -HSPA5 +RPS15A -KDELR2 +RPS27A -DDX60 +RPS16 -ENTPD4 +RPL18 -AADAC +MT2A -TMEM263 +RPS15 -SLCO1B3 +EEF1A1 -PDXDC1 +ANKRD33B -LARP1B +PLEC -SLC25A51 +RPS17 -RGS17 +SLC25A3 -ZMYND8 +RPS3 -RAP1GAP2 +RPL23 -ETV6 +MT-ND4 -IGSF11 +RPL5 -CDH4 +RPL19 -CAPRIN2 +RPL37 -CD68 +RPL27 -AMIGO2 +RPL17 -KLF13 +MYH9 -NINL +RPL9 -GPR39 +RPL7A -ZNF254 +RPS29 -PRKCA +FOS -NFAT5 +RPL13A -BACH1 +RPS19 -EFCAB13 +TPT1 -MCPH1 +PTMA -CLMP +RPL13 -PCED1B +RPS14 -NLK +RPS25 -EHBP1 +ATP5F1E -LURAP1L +DSTN -ST6GAL2 +RPL12 -GRIN2B +RACK1 -MT-CO3 +NAP1L1 -AADAC +RPL36 -FBXO11 +RAN -MAP3K20 +RPL37A -SLC7A11 +RPS6 -ENOSF1 +RPS2 -EXOSC3 +RPL38 -SYT13 +SET -SULT2B1 +RPS8 -SLCO1B1 +RPL26 -IGFBP1 +RPL15 -CACNA1D +CCL20 -C1R +RPL34 -GNG4 +RPS18 -DSCAML1 +NOP53 -ARL17A +HNRNPA1 -SHPK +RPS23 -TVP23C-CDRT4 +MT-ATP8 -ZBTB20 +YWHAH -TRIP4 +RPS12 -USO1 +NACA -CDKL5 +RPL35 -RAB31 +RPS10 -SUPT3H +XRCC6 -P3H2 +RPLP1 -PAFAH1B1 +TXN -GNAS +DNAJA1 -ZNF274 +ARRDC3 -TRPC1 +RPL24 -TTC28 +PSMA7 -CAMK2N1 +SNRPB -SEC31A +ATP1B3 -DHRSX +RPS11 -SH3D19 +HNRNPDL -GOLGA3 +COX6B1 -ARHGEF4 +PNN -ST6GAL2 +RPL3 -COL5A2 +RPLP0 -PNMA2 +CLU -ZFHX3 +PDCD5 -SAR1A +CA8 -ANKIB1 +RPL7 -AUTS2 +RPL32 -LAMA5 +YBX1 -TCF12 +GPX4 -CDH4 +UQCRB -TMEM30A +RPS27 -DGUOK +SOX9 -RNF213 +RPS4X -SLC35G2",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "FAT1",
+            "TM4SF1",
+            "HES1",
+            "NUAK2",
+            "ATF3",
+            "EIF4G2",
+            "TNFAIP3",
+            "NCL",
+            "PLK2",
+            "NFKBIA",
+            "SQSTM1",
+            "BHLHE40",
+            "CCL2",
+            "EZR",
+            "HSP90AB1",
+            "CRIM1",
+            "CHD2",
+            "MAFF",
+            "EIF4A1",
+            "UBC",
+            "NPM1",
+            "DUSP1",
+            "PA2G4",
+            "DDIT4"
+          ],
+          "top_down_tokens": [
+            "USP34",
+            "TFG",
+            "COPA",
+            "MORF4L2",
+            "ATG7",
+            "NDEL1",
+            "PIK3C2A",
+            "SEC24D",
+            "MSI2",
+            "MON2",
+            "VRK2",
+            "IGFBP3",
+            "VCL",
+            "COPB1",
+            "ANXA4",
+            "RCOR1",
+            "ZCCHC7",
+            "PARD3",
+            "IBTK",
+            "STRN3",
+            "GPCPD1",
+            "SOS2",
+            "MAGT1",
+            "EIF2AK3",
+            "KAT6B"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4149,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.24,
+            "tokens_per_sec": 7.61,
+            "peak_vram_mb": 4205.6
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 128,
+            "n_down_valid_unique": 123,
+            "n_duplicates_dropped": 5
+          },
+          "raw_text": "+PPP1R15A -FTH1 +FAT1 -TFG +TM4SF1 -GPCPD1 +HES1 -PARD3 +SRRM2 -USP34 +PFKFB3 -NDEL1 +PLEC -HSPA5 +BHLHE40 -IGFBP3 +NCL -ATG7 +ETS1 -RCOR1 +SQSTM1 -KAT6B +NUAK2 -COPA +ARRDC3 -KDELR2 +SERBP1 -TMEM165 +SIRT1 -MORF4L2 +EIF4G2 -PTPRJ +MYH9 -ZCCHC7 +MAFF -SEC23A +TNFAIP3 -CDC42BPA +RPL21 -NCOA2 +ZNF146 -USP34 +RPS7 -PDIA5 +RPL11 -ERLEC1 +RPS13 -MSI2 +YWHAH -MT-CO3 +GPATCH4 -PIK3C2A +UPF3B -MAP3K20 +DDIT4 -IBTK +KTN1 -SEC24D +ANKRD33B -TMEM30A +TXNIP -NF1 +CHD2 -NDEL1 +EIF4A1 -PCNX4 +PNN -FBXO11 +RPS3 -PRKCA +NAP1L1 -SOS2 +MT-ATP8 -PDLIM5 +RPL8 -ERN1 +PABPC1 -RGS17 +RPL37 -RAP1GAP2 +HSP90AB1 -SEC61A1 +CCL2 -SLCO1B3-SLCO1B7 +RPLP2 -SLCO1B3 +ATP5F1E -MON2 +PA2G4 -CDH4 +RPL31 -DAPK1 +SET -MAGT1 +RPL19 -LRP1 +RPL9 -GOSR1 +RPL36 -PSD3 +CHD3 -VCL +NPM1 -AMIGO2 +RPS27A -LTBP4 +PABPN1 -AADAC +ATF3 -USO1 +RPL36A -TPM4 +LEO1 -COL5A2 +NFKBIA -GPR39 +RPL13 -ANXA4 +RPS3A -LARP1B +SNRPB -SLC25A51 +TPM3 -TMSB10 +RPS2 -SLC7A11 +NACA -ST6GAL2 +RPS8 -CACNA1D +RSL1D1 -F2RL1 +TNIP1 -ARHGEF4 +PTMA -TRIP4 +RPL18 -GNG4 +RPL37A -AADAC +SSRP1 -KLF13 +HSPD1 -TXNDC11 +ATP1B3 -GRIN2B +EIF2S2 -NINL +UQCRB -CAMK2N1 +CA8 -GPR180 +SSB -ZNF254 +HNRNPDL -RAB31 +RPS15 -LRRC8A +RPL15 -SLC33A1 +RPS23 -EFCAB13 +RPS16 -LURAP1L +RACK1 -NLK +DDX21 -PCED1B +RPL12 -LAMA5 +TPT1 -HDAC6 +PDCD5 -SYT13 +EEF1A1 -SULT2B1 +RUVBL2 -HAS3 +MT2A -SH3D19 +RPL7A -F3 +RPS18 -IGSF11 +RPS17 -CFAP161 +RPS12 -C1R +RPS29 -CLMP +RPS6 -DSCAML1 +YBX1 -ARL17A +RPL26 -SUPT3H +CLCF1 -ATP10A +HDAC9 -TVP23C-CDRT4 +EEF2 -EXOSC3 +SON -CHFR +RPS10 -ENTPD4 +GPX4 -GOLGA3 +DNAJA1 -VRK2 +RPL13A -PDE4B +RPS15A -TVP23C +DRAP1 -GFPT1 +RPL27 -CDR2 +H1-4 -COG6 +RPL23 -ATP2A2 +NUP35 -GNB1 +PMP22 -ARL4C +RPL10A -AUTS2 +KMT2B -GORASP2 +RPS19 -RAP1GAP2 +PLK2 -SLCO1B1 +GATAD1 -ZNF274 +GPS2 -ENOSF1 +RPLP0 -ZBTB20 +PSMA7 -WDR72 +RPL38 -CDH4 +RPS27 -PNMA2 +RPS4X -CDKL5 +SLC25A5 -ZFHX3 +UBA52 -PARP4 +TCOF1 -APPBP2 +RPL5 -S100A4",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "FAT1",
+            "TM4SF1",
+            "HES1",
+            "SRRM2",
+            "PFKFB3",
+            "PLEC",
+            "BHLHE40",
+            "NCL",
+            "ETS1",
+            "SQSTM1",
+            "NUAK2",
+            "ARRDC3",
+            "SERBP1",
+            "SIRT1",
+            "EIF4G2",
+            "MYH9",
+            "MAFF",
+            "TNFAIP3",
+            "RPL21",
+            "ZNF146",
+            "RPS7",
+            "RPL11",
+            "RPS13",
+            "YWHAH"
+          ],
+          "top_down_tokens": [
+            "FTH1",
+            "TFG",
+            "GPCPD1",
+            "PARD3",
+            "USP34",
+            "NDEL1",
+            "HSPA5",
+            "IGFBP3",
+            "ATG7",
+            "RCOR1",
+            "KAT6B",
+            "COPA",
+            "KDELR2",
+            "TMEM165",
+            "MORF4L2",
+            "PTPRJ",
+            "ZCCHC7",
+            "SEC23A",
+            "CDC42BPA",
+            "NCOA2",
+            "PDIA5",
+            "ERLEC1",
+            "MSI2",
+            "MT-CO3",
+            "PIK3C2A"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4149,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 68.31,
+            "tokens_per_sec": 7.5,
+            "peak_vram_mb": 4205.6
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 127,
+            "n_down_valid_unique": 123,
+            "n_duplicates_dropped": 6
+          },
+          "raw_text": "+TM4SF1 -GPCPD1 +SRRM2 -FTH1 +MT-ND4 -PARD3 +MT-ND2 -USP34 +MT-ATP8 -TFG +PPP1R15A -PTPRJ +MT-ND5 -ATG7 +RPS13 -NDEL1 +FAT1 -GRB10 +RPL36A -COPA +ETS1 -MORF4L2 +RPL36 -IBTK +PFKFB3 -CDC42BPA +RPL18 -VCL +KTN1 -KAT6B +VIM -SEC24D +RPL13A -NDEL1 +TNIP1 -RCOR1 +RPL21 -STRN3 +TPT1 -PRKCA +RPL31 -NCOA2 +NCL -MSI2 +RPL8 -SLCO1B3-SLCO1B7 +EIF4A1 -MAP1B +RPS3 -ERLEC1 +NAP1L1 -GOSR1 +ATP5F1E -NFAT5 +RPL11 -IGFBP3 +EIF4G2 -ANXA4 +RPL23 -MAP2K4 +PDCD5 -ARIH1 +RAN -ZCCHC7 +RPS27A -RAP1GAP2 +RPLP2 -RGS17 +RPS16 -PDIA5 +RPS8 -SLC25A51 +RPS15A -RHEB +RPL19 -BMPR2 +PABPC1 -MAGT1 +RPL17 -GNG4 +RPL37 -MON2 +NPM1 -AMIGO2 +RPS6 -FBXO11 +RPL7A -AUTS2 +RPS17 -GPR39 +RPS19 -ZBTB20 +RPL35 -PCNX4 +SF3B2 -GPATCH2L +RPL38 -ENOSF1 +RPS12 -TPM4 +SET -CDH4 +RPL5 -CDH4 +RPS29 -TRIP4 +NACA -AADAC +HSP90AB1 -KLF13 +RPL12 -ERN1 +RPL7 -GRIN2B +SLC25A5 -SOS2 +RPS23 -ST6GAL2 +SERBP1 -GNAS +RPL9 -GNB1 +RPS7 -LURAP1L +PTMA -CDR2 +RPS2 -SLCO1B1 +PNN -IGSF11 +RPL26 -SLC7A11 +HNRNPDL -GPR180 +RPL27 -CACNA1D +RPL37A -CLMP +HNRNPA1 -DSCAML1 +RPS20 -ARL17A +PA2G4 -C5AR1 +RPS25 -SH3D19 +RPS5 -DAPK1 +PABPN1 -NLK +BTF3 -SEC23A +RPS21 -NINL +SQSTM1 -TRIB1 +RACK1 -VRK2 +EIF1 -ZNF274 +RPL23A -SLC35G2 +RPL28 -SHPK +NME2 -ARHGEF4 +PSMD8 -BACH1 +DSTN -CDC42BPA +GPX4 -ATP9B +EIF2S2 -SUPT3H +RPL34 -ZFHX3 +UQCRB -MT-CO3 +EIF5B -ZNF254 +SLC25A3 -SLCO1B3 +COX6B1 -PCED1B +RPS14 -CLIP1 +RPL13 -RAB31 +HSPD1 -CDKL5 +NOP53 -GLIPR1 +EEF1D -CFAP161 +RPL3 -EFCAB13 +YWHAH -PNMA2 +RPS27 -TCF12 +RPLP0 -KDELR2 +YBX1 -SEMA4B +RPS10 -LAMA5 +RPLP1 -ATG13 +RPL15 -CAMK2N1 +RSL1D1 -DHRSX +TFPI2 -COL5A2 +RPS15 -CHFR +MYH9 -TTC28 +RPL10A -TVP23C-CDRT4 +ASTN2 -USP34 +TNIP1 -SEC61A1 +TXN -AADAC +RPS18 -ITGB4 +RPL32 -STXBP5 +PLEC -RBFOX3 +RPL4 -HSPA5 +RPS4X -ZMYND8 +ZC3H13 -GOLGA3 +RPL24 -PDE4B +PSMA7 -EPHB2 +UBA52 -PDLIM5 +RPS3A -SETX +RPS11 -ETV6 +DDX21 -C1R +ANP32B -TRPC1 +DKC1 -CD68 +EEF1A1 -EHBP1",
+          "top_up_tokens": [
+            "TM4SF1",
+            "SRRM2",
+            "MT-ND4",
+            "MT-ND2",
+            "MT-ATP8",
+            "PPP1R15A",
+            "MT-ND5",
+            "RPS13",
+            "FAT1",
+            "RPL36A",
+            "ETS1",
+            "RPL36",
+            "PFKFB3",
+            "RPL18",
+            "KTN1",
+            "VIM",
+            "RPL13A",
+            "TNIP1",
+            "RPL21",
+            "TPT1",
+            "RPL31",
+            "NCL",
+            "RPL8",
+            "EIF4A1",
+            "RPS3"
+          ],
+          "top_down_tokens": [
+            "GPCPD1",
+            "FTH1",
+            "PARD3",
+            "USP34",
+            "TFG",
+            "PTPRJ",
+            "ATG7",
+            "NDEL1",
+            "GRB10",
+            "COPA",
+            "MORF4L2",
+            "IBTK",
+            "CDC42BPA",
+            "VCL",
+            "KAT6B",
+            "SEC24D",
+            "RCOR1",
+            "STRN3",
+            "PRKCA",
+            "NCOA2",
+            "MSI2",
+            "SLCO1B3-SLCO1B7",
+            "MAP1B",
+            "ERLEC1",
+            "GOSR1"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "PPP1R15A",
+          "mean_lfc": 0.3529,
+          "mean_res": 0.2087
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": 0.3004,
+          "mean_res": 0.1766
+        },
+        {
+          "gene": "HSP90AB1",
+          "mean_lfc": 0.25,
+          "mean_res": 0.1113
+        },
+        {
+          "gene": "NPM1",
+          "mean_lfc": 0.2093,
+          "mean_res": 0.0874
+        },
+        {
+          "gene": "FAT1",
+          "mean_lfc": 0.2057,
+          "mean_res": 0.185
+        },
+        {
+          "gene": "MYH9",
+          "mean_lfc": 0.1991,
+          "mean_res": 0.0571
+        },
+        {
+          "gene": "SRRM2",
+          "mean_lfc": 0.1953,
+          "mean_res": 0.1551
+        },
+        {
+          "gene": "EIF4G2",
+          "mean_lfc": 0.1868,
+          "mean_res": 0.1604
+        },
+        {
+          "gene": "RPS3",
+          "mean_lfc": 0.1844,
+          "mean_res": 0.0845
+        },
+        {
+          "gene": "TM4SF1",
+          "mean_lfc": 0.1803,
+          "mean_res": 0.2042
+        },
+        {
+          "gene": "PFKFB3",
+          "mean_lfc": 0.1699,
+          "mean_res": 0.147
+        },
+        {
+          "gene": "SQSTM1",
+          "mean_lfc": 0.1695,
+          "mean_res": 0.1211
+        },
+        {
+          "gene": "BHLHE40",
+          "mean_lfc": 0.1695,
+          "mean_res": 0.1348
+        },
+        {
+          "gene": "ETS1",
+          "mean_lfc": 0.1596,
+          "mean_res": 0.1402
+        },
+        {
+          "gene": "RPL21",
+          "mean_lfc": 0.1478,
+          "mean_res": 0.1209
+        },
+        {
+          "gene": "RPL11",
+          "mean_lfc": 0.1465,
+          "mean_res": 0.1025
+        },
+        {
+          "gene": "PLEC",
+          "mean_lfc": 0.1455,
+          "mean_res": 0.0684
+        },
+        {
+          "gene": "RPS13",
+          "mean_lfc": 0.1411,
+          "mean_res": 0.1326
+        },
+        {
+          "gene": "TNIP1",
+          "mean_lfc": 0.1401,
+          "mean_res": 0.0847
+        },
+        {
+          "gene": "EIF4A1",
+          "mean_lfc": 0.1389,
+          "mean_res": 0.1204
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "PARD3",
+          "mean_lfc": -0.2822,
+          "mean_res": -0.242
+        },
+        {
+          "gene": "USP34",
+          "mean_lfc": -0.2542,
+          "mean_res": -0.2277
+        },
+        {
+          "gene": "MT-CO3",
+          "mean_lfc": -0.2534,
+          "mean_res": -0.0509
+        },
+        {
+          "gene": "IGFBP3",
+          "mean_lfc": -0.2204,
+          "mean_res": -0.1472
+        },
+        {
+          "gene": "MORF4L2",
+          "mean_lfc": -0.2151,
+          "mean_res": -0.2061
+        },
+        {
+          "gene": "TFG",
+          "mean_lfc": -0.2101,
+          "mean_res": -0.2032
+        },
+        {
+          "gene": "GPCPD1",
+          "mean_lfc": -0.1968,
+          "mean_res": -0.2017
+        },
+        {
+          "gene": "ATG7",
+          "mean_lfc": -0.1885,
+          "mean_res": -0.155
+        },
+        {
+          "gene": "ZCCHC7",
+          "mean_lfc": -0.1869,
+          "mean_res": -0.1483
+        },
+        {
+          "gene": "COPA",
+          "mean_lfc": -0.1835,
+          "mean_res": -0.1771
+        },
+        {
+          "gene": "MSI2",
+          "mean_lfc": -0.178,
+          "mean_res": -0.1558
+        },
+        {
+          "gene": "MT-ND1",
+          "mean_lfc": -0.1685,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "FTH1",
+          "mean_lfc": -0.1653,
+          "mean_res": -0.1753
+        },
+        {
+          "gene": "VCL",
+          "mean_lfc": -0.1603,
+          "mean_res": -0.11
+        },
+        {
+          "gene": "RCOR1",
+          "mean_lfc": -0.1519,
+          "mean_res": -0.1326
+        },
+        {
+          "gene": "MT-ATP6",
+          "mean_lfc": -0.1499,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "PTPRJ",
+          "mean_lfc": -0.1453,
+          "mean_res": -0.1453
+        },
+        {
+          "gene": "NDEL1",
+          "mean_lfc": -0.145,
+          "mean_res": -0.1422
+        },
+        {
+          "gene": "SEC24D",
+          "mean_lfc": -0.1413,
+          "mean_res": -0.1183
+        },
+        {
+          "gene": "IBTK",
+          "mean_lfc": -0.1397,
+          "mean_res": -0.1295
+        }
+      ]
+    },
+    {
+      "pert_id": "tahoe_ifng_zeroshot",
+      "label": "IFNG (cytokine, zero-shot on Tahoe)",
+      "dataset": "tahoe",
+      "cell_idx": 80,
+      "cell_id": "95_109_003-lib_1902",
+      "pert_class": "cytokine",
+      "transfer_mode": "zero_shot_cross_perturbation_type",
+      "smiles_source": "kg_sentences.json['IFNG']",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4912,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 68.93,
+            "tokens_per_sec": 7.43,
+            "peak_vram_mb": 4336.1
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 127,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 3
+          },
+          "raw_text": "+PPP1R15A -GAPDH +FAT1 -FTH1 +PLEC -IGFBP4 +CENPF -KCTD9 +ZFP36 -SERPINE1 +ATF3 -FNDC3B +SFPQ -TMSB10 +KDM6B -MT-ND4 +CHD2 -ITGB1 +HIVEP2 -GPCPD1 +EIF5 -ARHGAP26 +ZBTB10 -FBXL20 +HNRNPH3 -ETNK1 +BTG1 -SBF2 +CPEB2 -MT-CO3 +IER2 -ANKRD11 +CAVIN1 -NDRG1 +CAMTA1 -NT5C2 +BIRC3 -PTPRJ +SQSTM1 -PRRC1 +JUN -MT-CO1 +AHNAK -MT-ATP6 +NCL -MT-ND5 +NR1D1 -GPI +TCF7L2 -PDZD8 +HNRNPU -MYO1E +PNRC1 -TMEM165 +HES1 -ARPC2 +UGCG -MT-CYB +ALCAM -TTC3 +ZFP36L1 -CAST +TNKS1BP1 -VMP1 +NFKB2 -PNPLA8 +TNFAIP2 -PDIA5 +SON -TBC1D8 +NR1D2 -NF1 +CHMP4B -RNF13 +RSRC2 -ANAPC5 +HNRNPH1 -MICAL2 +ANKLE2 -MON2 +ANKRD33B -CA12 +GJC1 -GLG1 +HNRNPDL -RPS24 +NFKBIA -SLCO1B3-SLCO1B7 +SIRT1 -KHDC4 +GEM -CEP95 +BAZ1B -COPB1 +USP43 -NBAS +SRRM2 -TMEM263 +CALM2 -MT-ND2 +TNFAIP3 -SEC24D +BRD4 -RPL28 +ASXL1 -CALU +CLIP2 -MYO1D +JAG1 -EPAS1 +TXNRD1 -PPFIBP1 +ETS2 -CBLB +CD2AP -TVP23C +TET3 -WASF2 +BAZ1A -AP3B1 +CHD1 -CBFA2T2 +HNRNPUL1 -POLR2A +MAFF -ERLEC1 +TRIML2 -EFNA5 +LMNA -PPIB +HNRNPA2B1 -RNF38 +PRRC2C -LRP1 +EIF3A -PIK3C2A +GADD45B -CREB3L2 +NFKBIB -ZMYND8 +XPO1 -MT-CO2 +SLC3A2 -SLCO1B3-SLCO1B7 +SLC35F2 -DIP2B +YY1 -NDEL1 +TERF2IP -ACBD3 +TRIO -FBXL2 +EZR -SEC24A +HSPH1 -RERE +KTN1 -TMEM39A +HNRNPM -HDLBP +PRPF40A -KIF16B +DNAJA1 -ATG7 +STIP1 -USP48 +EDN1 -MT-ND1 +FOSL2 -RUFY2 +JUNB -HSPA5 +EIF4G2 -ALDOA +KIF5B -SEC31A +EIF4G1 -ABTB3 +CADM1 -HM13 +H1-10 -WWTR1 +REST -GORASP2 +ERBIN -EVI5 +SOX9 -MYO1D +KLF6 -NEK6 +DDX5 -RRBP1 +LSM14A -OSMR +YWHAH -ZCCHC7 +SPEN -LMAN1 +CTNNB1 -BTBD10 +FXR1 -DOCK4 +PPP1R9B -RIN2 +IER5 -SKIC3 +EIF5A -COPA +PA2G4 -GFPT1 +PNN -EIF2AK3 +HNRNPF -ITGA2 +CDV3 -CSGALNACT2 +PPM1G -SCD +EIF5B -ARF4 +TNFRSF12A -KDELR2 +NOC2L -CAPNS1 +PKM -USP34 +EBNA1BP2 -MBD5 +NOM1 -TBC1D23 +USP7 -SELENOF +HDGF -AP2B1 +MYH9 -PNPT1 +SMC3 -BMPR2 +CA8 -MT-ND4L +BAZ1B -MARF1 +MAP7D1 -CRTAC1 +DRAP1 -NUP214 +YWHAE -MAPK8 +SMC1A -ERN1 +SRP9 -SPIN1 +ANP32E -COG6 +HSPE1 -SOS2",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "FAT1",
+            "PLEC",
+            "CENPF",
+            "ZFP36",
+            "ATF3",
+            "SFPQ",
+            "KDM6B",
+            "CHD2",
+            "HIVEP2",
+            "EIF5",
+            "ZBTB10",
+            "HNRNPH3",
+            "BTG1",
+            "CPEB2",
+            "IER2",
+            "CAVIN1",
+            "CAMTA1",
+            "BIRC3",
+            "SQSTM1",
+            "JUN",
+            "AHNAK",
+            "NCL",
+            "NR1D1",
+            "TCF7L2"
+          ],
+          "top_down_tokens": [
+            "GAPDH",
+            "FTH1",
+            "IGFBP4",
+            "KCTD9",
+            "SERPINE1",
+            "FNDC3B",
+            "TMSB10",
+            "MT-ND4",
+            "ITGB1",
+            "GPCPD1",
+            "ARHGAP26",
+            "FBXL20",
+            "ETNK1",
+            "SBF2",
+            "MT-CO3",
+            "ANKRD11",
+            "NDRG1",
+            "NT5C2",
+            "PTPRJ",
+            "PRRC1",
+            "MT-CO1",
+            "MT-ATP6",
+            "MT-ND5",
+            "GPI",
+            "PDZD8"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4912,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.63,
+            "tokens_per_sec": 7.57,
+            "peak_vram_mb": 4336.1
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 126,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 4
+          },
+          "raw_text": "+PPP1R15A -GAPDH +FAT1 -FTH1 +ZFP36 -KCTD9 +HIVEP2 -ETNK1 +BIRC3 -NT5C2 +KDM6B -GPCPD1 +PNRC1 -IGFBP4 +TNFAIP2 -MYO1E +PLEC -MT-CO1 +HNRNPH3 -FBXL20 +JUN -MT-ND4 +CADM1 -SBF2 +IER2 -FNDC3B +CENPF -MT-ND5 +NCL -MT-CO3 +NFKB2 -PRRC1 +ALCAM -ZCCHC7 +IER5 -ANKRD11 +NFKBIA -MT-ATP6 +SFPQ -MON2 +EIF5 -MT-CYB +ATF3 -PDIA5 +HNRNPA2B1 -TTC3 +CAMTA1 -RNF13 +UGCG -CAST +SQSTM1 -PIK3C2A +TNKS1BP1 -TMEM165 +CAVIN1 -CA12 +HNRNPDL -NF1 +CALM2 -RAB1A +AHNAK -NF1 +CHMP4B -NDRG1 +HSPH1 -COPA +CPEB2 -SLCO1B3-SLCO1B7 +CHD2 -LRP1 +SIRT1 -WASF2 +DRAP1 -PDLIM5 +DNAJA1 -CBLB +HNRNPU -ARHGAP26 +NFKBIZ -RUFY2 +LMNA -PDZD8 +CCL2 -PARD3 +BTG1 -VMP1 +PHLDA1 -MT-ND2 +HES1 -COPB1 +TNFAIP3 -NBAS +GJC1 -SKIC3 +SLC3A2 -EFNA5 +GADD45B -ATG7 +IRF1 -CSGALNACT2 +TRIM28 -USP34 +ZFP36L1 -MYO1D +YY1 -AP3B1 +TET3 -DIP2B +PKM -STRN +BAZ1B -POLR2A +DDX5 -TTC17 +EIF4G1 -MT-ATP8 +HNRNPH1 -TBC1D8 +PNN -TBC1D23 +KLF6 -GLG1 +PIM3 -CCNI +SRRM2 -AP2B1 +CHD4 -FBXL2 +TXNRD1 -ANAPC5 +HNRNPM -TVP23C +TPM3 -SEC24D +AXL -MARF1 +EIF5A -MT-CO2 +ENO1 -PMM2 +NFKBIB -COG5 +EIF4G2 -PNPLA8 +EDN1 -TMEM263 +ETS1 -PCSK5 +GEM -TRPC4AP +JUNB -MBD5 +SSB -WWTR1 +MCL1 -SEC31A +ASXL1 -MT-ND1 +TNFRSF12A -HIBADH +CTNNB1 -GORASP2 +BCL3 -ARF4 +EIF5B -ARFGAP3 +NPM1 -MON2 +MYC -BTBD10 +SPEN -GOSR1 +PRC1 -HM13 +CLIP2 -EXOC6B +UGDH -GCC2 +SET -IQGAP1 +ATP2B4 -CEP95 +MAFF -CAPNS1 +ANP32A -ITGA2 +TUBB4B -RASA2 +NASP -ACBD3 +TCF7L2 -COPB2 +CCT5 -SOS2 +CA8 -EIF2AK3 +EPB41L2 -TNFRSF11A +YWHAH -PTPRA +MSH6 -PPFIBP1 +FOSL2 -FBXO34 +HNRNPU -COG6 +G3BP1 -NDEL1 +COL7A1 -EPAS1 +KRT8 -RALGAPB +PRPF40A -PDXDC1 +ZNF462 -RAB8B +FOSL1 -TMEM39A +STIP1 -TENT2 +HSP90AA1 -RAB22A +USP43 -ZMYND8 +EZR -CREB3L2 +PVR -AUTS2 +UGCG -KANSL1 +SMC1A -JCAD +MAP7D1 -SCAI +ANP32E -RIC1 +HNRNPUL1 -NLK +JAG1 -KIF16B +HDGF -RPAP2 +RPS7 -CYFIP2 +KRT18 -CAMKMT +KTN1 -MT-ND4L +CHD3 -NUP214 +IRF3 -SLC41A2 +TRIO -SLCO1B3 +HSPE1 -ATG10",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "FAT1",
+            "ZFP36",
+            "HIVEP2",
+            "BIRC3",
+            "KDM6B",
+            "PNRC1",
+            "TNFAIP2",
+            "PLEC",
+            "HNRNPH3",
+            "JUN",
+            "CADM1",
+            "IER2",
+            "CENPF",
+            "NCL",
+            "NFKB2",
+            "ALCAM",
+            "IER5",
+            "NFKBIA",
+            "SFPQ",
+            "EIF5",
+            "ATF3",
+            "HNRNPA2B1",
+            "CAMTA1",
+            "UGCG"
+          ],
+          "top_down_tokens": [
+            "GAPDH",
+            "FTH1",
+            "KCTD9",
+            "ETNK1",
+            "NT5C2",
+            "GPCPD1",
+            "IGFBP4",
+            "MYO1E",
+            "MT-CO1",
+            "FBXL20",
+            "MT-ND4",
+            "SBF2",
+            "FNDC3B",
+            "MT-ND5",
+            "MT-CO3",
+            "PRRC1",
+            "ZCCHC7",
+            "ANKRD11",
+            "MT-ATP6",
+            "MON2",
+            "MT-CYB",
+            "PDIA5",
+            "TTC3",
+            "RNF13",
+            "CAST"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4912,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.73,
+            "tokens_per_sec": 7.56,
+            "peak_vram_mb": 4336.1
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 126,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 4
+          },
+          "raw_text": "+PPP1R15A -FTH1 +FAT1 -GAPDH +ATF3 -KCTD9 +ALCAM -HELZ +HIVEP2 -PTPRJ +TNFAIP2 -NDRG1 +KDM6B -IGFBP4 +ZFP36 -TMSB10 +JUN -FNDC3B +IER2 -ETNK1 +PLEC -NT5C2 +EIF5 -MYO1E +BTG1 -FBXL20 +ZFP36L1 -SBF2 +BIRC3 -MT-ND4 +SFPQ -MT-CO3 +HNRNPU -MT-ND5 +CHD2 -MT-CO1 +NFKB2 -PRRC1 +HNRNPH3 -RASA2 +CPEB2 -GPCPD1 +HES1 -MT-ATP6 +SQSTM1 -FBXL2 +NCL -WASF2 +FOSL1 -ARHGAP26 +PNRC1 -PCSK5 +UGCG -RAB1A +AHNAK -MT-CYB +KLF6 -RUFY2 +NRG1 -ANAPC5 +SRRM2 -MON2 +TRIML2 -TMEM165 +CALM2 -TTC3 +TCF7L2 -TBC1D8 +NR1D1 -PDIA5 +MARCKS -CA12 +CAVIN1 -CBLB +CENPF -COPA +GADD45B -NBAS +JAG1 -PIK3C2A +TNFAIP3 -ZCCHC7 +SON -ITCH +ETS1 -RNF13 +BAZ1B -ANKRD11 +RSRC2 -FLNB +DDX5 -TMEM39A +HNRNPA2B1 -PLEKHA1 +IER5 -PNPLA8 +PLK2 -TTC17 +TNKS1BP1 -NF1 +HNRNPDL -EPAS1 +CHMP4B -WWTR1 +HSPH1 -TMEM263 +MAFF -MSI2 +JUNB -RAB8B +TXNRD1 -LRP1 +EIF5B -POLR2A +SLC3A2 -ZFC3H1 +TRIO -RYK +TGFB2 -GLG1 +HNRNPH1 -RRBP1 +CAMTA1 -ACBD3 +EDN1 -KHDC4 +ODC1 -GORASP2 +H3-3B -TRPC4AP +GEM -NDEL1 +CDK6 -NT5C2 +ATP2B4 -COG5 +HNRNPUL1 -CEP95 +MYC -ATG7 +HNRNPM -CAST +SLC30A1 -FHIP2A +DNAJA1 -AP2B1 +CADM1 -SLCO1B3-SLCO1B7 +NFKBIZ -TVP23C +PHLDA1 -CSGALNACT2 +CHD1 -SEC24D +HMGCS1 -COPB1 +GADD45A -MYO1D +NUAK2 -RPS24 +CD2AP -NUP214 +CCL2 -VMP1 +BAZ1A -RABGEF1 +CCN1 -AP3B1 +GJC1 -MT-ND2 +CLIP2 -PPFIBP1 +SEMA3C -FAM168A +EIF4G1 -MT-ATP8 +CHD3 -FBXL5 +USP43 -ZMYND8 +KTN1 -PPIB +PRPF40A -HDLBP +EIF4G2 -PDLIM5 +SIRT1 -USP48 +LMNA -TBC1D23 +FOSL2 -SEC31A +UGDH -SLCO1B3-SLCO1B7 +HNRNPD -ARPC2 +YWHAE -IQGAP1 +PNN -SEC24A +TNFRSF12A -MT-ND1 +ETS2 -ADAM17 +YY1 -ARF4 +CRIM1 -CREB3L2 +JUND -CBFA2T2 +KLF10 -WWP1 +SPEN -GFPT1 +EZR -DIP2B +EIF3A -RPS6KC1 +NFKBIA -ERLEC1 +NFE2L2 -PARD3 +AXL -RALGAPB +SWAP70 -CD109 +EIF5A -PMM2 +CSRNP1 -ABTB3 +ERBIN -SRP54 +TRIM28 -DCBLD1 +UGCG -SHANK2 +MSH6 -PPARD +KIF5B -KIF16B +YWHAZ -RHPN2 +SSB -DHRS3 +NFKBIB -HM13 +CHD4 -GOLT1B +USP43 -COG6 +TERF2IP -FBXO34 +MCL1 -BLTP1 +RASEF -MIPOL1",
+          "top_up_tokens": [
+            "PPP1R15A",
+            "FAT1",
+            "ATF3",
+            "ALCAM",
+            "HIVEP2",
+            "TNFAIP2",
+            "KDM6B",
+            "ZFP36",
+            "JUN",
+            "IER2",
+            "PLEC",
+            "EIF5",
+            "BTG1",
+            "ZFP36L1",
+            "BIRC3",
+            "SFPQ",
+            "HNRNPU",
+            "CHD2",
+            "NFKB2",
+            "HNRNPH3",
+            "CPEB2",
+            "HES1",
+            "SQSTM1",
+            "NCL",
+            "FOSL1"
+          ],
+          "top_down_tokens": [
+            "FTH1",
+            "GAPDH",
+            "KCTD9",
+            "HELZ",
+            "PTPRJ",
+            "NDRG1",
+            "IGFBP4",
+            "TMSB10",
+            "FNDC3B",
+            "ETNK1",
+            "NT5C2",
+            "MYO1E",
+            "FBXL20",
+            "SBF2",
+            "MT-ND4",
+            "MT-CO3",
+            "MT-ND5",
+            "MT-CO1",
+            "PRRC1",
+            "RASA2",
+            "GPCPD1",
+            "MT-ATP6",
+            "FBXL2",
+            "WASF2",
+            "ARHGAP26"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "PPP1R15A",
+          "mean_lfc": 0.3591,
+          "mean_res": 0.2148
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": 0.2695,
+          "mean_res": 0.1457
+        },
+        {
+          "gene": "PLEC",
+          "mean_lfc": 0.2595,
+          "mean_res": 0.1825
+        },
+        {
+          "gene": "HIVEP2",
+          "mean_lfc": 0.237,
+          "mean_res": 0.1827
+        },
+        {
+          "gene": "FAT1",
+          "mean_lfc": 0.2154,
+          "mean_res": 0.1948
+        },
+        {
+          "gene": "BIRC3",
+          "mean_lfc": 0.199,
+          "mean_res": 0.175
+        },
+        {
+          "gene": "SFPQ",
+          "mean_lfc": 0.195,
+          "mean_res": 0.1481
+        },
+        {
+          "gene": "CHD2",
+          "mean_lfc": 0.1933,
+          "mean_res": 0.1428
+        },
+        {
+          "gene": "ZFP36",
+          "mean_lfc": 0.1868,
+          "mean_res": 0.1874
+        },
+        {
+          "gene": "ATF3",
+          "mean_lfc": 0.1865,
+          "mean_res": 0.1568
+        },
+        {
+          "gene": "KDM6B",
+          "mean_lfc": 0.1799,
+          "mean_res": 0.1735
+        },
+        {
+          "gene": "HNRNPH3",
+          "mean_lfc": 0.1795,
+          "mean_res": 0.1438
+        },
+        {
+          "gene": "SQSTM1",
+          "mean_lfc": 0.1782,
+          "mean_res": 0.1299
+        },
+        {
+          "gene": "HNRNPU",
+          "mean_lfc": 0.1778,
+          "mean_res": 0.1251
+        },
+        {
+          "gene": "JUN",
+          "mean_lfc": 0.1773,
+          "mean_res": 0.1482
+        },
+        {
+          "gene": "EIF5",
+          "mean_lfc": 0.1725,
+          "mean_res": 0.1407
+        },
+        {
+          "gene": "TNFAIP2",
+          "mean_lfc": 0.1603,
+          "mean_res": 0.1438
+        },
+        {
+          "gene": "IER2",
+          "mean_lfc": 0.159,
+          "mean_res": 0.1448
+        },
+        {
+          "gene": "CENPF",
+          "mean_lfc": 0.1564,
+          "mean_res": 0.134
+        },
+        {
+          "gene": "ALCAM",
+          "mean_lfc": 0.1432,
+          "mean_res": 0.1348
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "GAPDH",
+          "mean_lfc": -0.4418,
+          "mean_res": -0.3268
+        },
+        {
+          "gene": "MT-CO3",
+          "mean_lfc": -0.3646,
+          "mean_res": -0.162
+        },
+        {
+          "gene": "MT-CO1",
+          "mean_lfc": -0.3107,
+          "mean_res": -0.1889
+        },
+        {
+          "gene": "MT-ND4",
+          "mean_lfc": -0.3091,
+          "mean_res": -0.2475
+        },
+        {
+          "gene": "MT-ATP6",
+          "mean_lfc": -0.3008,
+          "mean_res": -0.1509
+        },
+        {
+          "gene": "FNDC3B",
+          "mean_lfc": -0.2852,
+          "mean_res": -0.2549
+        },
+        {
+          "gene": "KCTD9",
+          "mean_lfc": -0.272,
+          "mean_res": -0.2577
+        },
+        {
+          "gene": "TMSB10",
+          "mean_lfc": -0.2548,
+          "mean_res": -0.1626
+        },
+        {
+          "gene": "IGFBP4",
+          "mean_lfc": -0.2547,
+          "mean_res": -0.2319
+        },
+        {
+          "gene": "FTH1",
+          "mean_lfc": -0.2541,
+          "mean_res": -0.2641
+        },
+        {
+          "gene": "MT-ND5",
+          "mean_lfc": -0.2441,
+          "mean_res": -0.1907
+        },
+        {
+          "gene": "SBF2",
+          "mean_lfc": -0.2298,
+          "mean_res": -0.1989
+        },
+        {
+          "gene": "NDRG1",
+          "mean_lfc": -0.214,
+          "mean_res": -0.1854
+        },
+        {
+          "gene": "NT5C2",
+          "mean_lfc": -0.2111,
+          "mean_res": -0.1815
+        },
+        {
+          "gene": "ETNK1",
+          "mean_lfc": -0.2027,
+          "mean_res": -0.1972
+        },
+        {
+          "gene": "MYO1E",
+          "mean_lfc": -0.1961,
+          "mean_res": -0.1729
+        },
+        {
+          "gene": "MT-CYB",
+          "mean_lfc": -0.1939,
+          "mean_res": -0.1158
+        },
+        {
+          "gene": "GPCPD1",
+          "mean_lfc": -0.1843,
+          "mean_res": -0.1893
+        },
+        {
+          "gene": "MT-ND1",
+          "mean_lfc": -0.1811,
+          "mean_res": -0.0126
+        },
+        {
+          "gene": "FBXL20",
+          "mean_lfc": -0.1733,
+          "mean_res": -0.1678
+        }
+      ]
+    },
+    {
+      "pert_id": "tahoe_tgfb1_zeroshot",
+      "label": "TGFB1 (cytokine, zero-shot on Tahoe)",
+      "dataset": "tahoe",
+      "cell_idx": 80,
+      "cell_id": "95_109_003-lib_1902",
+      "pert_class": "cytokine",
+      "transfer_mode": "zero_shot_cross_perturbation_type",
+      "smiles_source": "kg_sentences.json['TGFB1']",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4432,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 66.98,
+            "tokens_per_sec": 7.64,
+            "peak_vram_mb": 4252.2
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 120,
+            "n_down_valid_unique": 128,
+            "n_duplicates_dropped": 8
+          },
+          "raw_text": "+MDM2 -GAPDH +MON2 -TMSB10 +SRRM2 -FTL +SSH2 -RPL35A +VPS13C -RPL12 +GBE1 -FTH1 +GPHN -SAT1 +RALGAPB -PTMA +FDXR -RPL26 +COL7A1 -IGFBP4 +BTBD10 -KRT7 +XPC -RPS16 +RALGAPB -KRT81 +PTEN -AKR1C2 +ASCC3 -RPS6 +CERS5 -ALDH1A1 +YEATS2 -TPT1 +IFT43 -EIF1 +UBASH3B -RPLP1 +PKN2 -RPL23 +MYH9 -PFN1 +MAST4 -RPLP0 +ZFPM1 -RPLP2 +MACF1 -RPL34 +TBC1D22A -KLF6 +LMBR1 -RPS8 +SGMS1 -LDHB +TASOR2 -RPS3 +SMYD3 -RPL38 +ASAP1 -TKT +AQR -RPS29 +DIP2C -KRT18 +KCNMA1 -RPS12 +KDM4C -RPL32 +KDM7A -HSP90B1 +TMEM131 -RPS21 +HIVEP2 -VIM +TANC1 -RPS27A +MVB12B -ALDH3A1 +AHNAK2 -RPL13A +ARFGEF1 -RPS24 +CREBBP -RPL15 +CASK -RPL7 +ABL2 -HSPD1 +MET -PABPC1 +PLCXD2 -S100A10 +ASCC3 -RPS27 +GOLGA3 -RACK1 +AMOTL1 -RPL35 +PLD5 -RPS23 +CHD2 -LDHA +SPTLC1 -RPL28 +ZFPM1 -GSTP1 +UBASH3B -RPL37A +BTBD10 -RPS20 +SLC12A4 -RPL39 +LAMC1 -RPS14 +LAMC2 -TXN +RUNX1 -RPL19 +BACE2 -RPL8 +ZFAND6 -S100A6 +SKI -ACTB +ACER2 -CRIP1 +C1ORF198 -UQCRB +CIC -ACTG1 +FAM120B -RPL7A +NOS1AP -RPS25 +CYFIP1 -RPL30 +CEP250 -RPS17 +APP -MT-ND4 +CYTH1 -RPL36 +YEATS2 -RPL31 +KITLG -RPS5 +DCUN1D3 -UBC +REC8 -PSMA7 +GALNT18 -RPS19 +INSYN2A -RPL17 +SZT2 -RPL27 +RBM23 -RPL9 +SETD1A -RPL10A +MT-ND6 -TMSB4X +SLC35F5 -EIF3K +BRD9 -TPI1 +PPP2R2C -COX4I1 +RAB3GAP2 -MT-CO1 +DCBLD2 -HSPA5 +MET -ALDOA +MAPK8IP3 -RPS11 +EXOC6B -RPL27A +ANO6 -RPS13 +EPC2 -PTP4A2 +DHX32 -SPINT2 +CHFR -WASF2 +KCNQ3 -PPDPF +VPS52 -NME2 +ZNF674 -S100A11 +CEP120 -HMGA1 +CYFIP2 -AKR1B1 +ADGRA3 -PDCD5 +TRMT61B -MARCKS +HOXB6 -MT2A +DMXL2 -PKM +CSRNP2 -LGALS1 +AGAP1 -ATP5F1E +CHTOP -RPL11 +ENGASE -RPL18 +WDR33 -RPL5 +SAMD4A -RPL13 +TANK -EIF4A1 +NCEH1 -SLC25A6 +ELK4 -G6PD +REC8 -MAP1LC3B +RAB28 -VDAC1 +ZDHHC13 -NQO1 +CYP27C1 -RPS15 +SIPA1L1 -MT-CO3 +BAHCC1 -RSL1D1 +PRDM11 -TOMM20 +URB2 -KPNB1 +ERCC6 -C15ORF48 +CAPRIN2 -NACA +FNIP1 -PNRC1 +KAT8 -SF3B2 +ANAPC2 -MIF +ZNF180 -TOMM7 +ZNF740 -RPL4 +DAPK1 -UBB +ZNF587 -IER3",
+          "top_up_tokens": [
+            "MDM2",
+            "MON2",
+            "SRRM2",
+            "SSH2",
+            "VPS13C",
+            "GBE1",
+            "GPHN",
+            "RALGAPB",
+            "FDXR",
+            "COL7A1",
+            "BTBD10",
+            "XPC",
+            "PTEN",
+            "ASCC3",
+            "CERS5",
+            "YEATS2",
+            "IFT43",
+            "UBASH3B",
+            "PKN2",
+            "MYH9",
+            "MAST4",
+            "ZFPM1",
+            "MACF1",
+            "TBC1D22A",
+            "LMBR1"
+          ],
+          "top_down_tokens": [
+            "GAPDH",
+            "TMSB10",
+            "FTL",
+            "RPL35A",
+            "RPL12",
+            "FTH1",
+            "SAT1",
+            "PTMA",
+            "RPL26",
+            "IGFBP4",
+            "KRT7",
+            "RPS16",
+            "KRT81",
+            "AKR1C2",
+            "RPS6",
+            "ALDH1A1",
+            "TPT1",
+            "EIF1",
+            "RPLP1",
+            "RPL23",
+            "PFN1",
+            "RPLP0",
+            "RPLP2",
+            "RPL34",
+            "KLF6"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4432,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.39,
+            "tokens_per_sec": 7.6,
+            "peak_vram_mb": 4252.2
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 118,
+            "n_down_valid_unique": 124,
+            "n_duplicates_dropped": 14
+          },
+          "raw_text": "+UACA -MDM2 +THSD4 -SAT1 +ITGA2 -FTH1 +ARHGAP26 -FTL +PITPNC1 -TPT1 +GPRC5A -RPL35A +AGAP1 -IGFBP4 +BACE2 -ALDH1A1 +KIRREL3 -AKR1C2 +EFNA5 -PTMA +KDM7A -NAMPT +IMMP2L -ALDH3A1 +NPAS2 -RPS19 +STAT1 -CLINT1 +MCL1 -MORF4L2 +AHNAK2 -ALDH1A1 +LAMC2 -ARL5B +VPS13C -GAPDH +RAD51B -RPS16 +ST3GAL1 -RPLP1 +SMYD3 -PPP1R15B +DYNC1H1 -RPS21 +ARHGAP5 -RPL28 +MSN -RPL38 +MTCL1 -RPL23 +AHNAK -VDAC2 +CDK19 -KRT81 +RUNX1 -RPS29 +FNIP1 -RPS24 +ANO6 -TXNRD1 +ANKRD36 -PFN1 +TBC1D22A -MT-CO3 +KDM7A -NQO1 +PRELID2 -AKR1B10 +SHB -GSTP1 +YEATS2 -MAP1LC3B +LTBP4 -KRT7 +PYGL -G6PD +LRP1 -RPL39 +PRAG1 -RPS27A +TMTC2 -NINJ1 +FRMD6 -EIF3K +BACE2 -AKR1B10 +LOXL2 -RPS25 +MET -TXN +HIVEP2 -RPS8 +SHANK2 -PKM +PFKFB3 -IRF1 +NRIP1 -TKT +WNT7B -S100A10 +ERRFI1 -SLC7A5 +TNS1 -UBLCP1 +ATXN1 -RPL34 +APP -MT-ND4 +FLNB -COTL1 +STEAP3 -CHMP2B +SPTBN1 -ARIH1 +KLF7 -WASF2 +KCNMA1 -RPLP2 +STEAP3 -COX4I1 +CAPRIN2 -NT5C2 +DCBLD2 -TMSB10 +TAF1 -UBC +RND3 -RPL32 +KDM4C -AKR1B1 +PSD3 -PARK7 +MTR -TAX1BP1 +CRTAC1 -G6PD +MT-ND6 -RPL35 +UACA -SAT1 +SFPQ -RPL12 +HDAC4 -RPL17 +MYH9 -EIF2S3 +ENGASE -RPL27 +SHB -KRT10 +PPP2R2C -UBB +GALNT18 -MARCKS +MCL1 -ATP5F1E +EFR3A -RPLP0 +RABGAP1L -RPS11 +EPAS1 -IER3 +AFAP1 -RPL15 +ZFPM1 -RPS20 +ST3GAL1 -TPI1 +MACF1 -ACTB +AATF -PSMA7 +METTL15 -RPS6 +PDGFA -CAV1 +ITGB5 -TMSB4X +FAM219A -CAPNS1 +EHBP1L1 -SRGN +HIPK2 -PHPT1 +SMURF1 -MYL12B +LRRFIP1 -ENO1 +USP25 -RPS2 +CERS5 -MT-CO1 +DIP2C -PPDPF +CHFR -ASTN2 +AMN1 -HSPA5 +YEATS2 -RPS5 +SPTAN1 -RPL36AL +SKAP2 -POLR2L +TDRD7 -LAMTOR5 +EIF2AK2 -RPS12 +NAV2 -PABPC1 +CYFIP1 -RPL31 +PALM2AKAP2 -TRMT112 +WDR33 -HSPB1 +GOLGA3 -H3-3B +NDEL1 -ALDOA +NRXN3 -SPINT2 +PBX3 -RPS27 +TTC7B -RPL8 +APLP2 -MAP3K8 +IGF2BP3 -RSL1D1 +SMAD3 -COX6A1 +KANK1 -CCNI +FSD1L -UQCRB +DMXL2 -SERF2 +CEP250 -PTP4A2 +SAMD4A -LDHB +SPTLC1 -SDCBP +IFT43 -SF3B2 +PARP9 -CHCHD2 +MET -RPL7 +LTBP4 -CRIP1 +HPCAL1 -VDAC1 +BTBD10 -ATP5MC3",
+          "top_up_tokens": [
+            "UACA",
+            "THSD4",
+            "ITGA2",
+            "ARHGAP26",
+            "PITPNC1",
+            "GPRC5A",
+            "AGAP1",
+            "BACE2",
+            "KIRREL3",
+            "EFNA5",
+            "KDM7A",
+            "IMMP2L",
+            "NPAS2",
+            "STAT1",
+            "MCL1",
+            "AHNAK2",
+            "LAMC2",
+            "VPS13C",
+            "RAD51B",
+            "ST3GAL1",
+            "SMYD3",
+            "DYNC1H1",
+            "ARHGAP5",
+            "MSN",
+            "MTCL1"
+          ],
+          "top_down_tokens": [
+            "MDM2",
+            "SAT1",
+            "FTH1",
+            "FTL",
+            "TPT1",
+            "RPL35A",
+            "IGFBP4",
+            "ALDH1A1",
+            "AKR1C2",
+            "PTMA",
+            "NAMPT",
+            "ALDH3A1",
+            "RPS19",
+            "CLINT1",
+            "MORF4L2",
+            "ARL5B",
+            "GAPDH",
+            "RPS16",
+            "RPLP1",
+            "PPP1R15B",
+            "RPS21",
+            "RPL28",
+            "RPL38",
+            "RPL23",
+            "VDAC2"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4432,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.31,
+            "tokens_per_sec": 7.61,
+            "peak_vram_mb": 4252.2
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 117,
+            "n_down_valid_unique": 126,
+            "n_duplicates_dropped": 13
+          },
+          "raw_text": "+UACA -SAT1 +THSD4 -FTL +ITGA2 -IGFBP4 +EFNA5 -ALDH1A1 +KDM7A -TPT1 +ERRFI1 -AKR1C2 +MSN -RPL35A +BACE2 -ALDH1A1 +AGAP1 -FTH1 +MCL1 -KRT7 +GPRC5A -RPS19 +SMYD3 -PTMA +PITPNC1 -GAPDH +GBE1 -RPS16 +PRELID2 -KRT81 +AHNAK2 -RPS24 +ARHGAP5 -ALDH3A1 +LAMC2 -NAMPT +ST3GAL1 -ARL5B +ANKRD36 -NT5C2 +PYGL -RPL38 +YEATS2 -PPP1R15B +DYNC1H1 -AKR1B10 +LRP1 -RPL28 +TNS1 -NQO1 +MT-ND6 -TXNRD1 +FLNB -G6PD +PRAG1 -IRF1 +FNIP1 -RPS8 +LOXL2 -RPS29 +RUNX1 -ARIH1 +CDK19 -RPLP1 +ATXN1 -RPS21 +VPS13C -RPL32 +MTR -TMSB4X +FRMD6 -COTL1 +APP -RPL34 +KDM7A -MT-CO3 +PPP2R2C -MAP1LC3B +SHB -RPL39 +PFKFB3 -LDHB +ANO6 -ARF1 +STEAP3 -RPS27A +RND3 -PTBP3 +MACF1 -TXN +LTBP4 -WASF2 +IMMP2L -AKR1B1 +HDAC4 -RPS25 +MTCL1 -LITAF +EHBP1L1 -PFN1 +DIP2C -PPDPF +MYH9 -MT-ND4 +CAPRIN2 -S100A10 +SHB -RPL35 +SHANK2 -RPL15 +SRRM2 -TKT +SPTBN1 -SLC7A5 +BACE2 -VDAC2 +AATF -RPL23 +KCNMA1 -GSTP1 +STAT1 -CLU +CEP250 -PTP4A2 +SFPQ -RPS20 +HIVEP2 -UBLCP1 +FBXL5 -DSTN +KDM4C -MT-CO1 +WDR33 -PKM +CERS5 -AKR1C1 +PSD3 -RPLP2 +TBC1D22A -KRT18 +PLEC -ALDOA +GOLGA3 -SPINT2 +HIPK2 -COX4I1 +NDEL1 -RPL12 +MET -EIF2S3 +ENGASE -RPL27 +GALNT18 -RPL31 +NRIP1 -RPL8 +UBASH3B -SRGN +TMTC2 -MARCKS +ST3GAL1 -PARK7 +TAF1 -UBA52 +BTBD10 -JUNB +IGF2BP3 -UBC +CYFIP1 -ACTB +BACE2 -CAPNS1 +SMURF1 -NINJ1 +YEATS2 -UBB +KLF7 -RSL1D1 +KIF16B -HMGA1 +FAM219A -CRIP1 +EFR3A -MYL12B +DCBLD2 -UBE2Z +CRTAC1 -RPS14 +PDGFA -RPL26 +DMXL2 -TMSB10 +DCUN1D3 -ASTN2 +LRP1 -G6PD +RABGAP1L -S100A11 +ZFPM1 -TRAM1 +PHC2 -FAU +ZFPM1 -UQCRB +STX1A -RPS5 +AFAP1 -PHLDA2 +EIF2AK2 -SRP14 +FAM20C -ATP5F1E +NALF1 -RPS6 +TRIM21 -ACTG1 +ITGB5 -ENO1 +APLP2 -ATP5F1B +WNT7B -CAV1 +WDR41 -RPS27 +STEAP3 -RPL17 +SLC35F5 -KRT10 +SP3 -PABPC1 +TDRD7 -TAX1BP1 +APP -CCNI +ELK4 -ATP5MC3 +VEGFC -PNRC1 +SPTLC1 -RPL7 +HNRNPLL -RPS12 +CHFR -RPL36AL +EPAS1 -MT-CYB +PLD5 -HSPB1 +STK39 -TPI1 +ZNF274 -MYADM +MCL1 -RPL27A +NPAS2 -MAP3K8",
+          "top_up_tokens": [
+            "UACA",
+            "THSD4",
+            "ITGA2",
+            "EFNA5",
+            "KDM7A",
+            "ERRFI1",
+            "MSN",
+            "BACE2",
+            "AGAP1",
+            "MCL1",
+            "GPRC5A",
+            "SMYD3",
+            "PITPNC1",
+            "GBE1",
+            "PRELID2",
+            "AHNAK2",
+            "ARHGAP5",
+            "LAMC2",
+            "ST3GAL1",
+            "ANKRD36",
+            "PYGL",
+            "YEATS2",
+            "DYNC1H1",
+            "LRP1",
+            "TNS1"
+          ],
+          "top_down_tokens": [
+            "SAT1",
+            "FTL",
+            "IGFBP4",
+            "ALDH1A1",
+            "TPT1",
+            "AKR1C2",
+            "RPL35A",
+            "FTH1",
+            "KRT7",
+            "RPS19",
+            "PTMA",
+            "GAPDH",
+            "RPS16",
+            "KRT81",
+            "RPS24",
+            "ALDH3A1",
+            "NAMPT",
+            "ARL5B",
+            "NT5C2",
+            "RPL38",
+            "PPP1R15B",
+            "AKR1B10",
+            "RPL28",
+            "NQO1",
+            "TXNRD1"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "MYH9",
+          "mean_lfc": 0.2067,
+          "mean_res": 0.0647
+        },
+        {
+          "gene": "UACA",
+          "mean_lfc": 0.1458,
+          "mean_res": 0.1318
+        },
+        {
+          "gene": "PPP1R15A",
+          "mean_lfc": 0.1442,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "VPS13C",
+          "mean_lfc": 0.143,
+          "mean_res": 0.1339
+        },
+        {
+          "gene": "KDM7A",
+          "mean_lfc": 0.1418,
+          "mean_res": 0.1383
+        },
+        {
+          "gene": "HSP90AB1",
+          "mean_lfc": 0.1387,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "MSN",
+          "mean_lfc": 0.1301,
+          "mean_res": 0.095
+        },
+        {
+          "gene": "MCL1",
+          "mean_lfc": 0.1273,
+          "mean_res": 0.1005
+        },
+        {
+          "gene": "ITGA2",
+          "mean_lfc": 0.127,
+          "mean_res": 0.1216
+        },
+        {
+          "gene": "AHNAK2",
+          "mean_lfc": 0.1249,
+          "mean_res": 0.1102
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": 0.1238,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "NPM1",
+          "mean_lfc": 0.1219,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "SRRM2",
+          "mean_lfc": 0.1157,
+          "mean_res": 0.0755
+        },
+        {
+          "gene": "YEATS2",
+          "mean_lfc": 0.1142,
+          "mean_res": 0.1093
+        },
+        {
+          "gene": "HSPA8",
+          "mean_lfc": 0.114,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "BACE2",
+          "mean_lfc": 0.1123,
+          "mean_res": 0.117
+        },
+        {
+          "gene": "DYNC1H1",
+          "mean_lfc": 0.1114,
+          "mean_res": 0.0766
+        },
+        {
+          "gene": "EEF2",
+          "mean_lfc": 0.1108,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "SMYD3",
+          "mean_lfc": 0.1093,
+          "mean_res": 0.1286
+        },
+        {
+          "gene": "GBE1",
+          "mean_lfc": 0.1081,
+          "mean_res": 0.1118
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "GAPDH",
+          "mean_lfc": -0.3857,
+          "mean_res": -0.2707
+        },
+        {
+          "gene": "FTL",
+          "mean_lfc": -0.2899,
+          "mean_res": -0.3185
+        },
+        {
+          "gene": "MT-CO3",
+          "mean_lfc": -0.2659,
+          "mean_res": -0.0634
+        },
+        {
+          "gene": "PTMA",
+          "mean_lfc": -0.2645,
+          "mean_res": -0.2397
+        },
+        {
+          "gene": "RPL35A",
+          "mean_lfc": -0.2622,
+          "mean_res": -0.22
+        },
+        {
+          "gene": "IGFBP4",
+          "mean_lfc": -0.2501,
+          "mean_res": -0.2272
+        },
+        {
+          "gene": "SAT1",
+          "mean_lfc": -0.2496,
+          "mean_res": -0.245
+        },
+        {
+          "gene": "FTH1",
+          "mean_lfc": -0.239,
+          "mean_res": -0.249
+        },
+        {
+          "gene": "TPT1",
+          "mean_lfc": -0.2287,
+          "mean_res": -0.222
+        },
+        {
+          "gene": "ALDH1A1",
+          "mean_lfc": -0.2044,
+          "mean_res": -0.204
+        },
+        {
+          "gene": "RPS16",
+          "mean_lfc": -0.1954,
+          "mean_res": -0.1962
+        },
+        {
+          "gene": "TMSB10",
+          "mean_lfc": -0.1934,
+          "mean_res": -0.1012
+        },
+        {
+          "gene": "AKR1C2",
+          "mean_lfc": -0.1776,
+          "mean_res": -0.1725
+        },
+        {
+          "gene": "RPS24",
+          "mean_lfc": -0.1739,
+          "mean_res": -0.1264
+        },
+        {
+          "gene": "KRT7",
+          "mean_lfc": -0.1729,
+          "mean_res": -0.1636
+        },
+        {
+          "gene": "MT-ND1",
+          "mean_lfc": -0.1685,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "KRT81",
+          "mean_lfc": -0.1652,
+          "mean_res": -0.1572
+        },
+        {
+          "gene": "RPLP1",
+          "mean_lfc": -0.1582,
+          "mean_res": -0.1648
+        },
+        {
+          "gene": "MT-ATP6",
+          "mean_lfc": -0.1499,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "PFN1",
+          "mean_lfc": -0.1427,
+          "mean_res": -0.1056
+        }
+      ]
+    },
+    {
+      "pert_id": "k562_cxcr4_kd",
+      "label": "CXCR4 knockdown (K562)",
+      "dataset": "k562",
+      "cell_idx": 6,
+      "cell_id": "CTCTGGTAGCCACTCG-1",
+      "pert_class": "crispr_kd",
+      "transfer_mode": "in_distribution_decoder_and_control",
+      "smiles_source": "kg_sentences.json['CXCR4']",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4814,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.26,
+            "tokens_per_sec": 7.61,
+            "peak_vram_mb": 4321.0
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 148,
+            "n_down_valid_unique": 108,
+            "n_duplicates_dropped": 0
+          },
+          "raw_text": "+CLCA1 -SNRPD1 +BTG2 -STAR +TMSB10 -TRAPPC2L +SH3BGRL3 -MRPL12 +SOCS2 -SRM +KDM5B -TOMM40 +BBLN -DKC1 +KRT18 -FKBP4 +BHLHE40 -SERBP1 +TIMP1 -ENO1 +LGALS1 -HSPA8 +KRT8 -DIMT1 +IGFBP2 -HSPE1 +ATF7IP2 -NME1 +TMEM158 -VDAC1 +ACSM3 -CD320 +PPFIBP1 -TCP1 +CD52 -PTMA +MYL6 -HES6 +ITM2B -NPM1 +CFL1 -PES1 +VMO1 -WDR43 +COMMD6 -URB1 +AREG -PA2G4 +ARF5 -POLR3H +FLT1 -HSPD1 +TMEM59 -RRP9 +GPR84 -PUS7 +PTGIR -CISD1 +HCST -NT5DC2 +ECM1 -NCL +LTBP1 -PPA1 +EGR1 -C1QBP +SPI1 -CYCS +TRIM38 -ANP32B +CD63 -TUBA1B +BSDC1 -CFAP298 +S100A11 -PAICS +OAZ1 -CHCHD10 +CTSH -GTF3A +MRC1 -MRPS2 +GPAT3 -FARSA +MDK -CHCHD3 +NTS -CCT2 +TYROBP -ANAPC5 +LAPTM4B -PHB1 +S100A13 -DCTPP1 +SERF2 -PPP1R14B +LAPTM5 -NME2 +YPEL3 -GNL3 +AAK1 -SNRPF +CPXM1 -LRPPRC +POLD4 -LTV1 +GRN -ODC1 +TUBA1A -NUDC +GABARAP -CACYBP +FTH1 -NDUFC2 +IDH2 -RANBP1 +MYL12A -RAN +PLD3 -UBE2S +MT-CYB -SET +HABP2 -SIVA1 +PAGE1 -TOMM5 +TNFRSF18 -NOLC1 +CAP1 -LDHB +TRBC1 -CCT6A +ELF3 -CCT5 +TIMP2 -PAFAH1B3 +MYOZ1 -HMGB1 +HAS1 -PSMA3 +CD79B -HNRNPC +IRAG1 -HMGA1 +LGALS3BP -SRSF7 +SLC30A10 -WDR74 +THBS1 -MRTO4 +OPTN -YBX1 +BST2 -ARL2 +CCNG2 -CCDC85B +HSPA13 -EIF4A1 +CCRL2 -H2AZ1 +LIMS1 -RPSA +TENT5C -RRP1B +GSN -DDX21 +CAVIN1 -MRPS34 +RABGAP1L -CENPX +PRDX5 -NOP56 +TNFSF10 -CKB +PARP14 -TIMM13 +H3C10 -SSRP1 +CREBRF -BMS1 +TFPI -PRELID1 +GABARAPL2 -HNRNPDL +SDCBP -TIMM10 +SMYD3 -RPL35 +SAMSN1 -TXN +ACTB -HSP90AA1 +SAT1 -MIF +MAP1A -NME4 +DAD1 -SRSF2 +NCKAP1L -NEFH +RAC2 -DNAJC2 +ZFP36L1 -APRT +MT-CO1 -RSL1D1 +ARPC1B -SNRPB +MT-ATP6 -FAM136A +MT-CO2 -EIF4G1 +MT-CO3 -PDCD11 +TENM2 -AURKAIP1 +ITGB6 +LYPD5 +FCER2 +TRBV30 +ASTN1 +IGSF21 +DIO2 +CHODL +MYADML2 +ZFR2 +ADGRG1 +GATA3 +BIN2 +CA1 +CLDN10 +ARSD +ALOX12 +S100A5 +ADGRG3 +PLEKHB1 +ITLN2 +MS4A6A +APOC4 +ANKRD55 +ABTB1 +TMEM225B +TGM2 +YIPF4 +ITGAM +SMPD1 +EBI3 +ACE +PKHD1L1 +LGALS12 +BCL3 +ID2 +ITGAV +KIFAP3 +ORAI3 +PNRC1",
+          "top_up_tokens": [
+            "CLCA1",
+            "BTG2",
+            "TMSB10",
+            "SH3BGRL3",
+            "SOCS2",
+            "KDM5B",
+            "BBLN",
+            "KRT18",
+            "BHLHE40",
+            "TIMP1",
+            "LGALS1",
+            "KRT8",
+            "IGFBP2",
+            "ATF7IP2",
+            "TMEM158",
+            "ACSM3",
+            "PPFIBP1",
+            "CD52",
+            "MYL6",
+            "ITM2B",
+            "CFL1",
+            "VMO1",
+            "COMMD6",
+            "AREG",
+            "ARF5"
+          ],
+          "top_down_tokens": [
+            "SNRPD1",
+            "STAR",
+            "TRAPPC2L",
+            "MRPL12",
+            "SRM",
+            "TOMM40",
+            "DKC1",
+            "FKBP4",
+            "SERBP1",
+            "ENO1",
+            "HSPA8",
+            "DIMT1",
+            "HSPE1",
+            "NME1",
+            "VDAC1",
+            "CD320",
+            "TCP1",
+            "PTMA",
+            "HES6",
+            "NPM1",
+            "PES1",
+            "WDR43",
+            "URB1",
+            "PA2G4",
+            "POLR3H"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4814,
+            "generated_tokens": 421,
+            "hit_eos": true,
+            "truncated": false,
+            "wall_seconds": 55.72,
+            "tokens_per_sec": 7.56,
+            "peak_vram_mb": 4321.0
+          },
+          "parse": {
+            "n_whitespace_tokens": 210,
+            "n_signed_tokens": 210,
+            "n_valid_signed_raw": 210,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 138,
+            "n_down_valid_unique": 69,
+            "n_duplicates_dropped": 3
+          },
+          "raw_text": "+CLCA1 -SNRPD1 +BTG2 -SRM +TMSB10 -TRAPPC2L +SH3BGRL3 -TIMM13 +ACSM3 -FAM136A +GOLGB1 -TUBA1B +SOCS2 -SNRPE +BHLHE40 -UBE2S +RAB11FIP1 -STAR +TIMP1 -PTMA +TMEM158 -MRPS34 +BBLN -RPL12 +LIMS1 -ANP32B +GYPB -DKC1 +AREG -PABPC4 +CD59 -HSPE1 +GRN -SERBP1 +ECM1 -HSPD1 +TRIM56 -FKBP4 +PLD3 -VDAC1 +ATF7IP2 -SRSF7 +LGALS1 -CHCHD10 +S100A13 -ENO1 +ATP2B4 -MRPL12 +CD52 -HMGB1 +TTLL3 -TCP1 +FILIP1L -PPA1 +KRT18 -NPM1 +MT-CYB -GTF3A +UROD -PA2G4 +SNAP29 -C1QBP +MT-CO2 -ODC1 +KRT8 -SET +ITM2B -NDUFC2 +GDF3 -CCDC85B +CDCP1 -NOLC1 +CAP1 -POLR3K +CD63 -NME1 +NCKAP1L -TOMM40 +MT-CO1 -CYCS +YPEL3 -HNRNPA2B1 +ARPC1B -RANBP1 +SKIL -NCL +MT-CO3 -PSMA3 +BPTF -NME2 +CTSH -CCT2 +ASAH1 -YBX1 +IDH2 -HMGA1 +KDM5B -H2AZ1 +S100A11 -LDHB +SNTG1 -SLC39A3 +GJB2 -PAFAH1B3 +TENM1 -SRSF2 +GNG8 -MIF +BBLN -DDX21 +AKR1C1 -SNRPF +SPOCD1 -RAN +IRAG1 -ANP32A +HCST -NME4 +MARCHF2 -RPSA +SAMD9 -PSMB5 +CERS5 -TOMM5 +CORO1A -AURKAIP1 +ITGAV -ACOT13 +NTS -TOMM6 +LAPTM5 -ECI1 +TMEM59 -CCT6A +CSF3R -HNRNPDL +EGR1 -YRDC +FCGRT +PGPEP1 +ACP5 +PRDX5 +TUBA1A +PSAP +UBE2H +SAMSN1 +ZNF580 +CD164 +DPP6 +PPP1R1B +PLA2G4E +ZFR2 +ANKRD24 +EBF4 +NIBAN3 +ALOX12 +GDF3 +GNG8 +HIVEP2 +FABP6 +ITLN2 +RDH16 +LGALS3BP +OR2AT4 +CCR7 +DMTN +CD3E +IFI6 +PDLIM4 +APC +AK8 +RSAD2 +NTRK1 +FAXDC2 +LYZ +MDK +ZFHX3 +POLD4 +CPEB4 +IL6ST +ANTXR2 +CPXM1 +FTH1 +SAT1 +GPAT3 +DEF6 +LTBP1 +INPP1 +SELENOP +TXNIP +HBZ +TSC22D1 +TAX1BP1 +SEMA5A +CA3 +OCM +TUBG2 +COX6A2 +PAGE4 +TEKTIP1 +TFF3 +NOX5 +SLC25A45 +TNFRSF1B +HEY1 +FCGR2A +CREBRF +CYBA +TNNT1 +ARPC3",
+          "top_up_tokens": [
+            "CLCA1",
+            "BTG2",
+            "TMSB10",
+            "SH3BGRL3",
+            "ACSM3",
+            "GOLGB1",
+            "SOCS2",
+            "BHLHE40",
+            "RAB11FIP1",
+            "TIMP1",
+            "TMEM158",
+            "BBLN",
+            "LIMS1",
+            "GYPB",
+            "AREG",
+            "CD59",
+            "GRN",
+            "ECM1",
+            "TRIM56",
+            "PLD3",
+            "ATF7IP2",
+            "LGALS1",
+            "S100A13",
+            "ATP2B4",
+            "CD52"
+          ],
+          "top_down_tokens": [
+            "SNRPD1",
+            "SRM",
+            "TRAPPC2L",
+            "TIMM13",
+            "FAM136A",
+            "TUBA1B",
+            "SNRPE",
+            "UBE2S",
+            "STAR",
+            "PTMA",
+            "MRPS34",
+            "RPL12",
+            "ANP32B",
+            "DKC1",
+            "PABPC4",
+            "HSPE1",
+            "SERBP1",
+            "HSPD1",
+            "FKBP4",
+            "VDAC1",
+            "SRSF7",
+            "CHCHD10",
+            "ENO1",
+            "MRPL12",
+            "HMGB1"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4814,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.32,
+            "tokens_per_sec": 7.61,
+            "peak_vram_mb": 4321.0
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 127,
+            "n_down_valid_unique": 127,
+            "n_duplicates_dropped": 2
+          },
+          "raw_text": "+IGFBP2 -TRAPPC2L +CLCA1 -SNRPD1 +BTG2 -TUBA1B +COMMD6 -VDAC1 +SH3BGRL3 -DKC1 +SOCS2 -STAR +TIMP1 -MAD2L1 +LGALS1 -MRPL12 +CD69 -ENO1 +TMSB10 -PTMA +KRT8 -HSPE1 +CD52 -SERBP1 +BBLN -FKBP4 +GYPB -HSPD1 +ITM2B -CHCHD3 +ARPC1B -NUDC +KRT18 -LYAR +S100A13 -KPNB1 +LAPTM5 -EXOSC8 +ATF7IP2 -HMGB1 +AREG -NCL +PLD3 -SRM +VMO1 -POLR3K +HAS1 -TOMM40 +PTGIR -PABPC4 +HDC -NOLC1 +LGALS12 -NPM1 +TTC14 -PA2G4 +BST2 -UBE2S +RSAD2 -PSMG1 +CD52 -ANP32B +TMEM158 -PPA1 +FCER1G -CISD1 +AAK1 -HSPA8 +SYF2 -NT5DC2 +SNAP29 -TCP1 +ACSM3 -RAN +FTH1 -CCDC86 +GABARAP -H2AZ1 +MPC2 -RANBP1 +CD63 -LDHB +CAP1 -CHCHD10 +GM2A -DIMT1 +SLAMF6 -HNRNPAB +HEY1 -CCT6A +RGS18 -GTF3A +GNG8 -SRSF2 +DLK1 -POLR1G +ENTPD1 -NEFH +PGLYRP4 -ODC1 +SPOCD1 -NME1 +SLC4A8 -SSRP1 +SMIM3 -C1QBP +SAMSN1 -NET1 +NOX5 -YBX1 +TMSB4X -NME2 +SAMD9 -SRSF7 +MTURN -CCT2 +VASP -TKT +GSN -CACYBP +DPM3 -CYCS +ELOB -CCT5 +KLHL24 -DYNC2I2 +TMEM59 -DCTPP1 +POLD4 -TIMM8A +YPEL3 -RBM3 +SMYD3 -DDX21 +NICOL1 -NOP56 +UBE2H -NME4 +S100A11 -CCDC85B +TUBA1A -PPP1R14B +SAT1 -MCM4 +PRDX5 -SNRPF +MT-CYB -SET +MT-CO1 -SIVA1 +GABARAPL2 -SNRPG +CTSH -CCT7 +EPB41 -HSP90AA1 +DSG3 -TOMM6 +APOL3 -HMGA1 +DNAH2 -PTGES3 +SH3TC2 -MIF +SCN4B -SNRPB +CD28 -PAICS +CHRNE -EIF4A1 +HTN3 -HNRNPC +ALOX12 -PSMA3 +CD163L1 -TIMM13 +HIVEP2 -RRP1B +JAML -ANP32A +CTNNA2 -PHB1 +SEMA6B -RPS26 +LTA -TFRC +YPEL4 -TOMM5 +RDH16 -HNRNPDL +ARHGAP25 -PRKDC +GFI1 -BMS1 +TTLL7 -PHB2 +S100A1 -HNRNPA2B1 +THBS1 -EXOSC7 +CD84 -HNRNPA1 +TNFRSF9 -ATP5MC3 +MDK -RPSA +OPTN -SNRPE +CCNG2 -MRPS34 +SCN9A -PRELID1 +CCRL2 -EEF2 +GBP2 -ATP5ME +TYROBP -TMEM147 +PLAAT3 -EEF1E1 +CFL1 -CENPX +CSF3R -WDR77 +CFH -ANAPC5 +LST1 -IPO5 +EMP3 -CBX3 +SMAD3 -FAM136A +ZFHX3 -GTSF1 +STX16 -SNRNP25 +MSRB2 -DNPH1 +FILIP1L -SRM +WASF2 -SLC39A3 +CREBRF -TIMM10 +PDCD4 -HK1 +SMIM14 -TUBA1C +ZFP36L1 -HNRNPM +RHOH -CNPY2 +PNRC1 -YRDC +IDH2 -MRPL11",
+          "top_up_tokens": [
+            "IGFBP2",
+            "CLCA1",
+            "BTG2",
+            "COMMD6",
+            "SH3BGRL3",
+            "SOCS2",
+            "TIMP1",
+            "LGALS1",
+            "CD69",
+            "TMSB10",
+            "KRT8",
+            "CD52",
+            "BBLN",
+            "GYPB",
+            "ITM2B",
+            "ARPC1B",
+            "KRT18",
+            "S100A13",
+            "LAPTM5",
+            "ATF7IP2",
+            "AREG",
+            "PLD3",
+            "VMO1",
+            "HAS1",
+            "PTGIR"
+          ],
+          "top_down_tokens": [
+            "TRAPPC2L",
+            "SNRPD1",
+            "TUBA1B",
+            "VDAC1",
+            "DKC1",
+            "STAR",
+            "MAD2L1",
+            "MRPL12",
+            "ENO1",
+            "PTMA",
+            "HSPE1",
+            "SERBP1",
+            "FKBP4",
+            "HSPD1",
+            "CHCHD3",
+            "NUDC",
+            "LYAR",
+            "KPNB1",
+            "EXOSC8",
+            "HMGB1",
+            "NCL",
+            "SRM",
+            "POLR3K",
+            "TOMM40",
+            "PABPC4"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "BTG2",
+          "mean_lfc": 0.4658,
+          "mean_res": 0.2639
+        },
+        {
+          "gene": "SH3BGRL3",
+          "mean_lfc": 0.4548,
+          "mean_res": 0.2216
+        },
+        {
+          "gene": "CLCA1",
+          "mean_lfc": 0.3854,
+          "mean_res": 0.262
+        },
+        {
+          "gene": "LGALS1",
+          "mean_lfc": 0.3556,
+          "mean_res": 0.1668
+        },
+        {
+          "gene": "SOCS2",
+          "mean_lfc": 0.3251,
+          "mean_res": 0.1942
+        },
+        {
+          "gene": "TIMP1",
+          "mean_lfc": 0.2975,
+          "mean_res": 0.1711
+        },
+        {
+          "gene": "BTG1",
+          "mean_lfc": 0.2928,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "TXNIP",
+          "mean_lfc": 0.287,
+          "mean_res": -0.0153
+        },
+        {
+          "gene": "TMSB10",
+          "mean_lfc": 0.287,
+          "mean_res": 0.2138
+        },
+        {
+          "gene": "KRT8",
+          "mean_lfc": 0.2493,
+          "mean_res": 0.1386
+        },
+        {
+          "gene": "BBLN",
+          "mean_lfc": 0.23,
+          "mean_res": 0.1511
+        },
+        {
+          "gene": "ACSM3",
+          "mean_lfc": 0.2266,
+          "mean_res": 0.0942
+        },
+        {
+          "gene": "IGFBP2",
+          "mean_lfc": 0.2228,
+          "mean_res": 0.1423
+        },
+        {
+          "gene": "S100A13",
+          "mean_lfc": 0.2177,
+          "mean_res": 0.0668
+        },
+        {
+          "gene": "DDIT3",
+          "mean_lfc": 0.2071,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "GYPB",
+          "mean_lfc": 0.2061,
+          "mean_res": 0.0722
+        },
+        {
+          "gene": "CD63",
+          "mean_lfc": 0.2039,
+          "mean_res": 0.045
+        },
+        {
+          "gene": "ITM2B",
+          "mean_lfc": 0.2026,
+          "mean_res": 0.0968
+        },
+        {
+          "gene": "KDM5B",
+          "mean_lfc": 0.2019,
+          "mean_res": 0.0927
+        },
+        {
+          "gene": "BHLHE40",
+          "mean_lfc": 0.1925,
+          "mean_res": 0.0987
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "SNRPD1",
+          "mean_lfc": -0.4322,
+          "mean_res": -0.3334
+        },
+        {
+          "gene": "FKBP4",
+          "mean_lfc": -0.4028,
+          "mean_res": -0.2114
+        },
+        {
+          "gene": "SRM",
+          "mean_lfc": -0.4007,
+          "mean_res": -0.2464
+        },
+        {
+          "gene": "STAR",
+          "mean_lfc": -0.3969,
+          "mean_res": -0.3049
+        },
+        {
+          "gene": "TRAPPC2L",
+          "mean_lfc": -0.3928,
+          "mean_res": -0.3428
+        },
+        {
+          "gene": "MRPL12",
+          "mean_lfc": -0.3869,
+          "mean_res": -0.2374
+        },
+        {
+          "gene": "PTMA",
+          "mean_lfc": -0.3823,
+          "mean_res": -0.1226
+        },
+        {
+          "gene": "HSPE1",
+          "mean_lfc": -0.3689,
+          "mean_res": -0.1324
+        },
+        {
+          "gene": "VDAC1",
+          "mean_lfc": -0.3471,
+          "mean_res": -0.1898
+        },
+        {
+          "gene": "DKC1",
+          "mean_lfc": -0.321,
+          "mean_res": -0.2595
+        },
+        {
+          "gene": "HSPA8",
+          "mean_lfc": -0.3066,
+          "mean_res": -0.0801
+        },
+        {
+          "gene": "SERBP1",
+          "mean_lfc": -0.3023,
+          "mean_res": -0.1518
+        },
+        {
+          "gene": "HSPD1",
+          "mean_lfc": -0.3022,
+          "mean_res": -0.0825
+        },
+        {
+          "gene": "ENO1",
+          "mean_lfc": -0.2993,
+          "mean_res": -0.149
+        },
+        {
+          "gene": "TUBA1B",
+          "mean_lfc": -0.2823,
+          "mean_res": -0.1569
+        },
+        {
+          "gene": "TOMM40",
+          "mean_lfc": -0.2584,
+          "mean_res": -0.1455
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": -0.2453,
+          "mean_res": -0.0436
+        },
+        {
+          "gene": "NPM1",
+          "mean_lfc": -0.2317,
+          "mean_res": -0.046
+        },
+        {
+          "gene": "NME1",
+          "mean_lfc": -0.2309,
+          "mean_res": -0.059
+        },
+        {
+          "gene": "FABP5",
+          "mean_lfc": -0.2088,
+          "mean_res": 0.0
+        }
+      ]
+    },
+    {
+      "pert_id": "k562_myc_kd",
+      "label": "MYC knockdown (K562)",
+      "dataset": "k562",
+      "cell_idx": 6,
+      "cell_id": "CTCTGGTAGCCACTCG-1",
+      "pert_class": "crispr_kd",
+      "transfer_mode": "in_distribution_decoder_and_control",
+      "smiles_source": "kg_sentences.json['MYC']",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "seed_runs": [
+        {
+          "stats": {
+            "seed": 42,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4484,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.38,
+            "tokens_per_sec": 7.6,
+            "peak_vram_mb": 4261.1
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 127,
+            "n_down_valid_unique": 127,
+            "n_duplicates_dropped": 2
+          },
+          "raw_text": "+GYPB -PAICS +BLVRB -STAR +ATP5MG -VIM +SELENOH -PPA1 +MYL6 -EIF4EBP1 +SLC25A37 -MAK16 +BBLN -COMT +H1-2 -WDR18 +STMN1 -GNL3 +SH3BGRL3 -RPL27A +MYL4 -CD320 +CD63 -VDAC1 +H1-10 -ENO1 +HBZ -APRT +TESC -SRM +LGALS1 -SNU13 +TSC22D1 -LRRC75A +ALAS2 -TKT +IDH2 -NPM1 +ARPC1B -TIMM17A +TLN1 -RACK1 +CCND3 -RPS29 +UROD -EBPL +ASH2L -PHB1 +H3-3A -HSPE1 +CFL1 -RPS10 +TRAPPC6A -NOP16 +ANAPC11 -SNRPD1 +TIMP1 -ARL2 +SRP14 -RPL23 +GABARAP -PKM +SMIM1 -RPS6 +CDC42BPA -RPS12 +SERPINB6 -NME1 +RHCE -EEF2 +PCBP2 -RPS21 +FAXDC2 -STXBP5 +PRDX5 -RPL38 +BTG1 -PA2G4 +ETFB -RPL13A +FAM210B -CCDC85B +BPTF -RRP9 +FAM83A -GRPEL1 +ACP5 -RPL14 +SNAP29 -RPS11 +NDUFA13 -CLNS1A +TNRC6B -RPL12 +PI4KA -RPL27 +CSTB -CNBP +S100A13 -RUVBL1 +TGFB1 -YDJC +DBI -RPL11 +TPGS1 -MATK +FTH1 -RPL29 +ACTR2 -RPS16 +PPIC -RPL34 +PLD3 -RPS14 +OPTN -RPS13 +ITM2B -DDX39A +ADD3 -HMGA1 +EMP3 -RPL10A +CHMP2A -IMPDH2 +NCOA1 -RPL32 +LASP1 -SYNCRIP +TLE5 -RPL6 +ARPC3 -RPL10 +ISG15 -TOMM20 +YPEL5 -RPL30 +AIF1 -RPSA +OPTN -RPS19 +CMAS -RPS8 +SLC7A8 -RPL17 +UBAC1 -RPS5 +CCDC28B -UQCC4 +SERF2 -NOP58 +S100A11 -RPL7 +GYPE -SLC39A14 +POLR3GL -RPL5 +NDUFA2 -RPL9 +EPB41 -RPS27A +CST3 -RPL3 +CTSL -TCP1 +BTG2 -YRDC +MYL12A -SERBP1 +CBX5 -RPL22L1 +CALM2 -RPL4 +APOE -BTF3 +OAZ1 -BZW2 +MT-CYB -RPLP1 +H2BC11 -LDHB +PPP1CA -POLR3G +ACOT13 -RPL39 +MT-CO1 -ARHGAP22 +GUSB -MDH2 +SAMD5 -DCUN1D5 +SPATA31A6 -CACYBP +TMSB10 -DKC1 +CPNE5 -NHP2 +PCLO -EEF1E1 +LHX5 -CCT3 +CAMK2A -ADISSP +ADD2 -RPS7 +ZNF582 -UCHL5 +CYBA -RCC1 +PDE9A -HSPD1 +MT-CO3 -RPL18 +CR1L -FAM136A +SYTL4 -POLR1G +KAT2B -NME2 +SCN9A -RPS15A +C18ORF32 -MRPL3 +LTBP1 -MYC +RASSF2 -RPL31 +ENO2 -RPS3 +HIP1 -RPL14 +NTRK1 -NOP56 +PHIP -TRAP1 +PLAAT3 -RPL18A +HECTD4 -DNAJC2 +CD52 -RPS27 +PLCB1 -PSMG1 +SPATS2 -CCT6A +CSF3R -NOC2L +TAC3 -RPL41 +LST1 -RAN +LCP1 -C1QBP +TRIM38 -RPL19 +MT-CO2 -RPS23",
+          "top_up_tokens": [
+            "GYPB",
+            "BLVRB",
+            "ATP5MG",
+            "SELENOH",
+            "MYL6",
+            "SLC25A37",
+            "BBLN",
+            "H1-2",
+            "STMN1",
+            "SH3BGRL3",
+            "MYL4",
+            "CD63",
+            "H1-10",
+            "HBZ",
+            "TESC",
+            "LGALS1",
+            "TSC22D1",
+            "ALAS2",
+            "IDH2",
+            "ARPC1B",
+            "TLN1",
+            "CCND3",
+            "UROD",
+            "ASH2L",
+            "H3-3A"
+          ],
+          "top_down_tokens": [
+            "PAICS",
+            "STAR",
+            "VIM",
+            "PPA1",
+            "EIF4EBP1",
+            "MAK16",
+            "COMT",
+            "WDR18",
+            "GNL3",
+            "RPL27A",
+            "CD320",
+            "VDAC1",
+            "ENO1",
+            "APRT",
+            "SRM",
+            "SNU13",
+            "LRRC75A",
+            "TKT",
+            "NPM1",
+            "TIMM17A",
+            "RACK1",
+            "RPS29",
+            "EBPL",
+            "PHB1",
+            "HSPE1"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 43,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4484,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.6,
+            "tokens_per_sec": 7.57,
+            "peak_vram_mb": 4261.1
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 128,
+            "n_down_valid_unique": 128,
+            "n_duplicates_dropped": 0
+          },
+          "raw_text": "+GYPB -MDH2 +FAM83A -SRM +TPGS1 -ENO1 +LGALS1 -RPL12 +BPTF -SLIRP +SH3BGRL3 -SNU13 +ATP5MG -NOP56 +MYL6 -PPA1 +SLC25A37 -SNRPD1 +TIMP1 -NPM1 +H1-2 -PAICS +BBLN -NME1 +TRAPPC6A -VDAC1 +UROD -GNL3 +STMN1 -HSPE1 +NCOA4 -PA2G4 +LAPTM5 -EBNA1BP2 +CCND3 -HSPD1 +IDH2 -NCL +TSC22D1 -NOP58 +SELENOH -RACK1 +CD63 -TIMM17A +POLR3GL -C1QBP +BLVRB -SYNCRIP +TNRC6B -RRP9 +RHOC -RPL27A +ALAS2 -NOP16 +ARPC1B -MATK +OAZ1 -PHB1 +H3-3A -LSM7 +TLN1 -RPL14 +PI4KA -RPS10 +LTBP1 -RPL27 +BTG2 -HMGA1 +CARHSP1 -DNAJC2 +ITM2B -CYCS +ETFB -CCT3 +FCER1G -CACYBP +AIF1 -PSMG1 +PRDX5 -RPS21 +SRP14 -STAR +RAC2 -SERBP1 +ACP5 -LDHB +MYL4 -ADISSP +UBE2H -GRPEL1 +RHCE -ARHGAP22 +CMAS -RCC1 +PRCP -RUVBL1 +TRIM38 -RPS29 +TGFB1 -GAPDH +HAGH -DDX21 +FTH1 -RPL11 +PSAP -DCUN1D5 +PLD3 -RPS13 +ACSM3 -FAM136A +GNAS -RPL13A +S100A13 -TRAP1 +ACTR2 -RPL23 +CST3 -RPL38 +BTG1 -RPL10 +GUK1 -RPL41 +CCDC28B -FABP5 +CDC42BPA -RPL34 +NDUFA13 -RPL10A +CFL1 -RPS7 +APC -RPS19 +WNT5B -RPS12 +ELAPOR1 -RPS6 +ZNF582 -RPL32 +CRYL1 -RPL29 +MFSD2B -RPSA +OS9 -RPL17 +SEPTIN6 -RPS27A +CHMP2A -RPS8 +CALCOCO1 -ATP5MC3 +GABARAP -RPS5 +SERPINB6 -RPL9 +DDX17 -RPS14 +POLD4 -RPS11 +TUBA1A -ANP32B +BSDC1 -TOMM20 +LAPTM4B -RPL4 +BRK1 -PTMA +CBX5 -RPL37A +WSB1 -RPS16 +TPT1 -HSP90AB1 +KMT2E -RPL6 +APOE -EEF2 +GRN -RPS15A +CSTB -RPL18 +S100A11 -RPL19 +MYL12A -RPL26 +RGS6 -BTF3 +ALOX12 -RPL36 +COLQ -RPL7 +INPP5J -PRDX1 +SLC45A3 -RPLP2 +OR2AT4 -RPL21 +SMIM1 -YBX1 +PDE9A -RPLP1 +ACE -RAN +LGALS12 -RPS24 +TF -RSL1D1 +CALM2 -RPL18A +SYTL4 -ARL2 +SPINT2 -RPL13 +FAXDC2 -NEFH +GABARAPL2 -RPS28 +TMSB4X -RPS3 +FAM210B -RPS23 +CD52 -RPL5 +CSF3R -NME2 +GSTM3 -RPL37 +CFH -CMBL +LST1 -MT-ND1 +LASP1 -RPL35 +VWA5A -PPIA +PRG2 -MT-ND2 +MSRB2 -EIF4A1 +MT-CO1 -RPL8 +TMEM158 -HSP90AA1 +PARP14 -RPLP0 +YPEL5 -RPL39 +ANTXR2 -DNAJA3 +CPXM1 -TOMM40 +PPIC -RANBP1 +SDCBP -RPL3 +UBE2L6 -SSBP1",
+          "top_up_tokens": [
+            "GYPB",
+            "FAM83A",
+            "TPGS1",
+            "LGALS1",
+            "BPTF",
+            "SH3BGRL3",
+            "ATP5MG",
+            "MYL6",
+            "SLC25A37",
+            "TIMP1",
+            "H1-2",
+            "BBLN",
+            "TRAPPC6A",
+            "UROD",
+            "STMN1",
+            "NCOA4",
+            "LAPTM5",
+            "CCND3",
+            "IDH2",
+            "TSC22D1",
+            "SELENOH",
+            "CD63",
+            "POLR3GL",
+            "BLVRB",
+            "TNRC6B"
+          ],
+          "top_down_tokens": [
+            "MDH2",
+            "SRM",
+            "ENO1",
+            "RPL12",
+            "SLIRP",
+            "SNU13",
+            "NOP56",
+            "PPA1",
+            "SNRPD1",
+            "NPM1",
+            "PAICS",
+            "NME1",
+            "VDAC1",
+            "GNL3",
+            "HSPE1",
+            "PA2G4",
+            "EBNA1BP2",
+            "HSPD1",
+            "NCL",
+            "NOP58",
+            "RACK1",
+            "TIMM17A",
+            "C1QBP",
+            "SYNCRIP",
+            "RRP9"
+          ]
+        },
+        {
+          "stats": {
+            "seed": 44,
+            "do_sample": true,
+            "temperature": 0.7,
+            "max_new_tokens": 512,
+            "prompt_tokens": 4484,
+            "generated_tokens": 512,
+            "hit_eos": false,
+            "truncated": true,
+            "wall_seconds": 67.36,
+            "tokens_per_sec": 7.6,
+            "peak_vram_mb": 4261.1
+          },
+          "parse": {
+            "n_whitespace_tokens": 256,
+            "n_signed_tokens": 256,
+            "n_valid_signed_raw": 256,
+            "valid_token_fraction": 1.0,
+            "n_up_valid_unique": 126,
+            "n_down_valid_unique": 128,
+            "n_duplicates_dropped": 2
+          },
+          "raw_text": "+GYPB -PAICS +TIMP1 -SRM +BTG2 -HSPE1 +TMEM158 -VDAC1 +TMSB10 -NPM1 +SH3BGRL3 -STAR +LAPTM5 -PTMA +LGALS1 -SNU13 +CD59 -HSPD1 +ATP5MG -UTP20 +KRT8 -TCP1 +CD63 -SNRPD1 +MYL6 -PA2G4 +BBLN -EIF4EBP1 +CD52 -MAK16 +ARPC1B -GNL3 +CD84 -FAM136A +KRT18 -HNRNPAB +SAT1 -HMGA1 +RAC2 -DCUN1D5 +CREM -NCL +TSC22D1 -DDX21 +RHOC -MRPS34 +LIMS1 -YDJC +TLN1 -CCDC85B +KDM5B -SYNCRIP +TNRC6B -PPA1 +AHNAK -ENO1 +KMT2E -FKBP4 +TMEM59 -TIMM17A +TJP2 -C1QBP +ZBTB38 -CACYBP +BHLHE40 -SERBP1 +BPTF -HSPA8 +CAP1 -FABP5 +UROD -RPS29 +ECM1 -GRPEL1 +CFL1 -RUVBL1 +CFH -NME1 +PSAP -NOP16 +CKLF -PSMG1 +SNAP29 -ARL2 +S100A11 -YBX1 +PRDX5 -TRAP1 +TUBA1A -TFAM +TPT1 -CMBL +S100A13 -WDR18 +N4BP2L2 -RPS21 +NDUFA13 -LDHB +UBE2H -DCTPP1 +CDKN1A -CD320 +GABARAP -RACK1 +WASF2 -RANBP1 +SRP14 -DKC1 +LYZ -PHB2 +BTG1 -CCT3 +DNASE1 -ABCE1 +ORAI3 -EBNA1BP2 +JUND -PHB1 +YPEL3 -RPL22L1 +APOE -RPL14 +YPEL5 -CKB +BSDC1 -RUVBL2 +ETFB -LSM7 +CCND3 -NOP58 +EMP3 -RPL12 +TXNIP -RRP9 +MMP2 -AMD1 +GNG8 -TIMM8A +ACTB -PDCD2 +YWHAZ -RCC1 +DEPP1 -RPL10A +SERF2 -NOP56 +RHCE -TKT +ITM2B -PABPC4 +ACP5 -RPL38 +FTH1 -RPL27 +FILIP1L -TOMM40 +GLUL -IMPDH2 +KLF6 -MICOS10 +FXYD5 -GAPDH +TFPI -ANP32B +TRAPPC6A -HSP90AB1 +ANTXR2 -PPP1R14B +CPXM1 -METAP2 +PPIC -RPSA +DBI -RAN +PLD3 -INTS13 +ZC3H13 -RPS13 +POLR3GL -RPL11 +STMN1 -BCS1L +MMP2 -SET +CYRIA -GRSF1 +ITLN2 -TOMM6 +TP53INP1 -ATP5MC3 +S100A1 -FJX1 +MARCHF3 -RPS12 +TMEM217 -NME2 +FAM229A -EBPL +C12ORF57 -PTGES3 +RELB -MRPS26 +CORO1A -ADISSP +UBC -TFRC +GBP2 -POLR1G +PI4KA -RPL29 +PRCP -FASN +CSF3R -RPL6 +TAC3 -RPS16 +MAP1A -RPS19 +VWA5A -RPL41 +CIAO2B -RPL32 +MAP1A -SLIRP +CLCN3 -CYCS +ABHD5 -RPLP0 +TCEAL9 -MIF +ANXA3 -SSBP1 +FAM210B -RPS27A +SELENOP -DNAJA3 +GABARAPL2 -RPS7 +ATP6AP1 -RPS15A +PRAME -EIF3B +MYL4 -RPL34 +TMBIM6 -RSL1D1 +GRN -PDCD5 +SDCBP -CCT6A +H3-3A -RPL35 +ATP6V0A1 -RPL4 +MDK -MRPL12",
+          "top_up_tokens": [
+            "GYPB",
+            "TIMP1",
+            "BTG2",
+            "TMEM158",
+            "TMSB10",
+            "SH3BGRL3",
+            "LAPTM5",
+            "LGALS1",
+            "CD59",
+            "ATP5MG",
+            "KRT8",
+            "CD63",
+            "MYL6",
+            "BBLN",
+            "CD52",
+            "ARPC1B",
+            "CD84",
+            "KRT18",
+            "SAT1",
+            "RAC2",
+            "CREM",
+            "TSC22D1",
+            "RHOC",
+            "LIMS1",
+            "TLN1"
+          ],
+          "top_down_tokens": [
+            "PAICS",
+            "SRM",
+            "HSPE1",
+            "VDAC1",
+            "NPM1",
+            "STAR",
+            "PTMA",
+            "SNU13",
+            "HSPD1",
+            "UTP20",
+            "TCP1",
+            "SNRPD1",
+            "PA2G4",
+            "EIF4EBP1",
+            "MAK16",
+            "GNL3",
+            "FAM136A",
+            "HNRNPAB",
+            "HMGA1",
+            "DCUN1D5",
+            "NCL",
+            "DDX21",
+            "MRPS34",
+            "YDJC",
+            "CCDC85B"
+          ]
+        }
+      ],
+      "top_20_mean_up_lfc": [
+        {
+          "gene": "SH3BGRL3",
+          "mean_lfc": 0.4792,
+          "mean_res": 0.246
+        },
+        {
+          "gene": "GYPB",
+          "mean_lfc": 0.4459,
+          "mean_res": 0.312
+        },
+        {
+          "gene": "LGALS1",
+          "mean_lfc": 0.423,
+          "mean_res": 0.2341
+        },
+        {
+          "gene": "BTG2",
+          "mean_lfc": 0.3179,
+          "mean_res": 0.116
+        },
+        {
+          "gene": "TIMP1",
+          "mean_lfc": 0.3173,
+          "mean_res": 0.1909
+        },
+        {
+          "gene": "BTG1",
+          "mean_lfc": 0.3145,
+          "mean_res": 0.0216
+        },
+        {
+          "gene": "TXNIP",
+          "mean_lfc": 0.3029,
+          "mean_res": 0.0005
+        },
+        {
+          "gene": "MYL6",
+          "mean_lfc": 0.2871,
+          "mean_res": 0.2002
+        },
+        {
+          "gene": "ATP5MG",
+          "mean_lfc": 0.2789,
+          "mean_res": 0.2276
+        },
+        {
+          "gene": "CD63",
+          "mean_lfc": 0.2767,
+          "mean_res": 0.1178
+        },
+        {
+          "gene": "BBLN",
+          "mean_lfc": 0.2624,
+          "mean_res": 0.1834
+        },
+        {
+          "gene": "TSC22D1",
+          "mean_lfc": 0.2542,
+          "mean_res": 0.1054
+        },
+        {
+          "gene": "SLC25A37",
+          "mean_lfc": 0.2493,
+          "mean_res": 0.1515
+        },
+        {
+          "gene": "FAM83A",
+          "mean_lfc": 0.2351,
+          "mean_res": 0.1108
+        },
+        {
+          "gene": "ALAS2",
+          "mean_lfc": 0.2179,
+          "mean_res": 0.0573
+        },
+        {
+          "gene": "BPTF",
+          "mean_lfc": 0.2108,
+          "mean_res": 0.1203
+        },
+        {
+          "gene": "DDIT3",
+          "mean_lfc": 0.2071,
+          "mean_res": 0.0
+        },
+        {
+          "gene": "BLVRB",
+          "mean_lfc": 0.2023,
+          "mean_res": 0.1282
+        },
+        {
+          "gene": "HBZ",
+          "mean_lfc": 0.1953,
+          "mean_res": 0.0385
+        },
+        {
+          "gene": "PSAP",
+          "mean_lfc": 0.1946,
+          "mean_res": 0.0177
+        }
+      ],
+      "top_20_mean_down_lfc": [
+        {
+          "gene": "PAICS",
+          "mean_lfc": -0.5351,
+          "mean_res": -0.3813
+        },
+        {
+          "gene": "SRM",
+          "mean_lfc": -0.5112,
+          "mean_res": -0.3569
+        },
+        {
+          "gene": "VDAC1",
+          "mean_lfc": -0.4582,
+          "mean_res": -0.3008
+        },
+        {
+          "gene": "HSPE1",
+          "mean_lfc": -0.4505,
+          "mean_res": -0.214
+        },
+        {
+          "gene": "PPA1",
+          "mean_lfc": -0.4286,
+          "mean_res": -0.2804
+        },
+        {
+          "gene": "NPM1",
+          "mean_lfc": -0.3886,
+          "mean_res": -0.2029
+        },
+        {
+          "gene": "GNL3",
+          "mean_lfc": -0.3783,
+          "mean_res": -0.2691
+        },
+        {
+          "gene": "ENO1",
+          "mean_lfc": -0.3675,
+          "mean_res": -0.2172
+        },
+        {
+          "gene": "STAR",
+          "mean_lfc": -0.3658,
+          "mean_res": -0.2739
+        },
+        {
+          "gene": "PTMA",
+          "mean_lfc": -0.3397,
+          "mean_res": -0.0799
+        },
+        {
+          "gene": "SNU13",
+          "mean_lfc": -0.3374,
+          "mean_res": -0.292
+        },
+        {
+          "gene": "HSPD1",
+          "mean_lfc": -0.322,
+          "mean_res": -0.1023
+        },
+        {
+          "gene": "SNRPD1",
+          "mean_lfc": -0.3086,
+          "mean_res": -0.2097
+        },
+        {
+          "gene": "NCL",
+          "mean_lfc": -0.298,
+          "mean_res": -0.0964
+        },
+        {
+          "gene": "PA2G4",
+          "mean_lfc": -0.2865,
+          "mean_res": -0.1543
+        },
+        {
+          "gene": "NME1",
+          "mean_lfc": -0.2831,
+          "mean_res": -0.1112
+        },
+        {
+          "gene": "EIF4EBP1",
+          "mean_lfc": -0.2733,
+          "mean_res": -0.2181
+        },
+        {
+          "gene": "MAK16",
+          "mean_lfc": -0.2727,
+          "mean_res": -0.2093
+        },
+        {
+          "gene": "HSPA8",
+          "mean_lfc": -0.2429,
+          "mean_res": -0.0164
+        },
+        {
+          "gene": "CD320",
+          "mean_lfc": -0.2312,
+          "mean_res": -0.1074
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+pert_id,label,transfer_mode,pathway,n_genes_present,n_genes_total,mean_pred_lfc,median_pred_lfc,mean_global_delta,mean_residual_delta,n_genes_in_deg_list_any_seed,frac_positive_lfc
+tahoe_panobinostat,"Panobinostat (0.5 uM, HDACi)",in_distribution_decoder_and_control,ifng_pdl1_axis,14,14,0.004220717120915651,5.03932426454412e-07,0.004220717120915651,0.0,0,0.5
+tahoe_panobinostat,"Panobinostat (0.5 uM, HDACi)",in_distribution_decoder_and_control,tgfb_caf_emt_axis,16,16,-0.0011985923629254103,0.0,-0.004123561084270477,0.002924969419836998,1,0.375
+tahoe_panobinostat,"Panobinostat (0.5 uM, HDACi)",in_distribution_decoder_and_control,cxcr4_downstream,15,15,0.0066251130774617195,0.0007801584433764219,0.0025554299354553223,0.004069683142006397,2,0.6
+tahoe_panobinostat,"Panobinostat (0.5 uM, HDACi)",in_distribution_decoder_and_control,cell_cycle_prolif,8,8,0.0175983477383852,0.0042448630556464195,0.000535908155143261,0.017062440514564514,3,0.875
+tahoe_trametinib,"Trametinib (0.5 uM, MEKi)",in_distribution_decoder_and_control,ifng_pdl1_axis,14,14,0.004750992637127638,5.03932426454412e-07,0.004220717120915651,0.0005302759236656129,2,0.5
+tahoe_trametinib,"Trametinib (0.5 uM, MEKi)",in_distribution_decoder_and_control,tgfb_caf_emt_axis,16,16,-0.0041278935968875885,0.0,-0.004123561084270477,-4.332740900281351e-06,1,0.375
+tahoe_trametinib,"Trametinib (0.5 uM, MEKi)",in_distribution_decoder_and_control,cxcr4_downstream,15,15,0.006108427420258522,0.0007801584433764219,0.0025554299354553223,0.0035529981832951307,3,0.6
+tahoe_trametinib,"Trametinib (0.5 uM, MEKi)",in_distribution_decoder_and_control,cell_cycle_prolif,8,8,-0.0001683696173131466,0.003923788201063871,0.000535908155143261,-0.0007042770157568157,1,0.875
+tahoe_palbociclib,"Palbociclib (0.5 uM, CDK4/6i)",in_distribution_decoder_and_control,ifng_pdl1_axis,14,14,0.004220717120915651,5.03932426454412e-07,0.004220717120915651,0.0,0,0.5
+tahoe_palbociclib,"Palbociclib (0.5 uM, CDK4/6i)",in_distribution_decoder_and_control,tgfb_caf_emt_axis,16,16,-0.0005044967401772738,0.0,-0.004123561084270477,0.003619065508246422,1,0.4375
+tahoe_palbociclib,"Palbociclib (0.5 uM, CDK4/6i)",in_distribution_decoder_and_control,cxcr4_downstream,15,15,0.0030874968506395817,0.0026918407529592514,0.0025554299354553223,0.0005320668569765985,2,0.6666666666666666
+tahoe_palbociclib,"Palbociclib (0.5 uM, CDK4/6i)",in_distribution_decoder_and_control,cell_cycle_prolif,8,8,0.0005359076894819736,0.003923788201063871,0.000535908155143261,0.0,0,0.875
+tahoe_ifng_zeroshot,"IFNG (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,ifng_pdl1_axis,14,14,0.005242522340267897,5.03932426454412e-07,0.004220717120915651,0.0010218059178441763,1,0.5
+tahoe_ifng_zeroshot,"IFNG (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,tgfb_caf_emt_axis,16,16,-0.010132050141692162,0.0,-0.004123561084270477,-0.006008487194776535,1,0.375
+tahoe_ifng_zeroshot,"IFNG (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,cxcr4_downstream,15,15,0.012436168268322945,0.0026918407529592514,0.0025554299354553223,0.009880737401545048,1,0.6666666666666666
+tahoe_ifng_zeroshot,"IFNG (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,cell_cycle_prolif,8,8,0.0011379430070519447,0.0042448630556464195,0.000535908155143261,0.0006020351429469883,1,0.875
+tahoe_tgfb1_zeroshot,"TGFB1 (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,ifng_pdl1_axis,14,14,0.004113391507416964,5.03932426454412e-07,0.004220717120915651,-0.00010732534428825602,2,0.5
+tahoe_tgfb1_zeroshot,"TGFB1 (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,tgfb_caf_emt_axis,16,16,-0.00617250707000494,0.0,-0.004123561084270477,-0.0020489452872425318,1,0.375
+tahoe_tgfb1_zeroshot,"TGFB1 (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,cxcr4_downstream,15,15,0.002784172771498561,0.0026918407529592514,0.0025554299354553223,0.0002287427632836625,1,0.6666666666666666
+tahoe_tgfb1_zeroshot,"TGFB1 (cytokine, zero-shot on Tahoe)",zero_shot_cross_perturbation_type,cell_cycle_prolif,8,8,0.0005359076894819736,0.003923788201063871,0.000535908155143261,0.0,0,0.875
+k562_cxcr4_kd,CXCR4 knockdown (K562),in_distribution_decoder_and_control,ifng_pdl1_axis,9,14,0.01149060484021902,0.0009240818326361477,0.012695112265646458,-0.0012045062612742186,1,0.8888888888888888
+k562_cxcr4_kd,CXCR4 knockdown (K562),in_distribution_decoder_and_control,tgfb_caf_emt_axis,16,16,0.006873016245663166,0.00038998672971501946,0.006873016245663166,0.0,0,0.6875
+k562_cxcr4_kd,CXCR4 knockdown (K562),in_distribution_decoder_and_control,cxcr4_downstream,14,15,0.013681753538548946,0.008680034428834915,0.013681753538548946,0.0,0,0.7857142857142857
+k562_cxcr4_kd,CXCR4 knockdown (K562),in_distribution_decoder_and_control,cell_cycle_prolif,8,8,-0.07248788326978683,-0.08415958285331726,-0.07248788326978683,0.0,0,0.125
+k562_myc_kd,MYC knockdown (K562),in_distribution_decoder_and_control,ifng_pdl1_axis,9,14,0.011489629745483398,0.0009240818326361477,0.012695112265646458,-0.00120548193808645,1,0.8888888888888888
+k562_myc_kd,MYC knockdown (K562),in_distribution_decoder_and_control,tgfb_caf_emt_axis,16,16,-0.001175709068775177,5.600356598733924e-05,0.006873016245663166,-0.008048725314438343,2,0.625
+k562_myc_kd,MYC knockdown (K562),in_distribution_decoder_and_control,cxcr4_downstream,14,15,0.01366454642266035,0.008680034428834915,0.013681753538548946,-1.7205553376697935e-05,1,0.7857142857142857
+k562_myc_kd,MYC knockdown (K562),in_distribution_decoder_and_control,cell_cycle_prolif,8,8,-0.06542891263961792,-0.07728396356105804,-0.07248788326978683,0.007058972492814064,1,0.125

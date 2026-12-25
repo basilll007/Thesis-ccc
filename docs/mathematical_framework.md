@@ -162,3 +162,24 @@ $$\lambda(c) = \max\!\Big(\{b(c)\} \cup \{\text{lev}(e) : e \in \mathcal{R}(c),\
 ### 6.4 Six-Class Real-Tissue Decoy Audit
 Construct validity is evaluated by planting known controls directly into real integer counts: `ligand_plant`, `half_ligand_plant` (exact binomial split $L_{\text{drive}} + L_{\text{obs}} = L_{\text{counts}}$), `count_only_decoy` ($N_{A,i}$ only), `regional_field_decoy` (150 µm Gaussian KDE), `carry_over_decoy` ($\text{Poisson}(\alpha \sum c_{\text{target},j})$ spillover), and `shifted_sender_null` (150–400 µm wrapped shift).
 
+---
+
+## 7. Model-Based Counterfactual Perturbation Propagation (Cycle 3)
+
+Implemented in [`experiments/cellgemma/counterfactual_ccc.py`](../experiments/cellgemma/counterfactual_ccc.py). All outputs are strictly labeled **`MODEL_BASED_COUNTERFACTUAL_HYPOTHESIS`** (intracellular expression predictions propagated onto fixed tissue geometry, never experimentally measured signaling).
+
+### 7.1 Overlap-Strict Propagation Operator
+Let $X \in \mathbb{R}_{\ge 0}^{N \times G_{\text{panel}}}$ be baseline `log1p` tissue expression, and let $\Delta^{\text{CG}}$ be the CellGemma Stage 2 `ExpressionDecoder` predicted log-fold change vector defined strictly on $G_{\text{overlap}} = G_{\text{panel}} \cap G_{\text{decoder}}$. Unmeasured genes $g \notin G_{\text{overlap}}$ remain bit-identical to baseline (no silent zero-padding):
+
+$$\tilde{X}_{i,g} = \begin{cases} \max\!\bigl(0,\; X_{i,g} + \alpha\, w_i\, \Delta_g^{\text{CG}}\bigr), & g \in G_{\text{overlap}} \text{ (additive-bounded, primary)}, \\ X_{i,g}, & g \notin G_{\text{overlap}}, \end{cases}$$
+
+with sensitivity $\alpha \in \{0.5, 1.0\}$ and cell-eligibility weight $w_i \in [0, 1]$. A clipped multiplicative sensitivity check applies $\tilde{X}_{i,g} = \log\!\bigl(1 + \max(0, (e^{X_{i,g}} - 1)\exp(\operatorname{clip}(\alpha w_i \Delta_g^{\text{CG}}, -3, 3)))\bigr)$.
+
+### 7.2 Uniform vs. Paracrine-Gated Spatial Weighting
+1. **Uniform cell-type (systemic perturbation):** $w_i = \mathbb{I}(c_i \in \mathcal{C}_{\text{target}})$.
+2. **Paracrine-gated ($r = 30\,\mu\text{m}$):** Using the AAAI `exp(-2d/r)` exposure kernel (excluding self-loops), $e_i = \sum_{j \in \mathcal{C}_{\text{src}},\, 0 < d_{ij} \le r} s_j \exp(-2 d_{ij} / r)$ and $w_i = \mathbb{I}(c_i \in \mathcal{C}_{\text{target}}) \cdot \operatorname{clip}(e_i / p_{95}(e), 0, 1)$.
+
+### 7.3 Scale-Invariance Proposition & Sparse-Gene Ratio Warning
+- **Invariance:** Under multiplicative product compatibility $S(i,j,L,R) = x_{L,i} x_{R,j}$, uniformly scaling a ligand across all cells of sender type $A$ by a constant $c > 0$ multiplies both $M_{\text{exact}}$ and $E$ by $c$ while leaving the spatial specificity ratio $Q = E / M_{\text{exact}}$ mathematically invariant ($\text{ratio}_Q \equiv 1$, verified numerically to `1e-10` in `test_cellgemma_counterfactual.py`).
+- **Sparse-gene ratio warning:** Propagating a small additive mean-global shift onto a near-zero targeted-panel gene (e.g., `PDCD1` detected in `5/7,163 = 0.07%` cells) can inflate $\Delta Q$ and $\Delta z_{\text{wtt100}}$ sharply from a tiny $\Delta M_{\text{exact}} \approx 10^{-6}$ numerator shift. Detection-rate gating and the AAAI evidence ceiling $\lambda(c)$ are required to prevent misinterpreting such artifacts as signaling changes.
+
