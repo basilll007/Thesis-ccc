@@ -66,9 +66,12 @@ def main():
     missing = [p for p in ("results/benchmark_summary.csv", "experiments/matched_ccc_baseline/outputs",
                            "results/pdac/phaseD", "model_dev/results/v2_phase1") if not (PUB.parent / p).exists()]
     ok.append("thesis artifacts present") if not missing else todo.append(f"thesis artifacts missing: {missing}")
-    if sh("git", "-C", str(PUB.parent), "rev-parse", "--verify", "framework-v2").returncode:
-        todo.append("branch framework-v2 not in this clone; claim C16 reads an artifact from it "
-                    "(git fetch origin framework-v2:framework-v2)")
+    pinned = "6806601"  # pre-merge commit a withdrawn claim is pinned to; an ancestor of main
+    if sh("git", "-C", str(PUB.parent), "cat-file", "-e", f"{pinned}^{{commit}}").returncode:
+        todo.append(f"commit {pinned} not in this clone; a withdrawn claim is pinned to it. "
+                    "Clone main with full history (no --depth)")
+    else:
+        ok.append(f"pinned history present ({pinned})")
 
     print("\n".join(["  ok   " + x for x in ok] + ["  TODO " + x for x in todo]))
     print(f"\n{len(ok)} ready, {len(todo)} outstanding")
