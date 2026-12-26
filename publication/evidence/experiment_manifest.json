@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-25T20:28:23",
+ "generated": "2026-12-25T23:00:23",
  "branch": "main",
- "head": "ee3d70a2ec9567419da93448c5a65d837ae1246c",
+ "head": "a5f596ee297d7bb7a247a7e8f1733aed791b0290",
  "artifacts": {
   "results/provenance/reproduction_check.json": {
-   "sha256": "4dda26d2dc30de58d539ef9c6c69a37e953cab161fc2487e5ae417d1b8dec4dc",
+   "sha256": "09f2c86e5b1beb970f1f3150d93a084fae905314d7e056f1a7b63114089643a3",
    "git_commit": "26b0d10",
    "claims": [
     "C01"
    ]
   },
   "experiments/matched_ccc_baseline/outputs/main_6nn_all_nulls.csv": {
-   "sha256": "e92268c940cce8def0ec6f09ffa1cb75802076ebbea1a55a3c56afd8e323768f",
+   "sha256": "fff90232900c0a637f672fafec0af0dcbefee6079babbbbe5c96405b07741ab9",
    "git_commit": "26b0d10",
    "claims": [
     "C02",
@@ -19,35 +19,35 @@
    ]
   },
   "results/benchmark_summary.csv": {
-   "sha256": "cfa6eca98e805ec0dd79782055fb54343b644355d2cb6d73962313024a0d0052",
+   "sha256": "6761849497cf5ca039a343cdecae8523c6214a9864f7e2f44707e3f46397cf71",
    "git_commit": "26b0d10",
    "claims": [
     "C03"
    ]
   },
   "experiments/matched_ccc_baseline/outputs/distance_and_spillover_stratified.csv": {
-   "sha256": "23541a0ed0941cf60d989f5029c0c050a533b0f303573a7901c0cb1722730d16",
+   "sha256": "8baf30c063e8bd50138accfd6fc7bf6b20e25b8f92132521a1182d1be179cfa9",
    "git_commit": "26b0d10",
    "claims": [
     "C05"
    ]
   },
   "experiments/matched_ccc_baseline/outputs/aaai_decoy_audit_summary.csv": {
-   "sha256": "13c7dcae60ed276afe0e27d2ab9345cbe0d6f71e3b79c408c082415b27ae791e",
+   "sha256": "3a46447f480f7376f22e9a2881bd3c9bb6f69ce31d95e5910be7f999b8c04058",
    "git_commit": "6806601",
    "claims": [
     "C06"
    ]
   },
   "experiments/matched_ccc_baseline/outputs/aaai_real_breast_evidence_ledger.csv": {
-   "sha256": "0c2ff7519aa18fa37b418b40688a81eed946f917bfb19edb50004476512eda77",
+   "sha256": "ebeb27017db336a6af886698ebf439842e11502ba3edd668fa61035ba7a76630",
    "git_commit": "6806601",
    "claims": [
     "C07"
    ]
   },
   "results/pdac/phaseD/tumour_level_headline_summary.csv": {
-   "sha256": "a55e8b1846e7cb13ab7ede161380f5c101b1c1dc2544e3f0c4af00f08bfdc522",
+   "sha256": "ab0c90791d061e746b7b1ab9e8e705cc75502c69ce8798da5f565e60dc2a62c6",
    "git_commit": "1173e52",
    "claims": [
     "C08",
@@ -55,56 +55,56 @@
    ]
   },
   "results/pdac/v3_phase1/headline_summary_by_null.csv": {
-   "sha256": "d1dc52ecef90b5cac65d3ab975e8e557b6f65b315266ac00f8898b022ebb01b5",
+   "sha256": "b4b1d7391054e16ec77b26f81e9580a1f195b683f69e3a99a62765f73f74f8b7",
    "git_commit": "5c45876",
    "claims": [
     "C10"
    ]
   },
   "results/pdac/v3_phase2/calibration_table.csv": {
-   "sha256": "712b0c32a04fb9d090b9d04e5bc99c6ad2ddb5cd9003fcb20bb92f7b306ed681",
+   "sha256": "00e39f081bca334ea3babe62afa373f79ef5a58ea0120d206d650fd3ba4d46c5",
    "git_commit": "673b828",
    "claims": [
     "C11"
    ]
   },
   "model_dev/results/v2_phase1/b_spillover_rate.csv": {
-   "sha256": "c7404fab5e3c2d164b48ac74a91bdd6877de93381f05db977b017573b9113968",
+   "sha256": "6d85007c9a2a00e490384e4fc65386748bba2e9fc31062cf50bbf0d16fba3329",
    "git_commit": "a107b76",
    "claims": [
     "C12"
    ]
   },
   "model_dev/results/v2_phase2/phase2_quantities.csv": {
-   "sha256": "553868681897f8cf861e4cd4b5eb645f4a8ff8fd410abec6d00edf0219751b6f",
+   "sha256": "e90d82fc9f5cb664649947781880c3864b7b8d71c533c725fe5e6a0617aa0a79",
    "git_commit": "efe4a26",
    "claims": [
     "C13"
    ]
   },
   "results/chain/phase7/claims_register.csv": {
-   "sha256": "12e911532a09b9d45a56fe162bea3466acc3556d1c4483650383fb62a514ae99",
+   "sha256": "533751b5293c7f476c28401b301a3bbec94d1341a998a8afa4a959e135310bed",
    "git_commit": "db59451",
    "claims": [
     "C14"
    ]
   },
   "framework_v4/precision/summary.csv": {
-   "sha256": "e5c5773637520cc97ab6df7626351cfc58a2290474b4b8e7157103da1c377941",
+   "sha256": "09ede0c860331b0c2f0bf8c00a2f3bcd3f95f8d4c01ef569e7af6837b377d14e",
    "git_commit": "ee3d70a",
    "claims": [
     "C15"
    ]
   },
   "results/translational/phaseB/v2_correction/gse57495_cox_results.csv": {
-   "sha256": "e49f62b16a0e393f56abba7d59e9a062b49066b0cd8f62f952235916245db7e5",
+   "sha256": "8fcccc179ceec6ae5e21f3833450f45004ada22295f2ab2189c495ff72dc3e63",
    "git_commit": "d62f3a9",
    "claims": [
     "C16"
    ]
   },
   "results/translational/phaseB/v2_correction/overlap_summary.json": {
-   "sha256": "5a280f215d1db6e32dcb29e6e8e60dd4e4b6985f2a29d766fa7703082ab7da15",
+   "sha256": "1e44f86833cc49b505ffce5d918ecb2c762c095a6194d276e2fb733943ce41b2",
    "git_commit": "d62f3a9",
    "claims": [
     "C17"
