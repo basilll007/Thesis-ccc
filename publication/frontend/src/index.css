@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-panel: var(--bg-panel);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-ink);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent-primary);
+  --color-accent-soft: var(--accent-soft);
+  --color-verified: var(--status-verified);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --color-violet: var(--status-violet);
+}
+
+:root {
+  /* Light Theme: Editorial Paper */
+  --bg-canvas: #f8f7f3;
+  --bg-surface: #ffffff;
+  --bg-panel: #f1efe9;
+  --bg-elevated: #eae7df;
+  --text-ink: #12161f;
+  --text-secondary: #434b5c;
+  --text-muted: #6e7789;
+  --border-line: rgba(18, 22, 31, 0.09);
+  --border-strong: rgba(18, 22, 31, 0.17);
+  --accent-primary: #1d63dc;
+  --accent-soft: rgba(29, 99, 220, 0.1);
+  --status-verified: #0f8a5f;
+  --status-warning: #c27803;
+  --status-danger: #c82838;
+  --status-violet: #6d4aff;
+  --shadow-subtle: 0 1px 2px rgba(18, 22, 31, 0.05), 0 4px 16px rgba(18, 22, 31, 0.04);
+  --shadow-elevated: 0 12px 36px rgba(18, 22, 31, 0.12), 0 2px 6px rgba(18, 22, 31, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark Theme: Obsidian Observatory */
+  --bg-canvas: #0a0c10;
+  --bg-surface: #10131a;
+  --bg-panel: #151923;
+  --bg-elevated: #1c2230;
+  --text-ink: #eceff4;
+  --text-secondary: #a7b0c2;
+  --text-muted: #6c768a;
+  --border-line: rgba(236, 239, 244, 0.08);
+  --border-strong: rgba(236, 239, 244, 0.16);
+  --accent-primary: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --status-verified: #34d399;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+  --status-violet: #a78bfa;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 18px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-line);
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Precision scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* React Flow theme integration */
+.react-flow {
+  background-color: var(--bg-canvas) !important;
+}
+.react-flow__controls {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-line) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle) !important;
+}
+.react-flow__controls-button {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border-line) !important;
+  fill: var(--text-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+.react-flow__controls-button:hover {
+  background: var(--bg-elevated) !important;
+  fill: var(--text-ink) !important;
+}
+.react-flow__minimap {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-line) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-subtle) !important;
+}
+.react-flow__attribution {
+  display: none !important;
+}
+
+/* Subtle resize handle styling */
+[data-panel-resize-handle-id] {
+  position: relative;
+  transition: background-color 150ms ease;
+}
+[data-panel-resize-handle-id]:hover,
+[data-panel-resize-handle-id][data-resize-handle-active] {
+  background-color: var(--accent-primary) !important;
+}
+
+/* Subtle pulse for live running indicator */
+@keyframes signal-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+}
+
+.animate-signal {
+  animation: signal-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* CodeMirror integration */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+.cm-scroller {
+  overflow: auto !important;
+}

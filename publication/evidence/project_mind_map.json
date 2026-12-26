@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-25T23:00:39",
+  "repo_commit": "a5f596ee297d7bb7a247a7e8f1733aed791b0290",
+  "project_title": "Matched Non-Spatial Dyadic Auditing of Spatial Cell–Cell Communication Inference",
+  "target_journal": {
+    "id": "plos_comp_biol",
+    "name": "PLOS Computational Biology",
+    "article_type": "Research Article",
+    "scope_fit": "This study fits as a rigorous methodological and analytical audit of spatial cell-cell communication (CCC) inference: establishing an exact matched non-spatial dyadic baseline (M_exact, E, Q), separating proximity from cell-type composition and tissue zonation, calibrating power and false-positive rates with semi-synthetic controls, quantifying segmentation spillover and same-type neighbour confounding, and documenting honest null and underpowered findings across breast Xenium and PDAC CosMx datasets.",
+    "out_of_scope_traps": [
+      "Unvalidated clinical, prognostic, or survival claims (e.g., withdrawn overlapping-cohort hypoxia result)",
+      "Unsubstantiated claims of outperforming published CCC tools without a harmonized benchmark",
+      "Causal or mechanistic signaling claims inferred solely from spatial mRNA proximity",
+      "Foundation-model superiority claims without verified, anisotropy-controlled evidence"
+    ]
+  },
+  "core_research_goal": "Determine how much of the inferred spatial cell–cell communication (CCC) signal in single-cell-resolution spatial transcriptomics (breast Xenium and PDAC CosMx) survives matched non-spatial dyadic baselines (M_exact, E, Q), spatially constrained block-permutation nulls, semi-synthetic power/false-positive calibration, segmentation spillover checks, and same-type neighbour prediction controls — with the tumour/patient as the unit of inference.",
+  "cross_workstream_themes": [],
+  "narrative_arc": [
+    {
+      "stage": "1. Problem",
+      "focus": "Spatial L–R proximity scores conflate cell-type abundance, score form, tissue zonation, and segmentation spillover with signaling.",
+      "claims": [
+        "C01",
+        "C02"
+      ]
+    },
+    {
+      "stage": "2. Exact Diagnostic (Breast Xenium)",
+      "focus": "Matched dyadic decomposition (M_exact, E, Q) strips score-form bias; regional zonation (12–60 µm) and count-only decoys explain apparent hits.",
+      "claims": [
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "stage": "3. Tumour-Level Cohort Test (PDAC CosMx)",
+      "focus": "Edge and non-spatial scores are 13/13 BH-significant; proximity-specific Q is 0/13 at tumour level (weak shared positive shift: 10/13, Wilcoxon p=0.016).",
+      "claims": [
+        "C08",
+        "C09",
+        "C10"
+      ]
+    },
+    {
+      "stage": "4. Calibration & Alternative Explanations",
+      "focus": "Semi-synthetic calibration exposes zero power at low T-cell counts and 200 µm zonation false positives; macrophages carry 23% fibroblast marker spillover and same-type neighbours drive prediction.",
+      "claims": [
+        "C11",
+        "C12",
+        "C13"
+      ]
+    },
+    {
+      "stage": "5. Supplementary Underpowered Relay Check",
+      "focus": "No A→B→C relay met rule (0/44), power ≤ 0.04 — absence of support is not evidence of absence.",
+      "claims": [
+        "C14"
+      ]
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "breast_xenium_diagnostic",
+      "title": "Breast Xenium Diagnostic (2-FOV)",
+      "source_doc": "docs/PROJECT_CONTEXT.md",
+      "dataset": "10x Xenium V1 Human Breast (7,163 cells, 280 genes, 6-NN)",
+      "present": true,
+      "key_headings": [
+        "Thesis Prototype v0 — Project Context",
+        "Scientific Context",
+        "Design Decisions",
+        "Glossary",
+        "Data Provenance",
+        "Reproducibility"
+      ],
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ]
+    },
+    {
+      "id": "pdac_v2_audit",
+      "title": "PDAC CosMx v2 Tumour-Level Audit",
+      "source_doc": "docs/PDAC_SUMMARY_v2.md",
+      "dataset": "Mendeley kx6b69n3cb v1 (13 tumours, 16 sections)",
+      "present": true,
+      "key_headings": [
+        "PDAC Extension v2 — Summary (2026-10-25)",
+        "Does a proximity-specific signal exist at tumour level, or is the edge score mainly mirroring cell-type products?",
+        "Results",
+        "A. Housekeeping",
+        "B. T-cell label purity"
+      ],
+      "claim_ids": [
+        "C08",
+        "C09"
+      ]
+    },
+    {
+      "id": "pdac_v3_nulls_calibration",
+      "title": "PDAC v3 Constrained Nulls & Calibration",
+      "source_doc": "docs/PDAC_SUMMARY_v3.md",
+      "dataset": "Mendeley PDAC-SMI + semi-synthetic planted effects",
+      "present": true,
+      "key_headings": [
+        "PDAC Extension v3 — Summary (2026-11-15)",
+        "Does the proximity-specific signal survive spatially constrained nulls, and could this audit detect a real effect of the size we would care about?",
+        "Results",
+        "Phase 1 — contact vs zonation (16 sections, 3 annotations, 5 nulls, 500 permutations)"
+      ],
+      "claim_ids": [
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "id": "chain_v1",
+      "title": "Chain Extension (A→B→C Relay Test)",
+      "source_doc": "docs/CHAIN_SUMMARY_v1.md",
+      "dataset": "Mendeley PDAC-SMI (44 chain×program tests)",
+      "present": true,
+      "key_headings": [
+        "Chain-v1 summary: tracing A -> B -> C signalling chains in PDAC CosMx",
+        "Lead question",
+        "Results by phase",
+        "Phase 0: related work (`docs/chain_plans/related_work.md`)",
+        "Phase 1: cell states (`results/chain/phase1`, `results/chain/phase1b`)",
+        "Phase 2: does the neighbourhood predict state? (`results/chain/phase2`)"
+      ],
+      "claim_ids": [
+        "C14"
+      ]
+    },
+    {
+      "id": "model_dev_v1",
+      "title": "Model Development (Spillover & Neighbours)",
+      "source_doc": "model_dev/reports/MODEL_REPORT_v1.md",
+      "dataset": "Mendeley PDAC-SMI (tumour-grouped CV)",
+      "present": true,
+      "key_headings": [
+        "Model report v1: neighbourhood models of macrophage and tumour cell state (baseline stage)",
+        "Lead question",
+        "Results: development set (grouped 5-fold over 13 tumours; pooled held-out R2, 95 % tumour-bootstrap CI)"
+      ],
+      "claim_ids": [
+        "C12",
+        "C13"
+      ]
+    }
+  ],
+  "claims": {
+    "main": [
+      {
+        "id": "C01",
+        "type": "descriptive",
+        "text": "The breast Xenium diagnostic sample contains 7,163 cells, 280 genes and 42,978 directed 6-nearest-neighbour edges.",
+        "dataset": "10x Xenium human breast 2-FOV",
+        "sample": "1 sample, 2 FOVs",
+        "test": "none",
+        "uncertainty": "not applicable (counts)",
+        "approval": "PENDING",
+        "artifact": "results/provenance/reproduction_check.json"
+      },
+      {
+        "id": "C02",
+        "type": "mathematical",
+        "text": "With one dyadic compatibility function S(i,j)=u_i v_j over ordered distinct cell pairs, the edge-restricted mean E equals the non-spatial mean M_exact on the complete self-loop-free graph, so Q=E/M_exact differs from one only through the spatial restriction. Ignoring self-pair exclusion biases same-type baselines by at most 2.04% in this sample.",
+        "dataset": "synthetic + 10x Xenium human breast 2-FOV",
+        "sample": "not applicable",
+        "test": "algebraic identity; unit tests test_dyadic_ccc.py",
+        "uncertainty": "exact",
+        "approval": "PENDING",
+        "artifact": "experiments/matched_ccc_baseline/outputs/main_6nn_all_nulls.csv"
+      },
+      {
+        "id": "C03",
+        "type": "empirical",
+        "text": "Of 64 evaluated sender-receiver-ligand-receptor combinations in breast, 29 were significant after BH correction under the additive cell-type score, 22 under the matched non-spatial product, 10 under the spatial edge score, and 5 for local enrichment Q after holding cell type and 100 um tile fixed.",
+        "dataset": "10x Xenium human breast 2-FOV",
+        "sample": "1 sample; 64 axes",
+        "test": "500 permutations, add-one p, BH q<0.05 for every score",
+        "uncertainty": "within-sample only; no between-patient inference",
+        "approval": "PENDING",
+        "artifact": "results/benchmark_summary.csv"
+      },
+      {
+        "id": "C04",
+        "type": "empirical",
+        "text": "For CXCL12-CXCR4 from fibroblasts to immune cells, the matched non-spatial score already had z=67.37 and the edge score z=29.51, over 972 edges. Local enrichment was Q=1.288, but it was not distinguishable from regional expression once permutations were confined to 100 um tiles (z=1.25, BH q=0.584).",
+        "dataset": "10x Xenium human breast 2-FOV",
+        "sample": "1 sample; 972 edges",
+        "test": "global-label and within-type-within-tile permutation (500), add-one p, BH",
+        "uncertainty": "permutation null SD; no between-patient interval",
+        "approval": "PENDING",
+        "artifact": "experiments/matched_ccc_baseline/outputs/main_6nn_all_nulls.csv"
+      },
+      {
+        "id": "C05",
+        "type": "empirical",
+        "text": "The same axis was not enriched among cell pairs within 12 um (Q=1.015, 312 edges) but was at 12-30 um (Q=1.302) and 30-60 um (Q=1.285), a profile that does not single out direct contact.",
+        "dataset": "10x Xenium human breast 2-FOV",
+        "sample": "1 sample",
+        "test": "descriptive",
+        "uncertainty": "no interval computed",
+        "approval": "PENDING",
+        "artifact": "experiments/matched_ccc_baseline/outputs/distance_and_spillover_stratified.csv"
+      },
+      {
+        "id": "C06",
+        "type": "simulation",
+        "text": "Unadjusted exposure-response association accepted 100.0% of count-only decoys, the same rate as planted ligand effects (100.0%). Conditioning on sender count, density, library size and region, plus a raw-count check, reduced decoy acceptance to 3.3% while retaining 96.7% of full-strength and 56.7% of half-strength ligand effects; regional-field and carry-over decoys still passed at 13.3% and 13.3%.",
+        "dataset": "semi-synthetic on 10x Xenium human breast 2-FOV",
+        "sample": "30 replicates per class",
+        "test": "permutation association test per replicate",
+        "uncertainty": "exact binomial 95% CI in artifact (30 replicates: wide)",
+        "approval": "PENDING",
+        "artifact": "experiments/matched_ccc_baseline/outputs/aaai_decoy_audit_summary.csv"
+      },
+      {
+        "id": "C07",
+        "type": "empirical",
+        "text": "None of 8 focal breast axes reached supported status for a downstream receiver response (0 supported; 4 untestable because the panel lacks target genes).",
+        "dataset": "10x Xenium human breast 2-FOV",
+        "sample": "1 sample; 8 axes",
+        "test": "conditional permutation association; tile-block test",
+        "uncertainty": "minimum detectable effect per axis in artifact",
+        "approval": "PENDING",
+        "artifact": "experiments/matched_ccc_baseline/outputs/aaai_real_breast_evidence_ledger.csv"
+      },
+      {
+        "id": "C08",
+        "type": "empirical",
+        "text": "In pancreatic cancer, CXCL12-CXCR4 from cancer-associated fibroblasts to T cells was significant after BH correction in 13 of 13 tumours for the edge score and 13 of 13 for the non-spatial product, but in 0 of 13 for proximity-specific enrichment Q (smallest q=0.285).",
+        "dataset": "Mendeley kx6b69n3cb v1 (CosMx PDAC)",
+        "sample": "13 tumours (16 sections)",
+        "test": "500 permutations per section, Fisher combination within tumour, BH across tumours",
+        "uncertainty": "tumour is the unit of inference",
+        "approval": "PENDING",
+        "artifact": "results/pdac/phaseD/tumour_level_headline_summary.csv"
+      },
+      {
+        "id": "C09",
+        "type": "empirical",
+        "text": "The tumour-mean Q z-score was nevertheless positive in 10 of 13 tumours (median 0.43; one-sided Wilcoxon p=0.016), so the data are compatible with a weak shared shift that this audit cannot attribute to contact.",
+        "dataset": "Mendeley kx6b69n3cb v1 (CosMx PDAC)",
+        "sample": "13 tumours",
+        "test": "one-sided Wilcoxon signed-rank on tumour means",
+        "uncertainty": "no pre-registered primary test for this quantity",
+        "approval": "PENDING",
+        "artifact": "results/pdac/phaseD/tumour_level_headline_summary.csv"
+      },
+      {
+        "id": "C10",
+        "type": "empirical",
+        "text": "Across 16 sections the median observed Q was 1.32; the median null mean of Q was 1.07 under global, 1.01 under 200 um block and 1.06 under 50 um block permutation, and the number of BH-significant sections was 0, 1 and 2 respectively.",
+        "dataset": "Mendeley kx6b69n3cb v1 (CosMx PDAC)",
+        "sample": "16 sections, 13 tumours",
+        "test": "constrained label permutation (500), add-one p, BH",
+        "uncertainty": "null-dependent; no pre-registered primary null",
+        "approval": "PENDING",
+        "artifact": "results/pdac/v3_phase1/headline_summary_by_null.csv"
+      },
+      {
+        "id": "C11",
+        "type": "simulation",
+        "text": "In the two calibrated sections with few T cells, Q detected a planted two-fold contact effect in 0% and 0% of simulations. In the largest section it detected a 1.5-fold effect in 78% (global null) but also called a planted 200 um expression gradient of the same size positive in 56%. The 200 um block null held that error to 6% at the cost of 2% power at 1.5-fold and 49% at two-fold.",
+        "dataset": "semi-synthetic on Mendeley kx6b69n3cb v1 (CosMx PDAC)",
+        "sample": "100 simulations per setting; 3 sections",
+        "test": "rejection rate at add-one p<0.05",
+        "uncertainty": "binomial Monte Carlo error (100 simulations); one gradient scale tested",
+        "approval": "PENDING",
+        "artifact": "results/pdac/v3_phase2/calibration_table.csv"
+      },
+      {
+        "id": "C12",
+        "type": "empirical",
+        "text": "Macrophages touching a fibroblast carried 23% (95% CI 17%-26%) of the fibroblast excess in fibroblast-marker transcripts, consistent with segmentation spillover.",
+        "dataset": "Mendeley kx6b69n3cb v1 (CosMx PDAC)",
+        "sample": "13 tumours",
+        "test": "estimation",
+        "uncertainty": "tumour bootstrap 95% CI",
+        "approval": "PENDING",
+        "artifact": "model_dev/results/v2_phase1/b_spillover_rate.csv"
+      },
+      {
+        "id": "C13",
+        "type": "empirical",
+        "text": "Neighbour features improved held-out prediction of a macrophage C1Q programme by 0.034 in R2 (95% CI 0.019 to 0.047), but features from other cell types contributed -0.005 (-0.010 to 0.0002); the gain came from same-type neighbours.",
+        "dataset": "Mendeley kx6b69n3cb v1 (CosMx PDAC)",
+        "sample": "13 tumours",
+        "test": "tumour-grouped cross-validation",
+        "uncertainty": "tumour bootstrap 95% CI",
+        "approval": "PENDING",
+        "artifact": "model_dev/results/v2_phase2/phase2_quantities.csv"
+      }
+    ],
+    "supplement": [
+      {
+        "id": "C14",
+        "type": "empirical",
+        "text": "No tested three-cell-type relay met the pre-declared evidence rule under either annotation (0 of 44 combinations), and simulated power to detect one was at most 0.04.",
+        "sample": "11-13 tumours",
+        "uncertainty": "underpowered: absence of support is not evidence of absence"
+      }
+    ],
+    "excluded_do_not_cite": [
+      {
+        "id": "C15",
+        "status": "PRELIMINARY",
+        "reason": "On the fibroblast CXCL12 to macrophage C1Q axis, the precision-weighted v4 score detected a moderate planted ligand effect in 51.4% versus 47.7% for v3 (differe"
+      },
+      {
+        "id": "C16",
+        "status": "VERIFIED",
+        "reason": "A hypoxia signature had stage-adjusted HR 1.35 (95% CI 0.99-1.82; pre-registered one-sided p=0.027, two-sided p=0.054) in GSE57495."
+      },
+      {
+        "id": "C17",
+        "status": "NOT_REPRODUCIBLE",
+        "reason": "WITHDRAWN: the pooled hypoxia survival result in FINDINGS.md counts the same tumours twice (GSE28735 is contained in GSE62452) and must not be cited."
+      },
+      {
+        "id": "C18",
+        "status": "NOT_REPRODUCIBLE",
+        "reason": "WITHDRAWN: verdicts from the v0.1.0 ccc_audit package (including SUPPORTED calls for FN1-CD44 and SPP1-CD44) used a neighbour graph that drops each cell's neare"
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "Fig1",
+      "path": "results/figures/matched_ccc_null_decomposition.png",
+      "caption": "Matched decomposition of ligand-receptor scores in the breast diagnostic sample. A: z-scores under global label permutation for the additive cell-type score C, the matched non-spatial product M and the spatial edge score E. B: z-scores of local enrichment Q=E/M under global, within-type and within-type-within-tile permutation. n is the number of directed edges. One sample.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "Fig2",
+      "path": "figures/pdac/phaseD/phaseD2_tumour_level_headline.png",
+      "caption": "CXCL12-CXCR4 from cancer-associated fibroblasts to T cells across 13 pancreatic tumours. Tumour-mean z-scores of the edge score E, the non-spatial product M and local enrichment Q under five T-cell annotations. Large outlined symbols are significant after BH correction across tumours.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "Fig3",
+      "path": "figures/pdac/v3_phase1/phase1_Qz_vs_null.png",
+      "caption": "Local enrichment Q under spatially constrained nulls in pancreatic cancer. Left: section and tumour-mean z-scores for CXCL12-CXCR4. Middle: tumour-level summaries by annotation. Right: fraction of all sender-receiver rows with p<0.05 for seven non-background axes.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "Fig4",
+      "path": "figures/pdac/v3_phase2/phase2_calibration.png",
+      "caption": "Calibration on real tissue geometry with planted effects, pooled over three sections. Top: detection of a planted contact effect. Bottom: false-positive rate when only a regional expression gradient is planted. Columns are the scores C, M, E and Q; colours are null models. Pooled rates average two sections with too few T cells for any detection and one large section.",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "Fig5",
+      "path": "model_dev/results/figures/v2_fig1_spillover.png",
+      "caption": "Segmentation spillover between fibroblasts and macrophages in 13 pancreatic tumours. A: contribution of fibroblast expression to held-out prediction by distance. B: fibroblast-marker transcripts in macrophages by distance to the nearest fibroblast. C: control analyses. D: target-gene levels in fibroblasts and macrophages. Error bars are 95% tumour-bootstrap intervals.",
+      "status": "VERIFIED"
+    }
+  ],
+  "verified_references": [
+    {
+      "key": "Armingol2021",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41576-020-00292-x"
+    },
+    {
+      "key": "Dimitrov2022",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41467-022-30755-0"
+    },
+    {
+      "key": "Efremova2020",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41596-020-0292-x"
+    },
+    {
+      "key": "Jin2021",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41467-021-21246-9"
+    },
+    {
+      "key": "Browaeys2020",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41592-019-0667-5"
+    },
+    {
+      "key": "Dimitrov2024",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41556-024-01469-w"
+    },
+    {
+      "key": "Palla2022",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41592-021-01358-2"
+    },
+    {
+      "key": "Cang2023",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41592-022-01728-4"
+    },
+    {
+      "key": "Li2023SpatialDM",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41467-023-39608-w"
+    },
+    {
+      "key": "Li2025SPIDER",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41467-025-62988-0"
+    },
+    {
+      "key": "Zhu2024Spacia",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41592-024-02408-1"
+    },
+    {
+      "key": "Tanevski2022",
+      "status": "VERIFIED",
+      "doi": "10.1186/s13059-022-02663-5"
+    },
+    {
+      "key": "Fischer2023",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41587-022-01467-z"
+    },
+    {
+      "key": "Janesick2023",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41467-023-43458-x"
+    },
+    {
+      "key": "He2022CosMx",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41587-022-01483-z"
+    },
+    {
+      "key": "Mitchel2025",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41588-025-02497-4"
+    },
+    {
+      "key": "Cui2024",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41592-024-02201-0"
+    },
+    {
+      "key": "Traag2019",
+      "status": "VERIFIED",
+      "doi": "10.1038/s41598-019-41695-z"
+    },
+    {
+      "key": "Wolf2018",
+      "status": "VERIFIED",
+      "doi": "10.1186/s13059-017-1382-0"
+    },
+    {
+      "key": "Phipson2010",
+      "status": "VERIFIED",
+      "doi": "10.2202/1544-6115.1585"
+    },
+    {
+      "key": "Benjamini1995",
+      "status": "VERIFIED",
+      "doi": "10.1111/j.2517-6161.1995.tb02031.x"
+    },
+    {
+      "key": "AbouKhouzam2021",
+      "status": "VERIFIED",
+      "doi": "10.3389/fimmu.2021.680435"
+    }
+  ],
+  "limitations_source": "# Limitations (each must appear in the Discussion; none may be softened)\n\n1. Proximity is not communication. Co-expression of a ligand and its receptor in neighbouring cells says nothing about secretion, diffusion, binding or response. The only downstream test (the receiver-response ledger) supported no breast axis, and half of the focal axes were untestable because the panel lacks target genes.\n2. Non-significance is not absence. In small sections the calibrated power to detect even a two-fold planted contact effect was zero, so failure to detect proximity-specific enrichment means only that an effect of that size would not have been visible.\n3. No primary null model was pre-registered. Conclusions for a given section change with the null, so all nulls are reported together; the choice among them is a researcher degree of freedom.\n4. Fisher's method assumes the sections of a tumour are independent; three tumours contribute two sections each. A sensitivity analysis using one section per tumour has not been run.\n5. The zonation control was tested at a single gradient scale (200 um), which matches the 200 um block null by construction. Whether block nulls control gradients at other scales is untested.\n6. Power differs greatly between sections, driven by the number of T cells. Per-section verdicts must not be read without their measured power; the tumour-level summary is preferred.\n7. Segmentation spillover is a competing explanation at touching distances. A fully spillover-corrected re-analysis would need a spillover-aware expression model and was not done.\n8. Cell-type labels, especially T cells, rest mainly on RNA; protein-based gating agreed poorly with the author labels. Results are shown under several annotations, and consensus labels are not validated labels.\n9. Treatment is not modelled. Untreated and neoadjuvant-treated pancreatic tumours are pooled, and 13 tumours give no power to stratify.\n10. The breast analysis is one sample, from a file the vendor distributes for format validation. It is a diagnostic, not evidence about breast tissue in general. Its panel limits which axes can be measured.\n11. The CXCL12-CXCR4 axis was chosen because it is a strong prior candidate. The negative proximity result is therefore informative mainly about what the method can resolve, not about the biology.\n12. No harmonised comparison with published CCC tools was completed, and no comparative claim is made.\n13. No verified independent cohort was available for replication.\n14. The study is exploratory. Corrections are applied within analyses; no family-wise error rate is controlled across all axes, annotations, nulls and graphs explored.\n15. Bootstrap intervals over 13 tumours, and Monte Carlo rates over 100 simulations or 30 replicates, are approximate.\n16. Six neighbours is a conventional choice. Sensitivity to neighbour count, radius and distance kernel is reported in Supporting Information.\n\n# Experiments that would resolve these\n- Planted gradients at several spatial scales, to test whether block nulls control zonation generally.\n- One-section-per-tumour sensitivity analysis for the Fisher combination.\n- A larger cohort with treatment recorded, and an independently verified replication cohort.\n- A spillover-aware expression model, or protein-level or higher-resolution segmentation.\n- Panels that include downstream target genes for each axis, or perturbation data.\n- A harmonised benchmark against published spatial CCC tools on identical inputs and nulls.",
+  "review_highlights": {
+    "biological_critique": [],
+    "methodological_critique": [],
+    "plos_editorial_readiness": [],
+    "required_experiments": [],
+    "statistical_critique": []
+  },
+  "idea_snapshot_present": true,
+  "stats": {
+    "n_workstreams": 5,
+    "n_main_claims": 13,
+    "n_supp_claims": 1,
+    "n_excluded_claims": 4,
+    "n_main_figures": 5,
+    "n_verified_refs": 22
+  }
+}

@@ -20,3 +20,25 @@ Upstream `google-research/paper-orchestra` at commit `93a0d18f4d099aacf786c329e2
 | 14 | Opens files without an encoding | Fails on Windows | The launcher re-executes itself with `-X utf8` |
 
 Not used: `methods/paper_writer_with_plotting.py`, `utils/paper_banana_utils.py` (image generation), `autoraters/` (score-chasing), `frontend/` (e-mails results), `utils/openai_utils.py`.
+
+## BioPaperStudio extension (added 2026-12-25)
+
+Added alongside `run_manuscript.py` without modifying `paper-orchestra/` or any existing safety guard:
+
+| Module | Purpose |
+|---|---|
+| `scripts/build_mind_map.py` | Scans `Thesis-ccc` docs, `evidence/*`, `reviews/*`, and `config/journals/plos_comp_biol.yaml` into `evidence/project_mind_map.{json,md,mmd}`, isolating `exclude` claims (`C17`, `C18`, `C15`, `C16`). |
+| `scripts/anti_slop.py` | Deterministic computational-biology anti-AI-slop auditor (cliché words, hype adjectives, LLM templates, em-dash chains, sentence-length burstiness, gene-symbol italicization). |
+| `scripts/package_overleaf.py` | Validates internal `\includegraphics`/`\bibliography`/`\bibliographystyle` links and exports an Overleaf-ready `.zip` (`main.tex`, `manuscript_plos.tex`, `references.bib`, `plos2025.bst`, `figures/`, `compile_preview.pdf`, `README_OVERLEAF.md`, `quality_report.json`, `mind_map.md`). |
+| `scripts/run_bio_studio.py` | 7-wave parallel multi-agent orchestrator (`ThreadPoolExecutor` + `ThreadSafeMeteredClient`): 4 simultaneous specialist writers (`IntroBio`, `Results`, `Methods`, `Discussion`), front-matter editor, 4 simultaneous reviewers (`Statistics`, `Biology`, `JournalScope`, `AntiSlop`), evidence+anti-slop gated revision, TinyTeX build, and Overleaf `.zip`. |
+| `config/journals/plos_comp_biol.yaml` | Structured journal scope, section order, word limits, formatting, and reviewer priorities. |
+| `config/prompts/bio_style_guide.md` + `config/bio_agents/*.md` | Anti-slop scientific biology prose guide and 9 specialized agent prompts. |
+
+## 2026-12-26 — MeteredClient tolerates a torn usage row
+
+`scripts/run_manuscript.py`, `MeteredClient.__init__`. An interrupt (Ctrl-C, SIGINT) during an in-flight
+model call unwinds through `finally`, which writes the usage row, but skips the `usd` assignment, because
+`except Exception` does not catch `BaseException`. Re-reading that log on the next resume raised
+`KeyError: 'usd'` before any handler was in place, leaving the run unresumable until the file was edited by
+hand. The sum now reads a row with no recorded cost as zero. Found by an independent review of
+`publication/intelligence/` on 2026-12-26; `paper-orchestra/` itself is unchanged.

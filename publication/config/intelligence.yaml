@@ -1,0 +1,119 @@
+# Settings for publication/intelligence. Model ids must have a price in config/prices.yaml or models.prices below.
+models:
+  # Critic and framer come from different providers, so a framing is never judged by its own author.
+  roles:
+    analyst: gpt-6.2-sol        # folder synthesis, search planning, citation support
+    framer: gemini-4-carbon     # manuscript framing
+    critic: gpt-6.2-sol         # scientific criticism
+  fallback:                     # used for every role when only one provider has a key
+    openai: gpt-6.2-sol
+    gemini: gemini-4-carbon
+  max_output_tokens: 16000      # includes reasoning tokens, which are billed as output
+  temperature: 0.2              # Gemini only; OpenAI reasoning models do not accept it
+  attempts: 2
+  # USD per 1M tokens, Standard tier, read from developers.openai.com/api/docs/pricing.md on 2026-12-25.
+  # Long-context rates officially start at 272K input tokens; the shared meter applies them from 200K,
+  # which can only over-estimate.
+  prices:
+    gpt-6.3-astra: {input: 8.00, output: 40.00, input_over_200k: 16.00, output_over_200k: 60.00}
+    gpt-6.2-sol:   {input: 2.00, output: 10.00, input_over_200k: 4.00, output_over_200k: 15.00}
+    gpt-6.1-terra: {input: 1.00, output: 5.00, input_over_200k: 2.00, output_over_200k: 7.50}
+    gpt-6-luna:    {input: 0.10, output: 0.50, input_over_200k: 0.20, output_over_200k: 0.75}
+
+scan:
+  # Never read, whatever git says. Papers/ holds submissions under review elsewhere.
+  never: ["Papers/", "publication/raw_materials/", ".env", "publication/paper-orchestra/", "publication/tools/"]
+  # Software for writing the paper is not thesis evidence.
+  skip: ["publication/intelligence/", "publication/frontend/", "publication/dashboard/", "publication/runs/",
+         "publication/tests/", "publication/docs/", ".serena/"]
+  max_text_bytes: 3000000       # larger tables are described from their header only
+
+limits:
+  # Every loop in the engine ends at one of these. Raising one costs time and, on a live run, money.
+  literature_rounds: 3
+  framing_rounds: 2
+  results_per_query: 25
+  min_relevant_per_topic: 4
+  verify_per_topic: 3
+  criticisms_medium_shown: 8        # high severity is never withheld; medium stops here, the rest are recorded only
+  experiments_recommended: 3        # the most experiments the engine will ask the author to run from one manuscript
+
+experiments:
+  weights: {evidence: 0.35, inference_unit: 0.20, claim_support: 0.20, traceability: 0.15, independence: 0.10}
+  main_threshold: 0.70
+  supplement_threshold: 0.45
+
+# Phrases that restate a withdrawn or excluded claim as if it stood.
+withdrawn_signatures:
+  C17:
+    - 'hypoxia[^.|]{0,80}independently validated'
+    - 'independently validated[^.|]{0,80}(?:hypoxia|prognostic)'
+    - '1\.367 \[1\.191'
+    - '1\.383 \[1\.067'
+
+# What the literature search must cover. `groups` are synonym sets; a paper's relevance is the share of groups found
+# in its title and abstract. `supports` says what the manuscript would cite the topic for.
+topics:
+  - id: ccc_benchmarks
+    claims: [C02, C03]
+    supports: Cell-cell communication methods disagree with each other and depend on scoring choices
+    queries: ["cell-cell communication inference benchmark comparison of methods", "ligand-receptor interaction inference evaluation spatial transcriptomics"]
+    groups: [["cell-cell communication", "cell-cell interaction", "intercellular communication", "ligand-receptor"], ["benchmark", "comparison", "evaluat", "systematic"], ["method", "tool", "inference", "resource"]]
+  - id: composition_confounding
+    claims: [C03, C04, C08]
+    supports: Cell-type composition and abundance can produce apparent spatial interactions
+    queries: ["cell type composition confounding spatial cell-cell interaction null model", "cell type abundance confounder ligand-receptor colocalization spatial transcriptomics"]
+    groups: [["composition", "abundance", "proportion", "density"], ["confound", "null", "bias", "artefact", "artifact", "spurious"], ["spatial"], ["interaction", "communication", "colocali", "co-locali", "neighbo"]]
+  - id: spatial_nulls
+    claims: [C04, C10, C11]
+    supports: Spatial autocorrelation inflates false positives unless permutations preserve spatial structure
+    queries: ["spatial autocorrelation permutation null false positives spatial transcriptomics", "spatially constrained permutation test tissue structure"]
+    groups: [["autocorrelation", "spatial structure", "spatially constrained", "tissue structure", "zonation"], ["permutation", "null", "randomi", "surrogate"], ["false positive", "type i error", "calibrat", "inflat", "false discover"]]
+  - id: segmentation_spillover
+    claims: [C05, C12]
+    supports: Segmentation errors assign transcripts to neighbouring cells and mimic co-expression
+    queries: ["segmentation error transcript spillover imaging-based spatial transcriptomics", "transcript misassignment neighbouring cells contamination spatial transcriptomics"]
+    groups: [["segmentation"], ["spillover", "misassign", "contaminat", "error", "bleed", "admix"], ["spatial transcriptom", "imaging-based", "in situ", "transcript"]]
+  - id: power_calibration
+    claims: [C11, C14]
+    supports: Statistical power in spatial omics depends on cell counts and tissue structure and can be measured by simulation
+    queries: ["statistical power spatial transcriptomics experimental design simulation", "power analysis spatial omics cell-cell interaction detection"]
+    groups: [["power", "sample size", "experimental design"], ["simulat", "in silico", "semi-synthetic", "model"], ["spatial"]]
+  - id: pseudoreplication
+    claims: [C08, C09, C10]
+    supports: Treating cells as independent replicates inflates significance; the patient is the unit of inference
+    queries: ["pseudoreplication single-cell differential expression biological replicates", "false discoveries single-cell patient-level inference mixed model"]
+    groups: [["pseudoreplic", "biological replicate", "patient-level", "sample-level", "pseudobulk"], ["single-cell", "single cell", "spatial"], ["false", "inflat", "type i error", "variation"]]
+  - id: pdac_cxcl12
+    claims: [C08, C09]
+    supports: CXCL12-CXCR4 from cancer-associated fibroblasts is a candidate T-cell exclusion axis in pancreatic cancer
+    queries: ["CXCL12 CXCR4 fibroblast T cell exclusion pancreatic cancer", "cancer-associated fibroblasts CXCL12 pancreatic ductal adenocarcinoma immunosuppression"]
+    groups: [["cxcl12", "cxcr4"], ["fibroblast", "stroma"], ["pancrea"], ["t cell", "t-cell", "immun"]]
+  - id: neighbour_models
+    claims: [C13]
+    supports: Neighbourhood models relate a cell's state to its spatial context
+    queries: ["spatial neighbourhood model predict cell state gene expression niche", "graph neural network cell-cell dependencies spatial transcriptomics"]
+    groups: [["neighbo", "niche", "microenvironment", "spatial context"], ["predict", "model", "graph neural"], ["cell state", "gene expression", "phenotyp"], ["spatial"]]
+
+# A paper matching nearly all of these is close to this study's own contribution and must be read before claiming novelty.
+novelty_groups: [["cell-cell communication", "cell-cell interaction", "ligand-receptor"], ["null", "permutation", "baseline", "decoy", "calibrat", "benchmark"], ["proximity", "distance", "neighbo", "adjacen"], ["composition", "abundance", "zonation", "autocorrelation", "spillover", "segmentation"], ["spatial"]]
+
+# The author's own framing. Edit it here; the engine checks it, and a live model may propose alternatives around it.
+# Results wording always comes verbatim from the claims registry, so it is not repeated here.
+framing:
+  title: Matched non-spatial baselines and calibration show what spatial cell-cell communication scores can support
+  question: How much of an inferred spatial cell-cell communication signal is specific to proximity, and could the analysis have detected a real effect?
+  contribution: A matched non-spatial baseline, spatially constrained nulls and planted-effect calibration, applied together, state what a spatial communication score can and cannot support in a given tissue section.
+  gap: Spatial communication scores are usually reported without a non-spatial score of the same form, and without the power of the test in the tissue analysed.
+  results:
+    - {heading: A matched non-spatial score separates score form from spatial restriction, claims: [C01, C02, C03]}
+    - {heading: Local enrichment of one axis is not separable from regional expression, claims: [C04, C05]}
+    - {heading: Unadjusted associations accept decoys, claims: [C06, C07]}
+    - {heading: Proximity-specific enrichment is not established at tumour level, claims: [C08, C09, C10]}
+    - {heading: Planted effects show when the test has power, claims: [C11]}
+    - {heading: Segmentation spillover and same-type neighbours offer alternative explanations, claims: [C12, C13]}
+  interpretation:   # quote the text: an unquoted comma would end the sentence early
+    - {text: "In the pancreatic cohort the edge score behaves much like the product of cell-type mean expression", claims: [C08]}
+    - {text: "A result that is not significant in a small section is uninformative, because a planted effect was not detected there either", claims: [C11]}
+    - {text: "Which sections pass depends on the null model, so the null should be reported with the result", claims: [C10]}
+    - {text: "Marker transcripts shared across touching cells can resemble co-expression", claims: [C12]}

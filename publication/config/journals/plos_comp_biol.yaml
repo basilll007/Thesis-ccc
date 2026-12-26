@@ -1,0 +1,72 @@
+# Journal Profile: PLOS Computational Biology (Research Article)
+# Drives BioPaperStudio's scope alignment, structure, prose rules, and editorial reviewers.
+id: plos_comp_biol
+name: "PLOS Computational Biology"
+article_type: "Research Article"
+publisher: "PLOS"
+template_dir: "templates/plos"
+bst_file: "plos2025.bst"
+retrieved: "2026-12"
+
+scope:
+  core_requirement: >
+    Manuscripts must present a demonstrable advance in computational methods, analytical
+    auditing, mathematical theory, or biological understanding using computational approaches,
+    written so that both computational scientists and experimental biologists can evaluate
+    the evidence and its limits.
+  fit_for_this_project: >
+    This study fits as a rigorous methodological and analytical audit of spatial cell-cell
+    communication (CCC) inference: establishing an exact matched non-spatial dyadic baseline
+    (M_exact, E, Q), separating proximity from cell-type composition and tissue zonation,
+    calibrating power and false-positive rates with semi-synthetic controls, quantifying
+    segmentation spillover and same-type neighbour confounding, and documenting honest null
+    and underpowered findings across breast Xenium and PDAC CosMx datasets.
+  out_of_scope_traps:
+    - "Unvalidated clinical, prognostic, or survival claims (e.g., withdrawn overlapping-cohort hypoxia result)"
+    - "Unsubstantiated claims of outperforming published CCC tools without a harmonized benchmark"
+    - "Causal or mechanistic signaling claims inferred solely from spatial mRNA proximity"
+    - "Foundation-model superiority claims without verified, anisotropy-controlled evidence"
+
+section_order:
+  - "Abstract"
+  - "Author summary"
+  - "Introduction"
+  - "Results"
+  - "Discussion"
+  - "Materials and methods"
+  - "Supporting information"
+  - "Acknowledgments"
+
+limits:
+  title_max_chars: 250
+  abstract_max_words: 300
+  abstract_allow_citations: false
+  author_summary_min_words: 150
+  author_summary_max_words: 200
+  author_summary_person: "first"
+  author_summary_tone: "non-technical, accessible to broad biology readership"
+  heading_levels_max: 3
+  heading_case: "sentence"
+  heading_numbered: false
+
+style:
+  tense:
+    introduction: "present for established biology, past for specific prior findings"
+    results: "past"
+    discussion: "present for interpretation and general principles, past for this study's findings"
+    methods: "past"
+  figure_ref_prefix: "Fig~"
+  table_ref_prefix: "Table~"
+  gene_symbol_format: "italic (\\textit{CXCL12})"
+  equation_style: "display math with explicit symbol definitions immediately below"
+  table_style: "plain tabular with \\hline, one value per cell, no booktabs"
+  citation_style: "numbered (plos2025.bst), \\cite{key}"
+
+reviewer_priorities:
+  - "Clear unit of inference (patient/tumour, never individual cells treated as independent replicates)"
+  - "Explicit distinction between cell-type product, spatial proximity, regional zonation, and signaling"
+  - "Exact sample size, test, permutation count, add-one p-value/BH FDR, and uncertainty interval"
+  - "Null and underpowered findings stated plainly without interpreting p >= 0.05 as proof of absence"
+  - "Reproducible mathematical formulation and software/seed specification"
+  - "Limitations framed honestly in both Results caveats and Discussion"
+  - "Accessible prose free of hype, filler, and AI writing clichés"

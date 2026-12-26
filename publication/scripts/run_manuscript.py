@@ -48,7 +48,9 @@ class MeteredClient:
     def __init__(self, inner, cfg, prices, cap, usage_path):
         self.inner, self.cfg, self.prices, self.cap, self.path = inner, cfg, prices, cap, usage_path
         self.models, self.stage = self, "setup"
-        self.spent = sum(r["usd"] for r in map(json.loads, open(usage_path))) if usage_path.exists() else 0.0
+        # A row written while an interrupt unwound the call has no cost recorded. Reading it as zero keeps the
+        # run resumable; the alternative is an unhandled KeyError that can only be cleared by hand-editing the log.
+        self.spent = sum(r.get("usd", 0.0) for r in map(json.loads, open(usage_path))) if usage_path.exists() else 0.0
 
     def cost(self, model, i, o):
         p = self.prices[model]

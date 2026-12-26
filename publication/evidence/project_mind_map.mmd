@@ -1,0 +1,17 @@
+flowchart TD
+  G["Core Goal: Audit Spatial CCC Inference\n(Tumour = Unit of Inference)"]
+  G --> B["Breast Xenium 2-FOV\n(7,163 cells, 280 genes)"]
+  G --> P["PDAC CosMx Cohort\n(13 tumours, 16 sections)"]
+  G --> S["Calibration & Confound Controls"]
+  B --> C02["Exact Dyadic Identity\nM_exact, E, Q (C01-C02)"]
+  C02 --> C03["Matched vs Additive\nZonation 12-60um (C03-C05)"]
+  C03 --> C06["Count-Only Decoys &\nResponse Ledger (C06-C07)"]
+  P --> C08["CXCL12-CXCR4 CAF->T:\nEdge 13/13 vs Q 0/13 (C08-C10)"]
+  S --> C11["Planted Effects & 200um\nZonation FP (C11)"]
+  S --> C12["23% Spillover & Same-Type\nNeighbours (C12-C13)"]
+  P --> C14["3-Cell Relays: 0/44\nPower <= 0.04 (C14, Supp)"]
+  C06 --> M["PLOS Computational Biology\nManuscript + Overleaf ZIP"]
+  C08 --> M
+  C11 --> M
+  C12 --> M
+  C14 --> M
