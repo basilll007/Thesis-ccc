@@ -1,6 +1,21 @@
 # Setup
 
 Everything lives under `publication/`. No thesis environment is modified.
+All work is on `main`; nothing here depends on a branch, and historical artifacts are
+referenced by immutable commit SHA, which a fresh clone of `main` contains.
+
+## Moving to another machine
+
+```
+git clone https://github.com/basilll007/Thesis-ccc.git
+cd Thesis-ccc
+conda create -y -n paper_orchestra python=3.11 && conda activate paper_orchestra
+python publication/scripts/bootstrap.py          # clones the pinned PaperOrchestra, installs deps
+python publication/scripts/bootstrap.py --check  # report only, change nothing
+```
+`bootstrap.py` deliberately does not install TeX (step 3 below) and never touches credentials.
+Re-create `.env` by hand on each machine: secrets are not in git and must never be.
+Then verify with `cd publication/scripts && python collect_evidence.py && python validate_evidence.py`.
 
 ## 1. External checkout (git-ignored)
 ```
@@ -26,10 +41,25 @@ tlmgr install changepage marvosym cite lineno microtype lastpage epstopdf-pkg ca
 ```
 Nothing is added to the system PATH; the scripts call the binaries by path.
 
-## 4. API key (only for a paid run)
+## 4. Models
+
+`config/prices.yaml` records every usable model with its verified price; the launcher refuses any
+model not listed there, which is what makes the spend cap trustworthy. Current defaults:
+
+| Profile | Writer | Critic |
+|---|---|---|
+| `manuscript` | `gemini-4-carbon` (most capable reasoning model) | `gemini-helium` (newest) |
+| `development` | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` |
+
+The critic is deliberately a different model from the writer, so the check is not the writer marking
+its own work. Prefer stable models over `-preview` ones: a preview model can be withdrawn mid-project,
+which would make a run impossible to reproduce. Prices were read from Google's pricing page on
+2026-12-25 and should be re-checked before a large run.
+
+## 5. API key (only for a paid run)
 Copy `.env.example` to `publication/.env`, which is git-ignored, and paste your key into the file. Never paste a key into a chat or a command line. Leave `GEMINI_PAID_TIER_CONFIRMED=no` unless the key's project has billing enabled: on the free tier Google may use prompts to improve its products and human reviewers may read them, which is incompatible with unpublished manuscript text.
 
-## 5. Checks
+## 6. Checks
 ```
 cd publication/scripts
 python validate_references.py          # network

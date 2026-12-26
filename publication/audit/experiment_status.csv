@@ -20,14 +20,14 @@ E18,Ligand-receptor candidates attached to supported hops,6,results/chain/phase5
 E19,GSE310352 consistency check,7,results/pdac/v3_phase4/,8 slides,PRELIMINARY,Patient independence and pixel scale unverified,no
 E20,Visium programme comparison primary versus metastasis,2,results/pdac/v3_phase5/,13 paired patients,VERIFIED,Out of scope for this article,no
 E21,Squidpy / COMMOT / SpatialDM comparison on one section,2,results/pdac/phase4/,one section,PRELIMINARY,One section; COMMOT on an 8000-cell crop; not harmonised,no
-E22,LIANA+ and multi-tool benchmark on replicates,9,branch framework-v2 results/v2_phase5/,3 sections planned,IN_PROGRESS,Paused at one section by memory pressure,no
-E23,cellalibi v0.2.0 benchmark,9,branch framework-v2 results/v2_phase4/,3 sections,FAILED,Sensitivity 0; not-testable dominates,no
-E24,cellalibi v0.2.1 fresh-seed benchmark,9,branch framework-v2 results/v2_phase4b/,3 sections,PRELIMINARY,C1 passes (0.913); C2 fails (0.673); post-hoc engine,no
+E22,LIANA+ and multi-tool benchmark on replicates,9,results/v2_phase5/,3 sections planned,IN_PROGRESS,Paused at one section by memory pressure,no
+E23,cellalibi v0.2.0 benchmark,9,results/v2_phase4/,3 sections,FAILED,Sensitivity 0; not-testable dominates,no
+E24,cellalibi v0.2.1 fresh-seed benchmark,9,results/v2_phase4b/,3 sections,PRELIMINARY,C1 passes (0.913); C2 fails (0.673); post-hoc engine,no
 E25,framework v0.1.0 demo verdicts,8,framework/results/,one sample,NOT_REPRODUCIBLE,Neighbour graph discards each cell's nearest neighbour,no
 E26,framework_v3 empirical Bayes score,10,framework_v3/,13 tumours,PRELIMINARY,Fails its primary benchmark criteria,no
 E27,framework_v4 precision-weighted score,10,framework_v4/precision/,13 tumours,PRELIMINARY,Artifacts uncommitted; all six observed tests Holm p=1.00,no
 E28,Hypoxia survival pooled across cohorts,11,results/translational/phaseB/,cohorts,NOT_REPRODUCIBLE,GSE28735 is contained in GSE62452; 41 patients double-counted,no
-E29,GSE57495 pre-registered hypoxia confirmation,11,branch framework-v2 results/translational/phaseB/v2_correction/,63 patients,VERIFIED,HR 1.35 with CI including 1; out of scope,no
+E29,GSE57495 pre-registered hypoxia confirmation,11,results/translational/phaseB/v2_correction/,63 patients,VERIFIED,HR 1.35 with CI including 1; out of scope,no
 E30,scGPT embedding baseline,12,results/embedding_baseline/,one sample,VERIFIED,Principal components beat scGPT on silhouette,no
 E31,CellGemma panel compatibility audit,12,experiments/cellgemma/,not applicable,VERIFIED,Panel incompatible; outputs untracked,no
 E32,Spatial prize-collecting Steiner tree backbone,1,results/spatial_pcst/,one sample,PRELIMINARY,Exploratory; no inference attached,no

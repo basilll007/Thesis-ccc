@@ -9,6 +9,7 @@ scripts/validate_evidence.py re-derives every claim; records author approval
 scripts/validate_references.py Crossref + Europe PMC verification -> verified_references.bib
 scripts/run_manuscript.py    metered, resumable launcher with a spend cap
 scripts/check_manuscript.py  PLOS format and evidence checks on the output
+scripts/bootstrap.py         set up or verify this pipeline on a new machine
 config/                      two run profiles, prices, and the agent prompts
 templates/plos/              PLOS v3.8 template with author-owned blocks marked
 raw_materials/               hand-written sources; experimental_log.md is generated

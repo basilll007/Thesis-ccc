@@ -17,8 +17,18 @@ def git(*a, binary=False):
 def artifact_bytes(path):
     """'a/b.csv' reads the working tree; 'ref:a/b.csv' reads a file from a git branch."""
     if ":" in path:
-        return git("show", path, binary=True)
-    return (REPO / path).read_bytes()
+        ref = path.split(":", 1)[0]
+        try:
+            return git("show", path, binary=True)
+        except subprocess.CalledProcessError:
+            raise FileNotFoundError(
+                f"cannot read {path}: git ref {ref!r} does not resolve in this clone. "
+                f"If the branch was merged or archived, point the claim at the working-tree path, "
+                f"or fetch the ref (git fetch origin {ref}:{ref})") from None
+    p = REPO / path
+    if not p.exists():
+        raise FileNotFoundError(f"artifact missing from the working tree: {path}")
+    return p.read_bytes()
 
 
 def sha256(b):
@@ -63,9 +73,22 @@ def load_env():
 
 
 def tex_bin():
-    for d in (PUB / "tools/TinyTeX/bin").glob("win*"):
-        return d
+    """Directory of the project-local TeX binaries, whatever the platform, else None."""
+    for d in sorted((PUB / "tools/TinyTeX/bin").glob("*")):
+        if d.is_dir():
+            return d
     return None
+
+
+def tex_cmd(exe):
+    """Full path to a TeX program: the project-local copy first, then one already on PATH."""
+    import shutil
+    d = tex_bin()
+    if d:
+        p = d / (exe + (".exe" if os.name == "nt" else ""))
+        if p.exists():
+            return str(p)
+    return shutil.which(exe)
 
 
 # ---- number tracing (used by the refinement guard and by check_manuscript.py) ----

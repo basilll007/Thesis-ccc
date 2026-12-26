@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-25T01:19:05",
- "branch": "plos-research-v1",
- "head": "6806601b16cda9e1afb6526d658bf2bd8f954f6c",
+ "generated": "2026-12-25T20:28:23",
+ "branch": "main",
+ "head": "ee3d70a2ec9567419da93448c5a65d837ae1246c",
  "artifacts": {
   "results/provenance/reproduction_check.json": {
    "sha256": "4dda26d2dc30de58d539ef9c6c69a37e953cab161fc2487e5ae417d1b8dec4dc",
@@ -91,26 +91,26 @@
   },
   "framework_v4/precision/summary.csv": {
    "sha256": "e5c5773637520cc97ab6df7626351cfc58a2290474b4b8e7157103da1c377941",
-   "git_commit": "UNTRACKED",
+   "git_commit": "ee3d70a",
    "claims": [
     "C15"
    ]
   },
-  "framework-v2:results/translational/phaseB/v2_correction/gse57495_cox_results.csv": {
-   "sha256": "8fcccc179ceec6ae5e21f3833450f45004ada22295f2ab2189c495ff72dc3e63",
+  "results/translational/phaseB/v2_correction/gse57495_cox_results.csv": {
+   "sha256": "e49f62b16a0e393f56abba7d59e9a062b49066b0cd8f62f952235916245db7e5",
    "git_commit": "d62f3a9",
    "claims": [
     "C16"
    ]
   },
-  "framework-v2:results/translational/phaseB/v2_correction/overlap_summary.json": {
-   "sha256": "1e44f86833cc49b505ffce5d918ecb2c762c095a6194d276e2fb733943ce41b2",
+  "results/translational/phaseB/v2_correction/overlap_summary.json": {
+   "sha256": "5a280f215d1db6e32dcb29e6e8e60dd4e4b6985f2a29d766fa7703082ab7da15",
    "git_commit": "d62f3a9",
    "claims": [
     "C17"
    ]
   },
-  "framework/src/ccc_audit/graphs.py": {
+  "6806601:framework/src/ccc_audit/graphs.py": {
    "sha256": "e572a032e90e809e589b1e1e1b64406abb11f6666ce18907fd0c4de6f796089b",
    "git_commit": "56657f5",
    "claims": [

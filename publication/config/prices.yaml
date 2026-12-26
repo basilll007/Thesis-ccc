@@ -1,6 +1,25 @@
-# USD per 1M tokens, paid Standard tier, read verbatim from the Gemini API pricing page on 2026-12-25.
-# Output prices include thinking tokens. Re-check before any large run: https://ai.google.dev/gemini-api/docs/pricing
+# USD per 1M tokens, paid Standard tier. Read verbatim from the Gemini API pricing page on 2026-12-25.
+# Output prices INCLUDE thinking tokens. run_manuscript.py refuses any model absent from this file,
+# so the spend cap can never be evaded by switching model.
+#
+# Where a price is scheduled to rise, the HIGHER figure is recorded so an estimate is never too low:
+#   gemini-3.8-flash / gemini-3.6-flash are $0.75 in / $3.75 out through 2026-12-31,
+#   rising to the $1.50 / $7.50 recorded here on 2027-01-01.
+# Gemini 4 cache writes cost 1.25x base input from 2027-01-12; this pipeline does not use caching.
+
+# --- Gemini 4 family. Stable, no shutdown announced. ---
+gemini-4-carbon:        {input: 4.00, output: 20.00}  # most capable reasoning model (2026-11-10)
+gemini-4-neon:          {input: 3.00, output: 15.00}  # 2026-11-18
+gemini-helium:          {input: 1.50, output: 7.50}   # newest (2026-12-18)
+gemini-4-hydrogen:      {input: 1.50, output: 7.50}   # 2026-11-12
+
+# --- Flash. Stable, no shutdown announced. ---
+gemini-3.8-flash:       {input: 1.50, output: 7.50}
+gemini-3.6-flash:       {input: 1.50, output: 7.50}
+
+# --- Flash-Lite. Stable. ---
+gemini-3.5-flash-lite:  {input: 0.30, output: 2.50}
+gemini-3.1-flash-lite:  {input: 0.25, output: 1.50}   # shutdown 2027-05-07; replace with 3.5-flash-lite
+
+# --- Preview. May be withdrawn without notice: avoid for work that must be reproducible. ---
 gemini-3.1-pro-preview: {input: 2.00, output: 12.00, input_over_200k: 4.00, output_over_200k: 18.00}
-gemini-3-flash-preview: {input: 0.50, output: 3.00}
-gemini-3.5-flash-lite: {input: 0.30, output: 2.50}
-gemini-3.1-flash-lite: {input: 0.25, output: 1.50}

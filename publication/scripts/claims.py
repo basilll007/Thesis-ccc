@@ -11,7 +11,7 @@ from common import artifact_bytes, read_json
 M = "experiments/matched_ccc_baseline/outputs/"
 P = "results/pdac/"
 MD = "model_dev/results/"
-SURV = "framework-v2:results/translational/phaseB/v2_correction/gse57495_cox_results.csv"
+SURV = "results/translational/phaseB/v2_correction/gse57495_cox_results.csv"
 BREAST, PDAC = "10x Xenium human breast 2-FOV", "Mendeley kx6b69n3cb v1 (CosMx PDAC)"
 
 
@@ -136,17 +136,17 @@ CLAIMS = [
   vals=dict(a=(v4("v4"), ".1%"), b=(v4("base"), ".1%"), d=(v4("delta"), ".1%"), l=(v4("lo"), ".1%"), h=(v4("hi"), ".1%")),
   test="paired bootstrap over molecule splits", unc="conditional on observed tissue; artifact is uncommitted; developed after seeing earlier benchmarks"),
  dict(id="C16", type="survival", use="exclude", status="VERIFIED", dataset="GSE57495", n="{n} patients, {e} events",
-  artifact=SURV, script="framework-v2:framework/scripts/v2/phase1_gse57495.py",
+  artifact=SURV, script="framework/scripts/v2/phase1_gse57495.py",
   text="A hypoxia signature had stage-adjusted HR {h} (95% CI {l}-{u}; pre-registered one-sided p={p1}, two-sided p={p2}) in GSE57495.",
   vals=dict(n=(surv("n"), "d"), e=(surv("events"), "d"), h=(surv("hr"), ".2f"), l=(surv("hr_lo95"), ".2f"), u=(surv("hr_hi95"), ".2f"), p1=(surv("p_one_sided"), ".3f"), p2=(surv("p_two_sided"), ".3f")),
   test="Cox proportional hazards", unc="95% CI includes 1; out of scope for the CCC article"),
  dict(id="C17", type="survival", use="exclude", status="NOT_REPRODUCIBLE", dataset="GSE62452 + GSE28735", n="overlapping cohorts",
-  artifact="framework-v2:results/translational/phaseB/v2_correction/overlap_summary.json", script="framework-v2:framework/scripts/v2/phase1_overlap.py",
+  artifact="results/translational/phaseB/v2_correction/overlap_summary.json", script="framework/scripts/v2/phase1_overlap.py",
   text="WITHDRAWN: the pooled hypoxia survival result in FINDINGS.md counts the same tumours twice (GSE28735 is contained in GSE62452) and must not be cited.",
   vals={}, test="expression-profile matching", unc="invalid pooled estimate"),
  dict(id="C18", type="empirical", use="exclude", status="NOT_REPRODUCIBLE", dataset="framework v0.1.0 demos", n="not applicable",
-  artifact="framework/src/ccc_audit/graphs.py", script="framework/src/ccc_audit/graphs.py",
-  text="WITHDRAWN: verdicts from the v0.1.0 ccc_audit package (including SUPPORTED calls for FN1-CD44 and SPP1-CD44) used a neighbour graph that drops each cell's nearest neighbour.",
+  artifact="6806601:framework/src/ccc_audit/graphs.py", script="6806601:framework/src/ccc_audit/graphs.py",
+  text="WITHDRAWN: verdicts from the v0.1.0 ccc_audit package (including SUPPORTED calls for FN1-CD44 and SPP1-CD44) used a neighbour graph that drops each cell's nearest neighbour. Fixed in framework/src/cellalibi/graphs.py, merged to main; the superseded verdicts must still not be cited.",
   vals={}, test="direct probe of knn_graph (tests/test_pipeline.py)", unc="software defect; fixed only on branch framework-v2"),
 ]
 

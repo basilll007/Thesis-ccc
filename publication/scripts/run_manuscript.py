@@ -10,7 +10,7 @@ What differs from upstream paper_writing_cli.py, and why, is in audit/paper_orch
 """
 import argparse, contextlib, csv, datetime as dt, io, json, os, re, shutil, subprocess, sys, time
 import yaml
-from common import PO, PO_SHA, PUB, git, load_env, sha256, tex_bin, untraced
+from common import PO, PO_SHA, PUB, git, load_env, sha256, tex_bin, tex_cmd, untraced
 
 sys.dont_write_bytecode = True
 PROMPTS = PUB / "config/prompts"
@@ -103,8 +103,8 @@ def preflight(cfg, a):
         fail.append("paper-orchestra checkout is not at the pinned commit")
     if git("-C", str(PO), "status", "--porcelain"):
         fail.append("paper-orchestra checkout has local changes")
-    if not tex_bin():
-        fail.append("project LaTeX not found (see SETUP.md)")
+    if not tex_cmd("pdflatex"):
+        fail.append("pdflatex not found: install the project-local TeX (see SETUP.md) or put one on PATH")
     if subprocess.run(["git", "-C", str(PUB), "check-ignore", "-q", str(PUB / ".env")]).returncode:
         fail.append("publication/.env is not git-ignored")
     if cfg["use_plotting"]:
@@ -199,8 +199,11 @@ def guard(tex, evidence, keys):
 
 
 def compile_tex(folder, stem):
-    env = dict(os.environ, PATH=str(tex_bin()) + os.pathsep + os.environ["PATH"], openin_any="p", openout_any="p")
-    run = lambda exe, *c: subprocess.run([str(tex_bin() / f"{exe}.exe"), *c], cwd=folder, env=env, capture_output=True, timeout=180)
+    path = os.environ.get("PATH", "")
+    if tex_bin():
+        path = str(tex_bin()) + os.pathsep + path
+    env = dict(os.environ, PATH=path, openin_any="p", openout_any="p")
+    run = lambda exe, *c: subprocess.run([tex_cmd(exe), *c], cwd=folder, env=env, capture_output=True, timeout=180)
     pdf = folder / f"{stem}.pdf"
     pdf.unlink(missing_ok=True)
     cmd = ("pdflatex", "-no-shell-escape", "-interaction=nonstopmode", f"{stem}.tex")

@@ -2,8 +2,8 @@
 mode: manuscript
 materials_dir: raw_materials
 reference_details: literature/reference_details.json
-writer_model: gemini-3.1-pro-preview
-critic_model: gemini-3.1-pro-preview
+writer_model: gemini-4-carbon
+critic_model: gemini-helium
 max_output_tokens: 40000     # includes thinking tokens, which are billed as output
 refinement_rounds: 2
 send_figures: true
