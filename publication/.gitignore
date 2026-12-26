@@ -1,0 +1,14 @@
+# External checkout (pinned by SHA in scripts/common.py; recreate with SETUP.md)
+paper-orchestra/
+tools/
+# Secrets
+.env
+.env.*
+!.env.example
+# Generated / bulky
+runs/*
+!runs/README.md
+__pycache__/
+templates/_plos_download/
+*.aux
+*.log

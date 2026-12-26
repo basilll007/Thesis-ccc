@@ -1,0 +1,18 @@
+{
+  "rings": true,
+  "seed": 7281,
+  "splits": 10,
+  "reps": 1000,
+  "python": "3.11.10",
+  "numpy": "1.26.4",
+  "scipy": "1.14.1",
+  "pandas": "2.2.3",
+  "h5py": "3.12.1",
+  "elapsed_seconds": 10.485473155975342,
+  "files": {
+    "contrast.py": "8f65a8d319afa683bf42656fd1c5b575ffe9bfa0ccf14c4282201ecdc7921dd9",
+    "pdac.py": "edac39afa8269f8fc421274128ef8836f5aabdaffe8a373a36254e8402dbb9b8",
+    "run.py": "92b40fe26750eb4c1ac9962a193664a2e090afbb5b59bebcf120c96684b13ca8",
+    "test_contrast.py": "0d59edbb153b1d60062484c3367fd1c9c3f67d94fbc931d6fba330e0edb32779"
+  }
+}

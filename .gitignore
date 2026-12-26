@@ -25,6 +25,10 @@ model_cache/
 framework/tests/local_reproduction_config.yaml
 local_reproduction_config.yaml
 
+# Under-review double-blind manuscripts & unpublished raw materials (local-only)
+/Papers/
+/publication/raw_materials/
+
 
 # build metadata
 *.egg-info/

@@ -1,0 +1,23 @@
+key,doi,topic,expected_first_author,expected_title_fragment,supports
+Armingol2021,10.1038/s41576-020-00292-x,ccc_review,Armingol,Deciphering cell-cell interactions,CCC inference from expression: review of scoring conventions and assumptions
+Dimitrov2022,10.1038/s41467-022-30755-0,ccc_benchmark,Dimitrov,Comparison of methods and resources for cell-cell communication,CCC methods and resources disagree substantially
+Efremova2020,10.1038/s41596-020-0292-x,ccc_method,Efremova,CellPhoneDB,CellPhoneDB: cluster-mean ligand-receptor scoring with label permutation
+Jin2021,10.1038/s41467-021-21246-9,ccc_method,Jin,CellChat,CellChat: mass-action communication probability from cluster expression
+Browaeys2020,10.1038/s41592-019-0667-5,ccc_method,Browaeys,NicheNet,NicheNet: ligand to target-gene links
+Dimitrov2024,10.1038/s41556-024-01469-w,ccc_method,Dimitrov,LIANA+,LIANA+ framework
+Palla2022,10.1038/s41592-021-01358-2,spatial_tool,Palla,Squidpy,Squidpy: spatial graphs and ligrec
+Cang2023,10.1038/s41592-022-01728-4,spatial_ccc,Cang,Screening cell,COMMOT: collective optimal transport CCC
+Li2023SpatialDM,10.1038/s41467-023-39608-w,spatial_ccc,Li,SpatialDM,SpatialDM: spatial co-expression of ligand-receptor pairs
+Li2025SPIDER,10.1038/s41467-025-62988-0,spatial_ccc,Li,spatially variable ligand,SPIDER: spatially variable LR interactions with downstream support
+Zhu2024Spacia,10.1038/s41592-024-02408-1,spatial_ccc,,Mapping cellular interactions,Spacia: many-senders-per-receiver modelling
+Tanevski2022,10.1186/s13059-022-02663-5,spatial_model,Tanevski,Explainable multiview framework,MISTy: multiview spatial neighbourhood models
+Fischer2023,10.1038/s41587-022-01467-z,spatial_model,Fischer,Modeling intercellular communication,NCEM: node-centric expression models on spatial graphs
+Janesick2023,10.1038/s41467-023-43458-x,platform,Janesick,High resolution mapping,Xenium breast tumour in situ profiling
+He2022CosMx,10.1038/s41587-022-01483-z,platform,He,High-plex imaging,CosMx spatial molecular imager
+Mitchel2025,10.1038/s41588-025-02497-4,artefact,,segmentation errors,Segmentation errors in imaging-based spatial transcriptomics
+Cui2024,10.1038/s41592-024-02201-0,foundation_model,Cui,scGPT,scGPT single-cell foundation model
+Traag2019,10.1038/s41598-019-41695-z,method,Traag,From Louvain to Leiden,Leiden community detection
+Wolf2018,10.1186/s13059-017-1382-0,method,Wolf,SCANPY,Scanpy toolkit
+Phipson2010,10.2202/1544-6115.1585,statistics,Phipson,Permutation P-values,Add-one permutation p-values
+Benjamini1995,10.1111/j.2517-6161.1995.tb02031.x,statistics,Benjamini,Controlling the False Discovery Rate,FDR control
+AbouKhouzam2021,10.3389/fimmu.2021.680435,pdac_hypoxia,Abou Khouzam,Hypoxia Signature,Prior hypoxia prognostic signature in PDAC

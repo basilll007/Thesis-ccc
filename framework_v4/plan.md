@@ -1,0 +1,9 @@
+# v4 development plan
+
+Recorded before v4 fitting. Keep the v2 matched sections, annotation, readouts and spatial controls. The PDAC development cohort has already been examined. This is an internal benchmark.
+
+- Fit a discrete joint distribution over local ligand rate and receiver receptor rates by Poisson composite likelihood. Use measured half A only for fitting, without any target score. Integrate the latent product and propagate posterior dispersion. Compare to an independent-rate ablation.
+- Primary example is CAF CXCL12 to macrophage C1Q via CXCR4. Secondary examples are T-cell IFNG to macrophages and CAF CXCL12 to T cells. Primary sensitivity uses 0.25 SD ligand and 0.25 SD split-receptor signals. Measure weaker and stronger effects. Keep the optimistic shared-receptor condition distinct.
+- Use 50 new splits × 100 paired response trials per scenario. Use v3 decoys and add controls for receptor-by-depth and ligand-by-depth. Real tissue and simulated responses are separate. Real tests use all counts, six Holm-adjusted comparisons for v4. Use independent tumours with section means.
+- Compare with v2 sign test at .05 and conservative v3 scaled sign flips at .01. V2 has no receptor test. Include the v3 raw interaction baseline. V4 uses scaled sign flips at .01. Also compare with the same test and cutoff for all estimators. Report loss of testability. Fewer than eight tumours cannot resolve the .01 test.
+- Paired 95% bootstrap intervals resample split allocations, conditional on the tissue. Report changes per decoy and worst error. Require lower gain bound above zero, every v4 decoy rate below 5% and upper bound for the maximum increase below 1 percentage point (the v3 practical margin). Check strict no-increase separately. No presumption of success. Additional development after results must be identified and tested on fresh draws.

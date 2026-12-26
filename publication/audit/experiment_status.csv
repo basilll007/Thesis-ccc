@@ -1,0 +1,33 @@
+experiment_id,description,workstream,location,unit_of_inference,status,reason,used_in_manuscript
+E01,Matched dyadic scores and self-pair correction with 12 unit tests,1,experiments/matched_ccc_baseline/dyadic_ccc.py,not applicable,VERIFIED,Tests rerun in this session: 22 passed,yes
+E02,Breast decomposition across four nulls and 64 combinations,1,experiments/matched_ccc_baseline/outputs/main_6nn_all_nulls.csv,one sample,VERIFIED,Exact reproduction recorded in results/provenance/reproduction_check.json,yes
+E03,Neighbourhood and radius sweeps; distance and kernel sensitivity,1,experiments/matched_ccc_baseline/outputs/,one sample,VERIFIED,Artifacts complete,yes
+E04,Pancreatic section audit over 16 sections and 31 pairs,2,results/pdac/phase3/,13 tumours,VERIFIED,Spot-check of five headline numbers matched 5/5,yes
+E05,Tumour-level headline with five annotations,2,results/pdac/phaseD/,13 tumours,VERIFIED,Artifact committed,yes
+E06,Constrained nulls (block 200/100/50 and distance),2,results/pdac/v3_phase1/,13 tumours,VERIFIED,Artifact committed,yes
+E07,Block-bootstrap effect sizes and mixed model,2,results/pdac/v3_phase3/,16 sections,VERIFIED,Boundary warning recorded; exploratory,supplement
+E08,Calibration by planting on three real sections,3,results/pdac/v3_phase2/,3 sections,VERIFIED,100 simulations x 500 permutations,yes
+E09,Protein-threshold T-cell labelling,2,results/pdac/phaseB/,16 sections,FAILED,Pre-registered rule failed validation (precision 0.077),sensitivity only
+E10,Six-class decoy audit and base-rate law,4,experiments/matched_ccc_baseline/outputs/aaai_decoy_audit_summary.csv,30 replicates per class,VERIFIED,Overlaps a manuscript under review elsewhere,yes
+E11,E1-E4 evidence ledger on eight breast axes,4,experiments/matched_ccc_baseline/outputs/aaai_real_breast_evidence_ledger.csv,one sample,VERIFIED,0/8 supported; 4 untestable,yes
+E12,Library size versus local density confound check,4,experiments/matched_ccc_baseline/outputs/aaai_library_density_confound.csv,one sample,VERIFIED,Artifact complete,supplement
+E13,Segmentation spillover quantification,5,model_dev/results/v2_phase1/,13 tumours,VERIFIED,Tumour bootstrap; verdict explained by spillover,yes
+E14,Cross-type contribution to predicting cell state,5,model_dev/results/v2_phase2/,13 tumours,VERIFIED,Tumour-grouped cross-validation,yes
+E15,Graph neural network versus tabular baselines,5,model_dev/results/phase3/,13 tumours,VERIFIED,No gain over the baseline,supplement
+E16,Three-cell-type relay tests,6,results/chain/phase3/,11-13 tumours,VERIFIED,0/44 supported under both annotations,yes
+E17,Relay power simulation,6,results/chain/phase4/,3 sections,VERIFIED,Maximum power 0.04,yes
+E18,Ligand-receptor candidates attached to supported hops,6,results/chain/phase5/,13 tumours,VERIFIED,0/88 supported,supplement
+E19,GSE310352 consistency check,7,results/pdac/v3_phase4/,8 slides,PRELIMINARY,Patient independence and pixel scale unverified,no
+E20,Visium programme comparison primary versus metastasis,2,results/pdac/v3_phase5/,13 paired patients,VERIFIED,Out of scope for this article,no
+E21,Squidpy / COMMOT / SpatialDM comparison on one section,2,results/pdac/phase4/,one section,PRELIMINARY,One section; COMMOT on an 8000-cell crop; not harmonised,no
+E22,LIANA+ and multi-tool benchmark on replicates,9,branch framework-v2 results/v2_phase5/,3 sections planned,IN_PROGRESS,Paused at one section by memory pressure,no
+E23,cellalibi v0.2.0 benchmark,9,branch framework-v2 results/v2_phase4/,3 sections,FAILED,Sensitivity 0; not-testable dominates,no
+E24,cellalibi v0.2.1 fresh-seed benchmark,9,branch framework-v2 results/v2_phase4b/,3 sections,PRELIMINARY,C1 passes (0.913); C2 fails (0.673); post-hoc engine,no
+E25,framework v0.1.0 demo verdicts,8,framework/results/,one sample,NOT_REPRODUCIBLE,Neighbour graph discards each cell's nearest neighbour,no
+E26,framework_v3 empirical Bayes score,10,framework_v3/,13 tumours,PRELIMINARY,Fails its primary benchmark criteria,no
+E27,framework_v4 precision-weighted score,10,framework_v4/precision/,13 tumours,PRELIMINARY,Artifacts uncommitted; all six observed tests Holm p=1.00,no
+E28,Hypoxia survival pooled across cohorts,11,results/translational/phaseB/,cohorts,NOT_REPRODUCIBLE,GSE28735 is contained in GSE62452; 41 patients double-counted,no
+E29,GSE57495 pre-registered hypoxia confirmation,11,branch framework-v2 results/translational/phaseB/v2_correction/,63 patients,VERIFIED,HR 1.35 with CI including 1; out of scope,no
+E30,scGPT embedding baseline,12,results/embedding_baseline/,one sample,VERIFIED,Principal components beat scGPT on silhouette,no
+E31,CellGemma panel compatibility audit,12,experiments/cellgemma/,not applicable,VERIFIED,Panel incompatible; outputs untracked,no
+E32,Spatial prize-collecting Steiner tree backbone,1,results/spatial_pcst/,one sample,PRELIMINARY,Exploratory; no inference attached,no

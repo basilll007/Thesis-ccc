@@ -1,0 +1,13 @@
+axis,test,method,first_grid_effect_lower_bound_80,largest_decoy_upper_bound
+CAF_CXCL12_T_cytotoxic,flip,local_adjusted,unreached,0.0036820838966395257
+CAF_CXCL12_T_cytotoxic,flip,local_half,unreached,0.0036820838966395257
+CAF_CXCL12_T_cytotoxic,sign,local_adjusted,unreached,0.0036820838966395257
+CAF_CXCL12_T_cytotoxic,sign,local_half,unreached,0.0036820838966395257
+CAF_CXCL12_mac_C1Q,flip,local_adjusted,0.15,0.08320605046140274
+CAF_CXCL12_mac_C1Q,flip,local_half,0.35,0.09967169896848765
+CAF_CXCL12_mac_C1Q,sign,local_adjusted,0.15,0.0402148873734952
+CAF_CXCL12_mac_C1Q,sign,local_half,0.5,0.049492911718012324
+T_IFNG_mac_IFN,flip,local_adjusted,0.15,0.16412655895160866
+T_IFNG_mac_IFN,flip,local_half,1.0,0.08981574917535053
+T_IFNG_mac_IFN,sign,local_adjusted,0.15,0.06426605314016967
+T_IFNG_mac_IFN,sign,local_half,unreached,0.02951240162511291

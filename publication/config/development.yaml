@@ -1,0 +1,13 @@
+# Synthetic smoke test. Cheap model, small limits. Uses tests/fixtures only, never thesis material.
+mode: development
+materials_dir: tests/fixtures/raw_materials
+reference_details: tests/fixtures/reference_details.json
+writer_model: gemini-3.1-flash-lite
+critic_model: gemini-3.1-flash-lite
+max_output_tokens: 12000
+refinement_rounds: 1
+send_figures: false
+use_plotting: false          # quantitative figures only ever come from deterministic scripts
+temperature: 0.3
+max_attempts_per_call: 2
+spend_cap_usd: 0.25          # hard stop; --max-usd may lower or raise it

@@ -1,0 +1,3 @@
+# Follow-up after inspecting the initial 30 splits
+
+The initial same-test EB comparison did not improve the primary endpoint. The distal-by-receptor decoy exceeded 5% under both EB interaction tests. This follow-up compares the existing scaled sign-flip scores at a tighter 0.01 cutoff to the original unscaled sign test, and to each reference at the same 0.01 cutoff. This is an exploratory change in inference only. It uses seed 442019 with 50 new binomial splits and 100 noise draws each, on the same tissue. Keep the original decoys, effect sizes, paired margin and endpoints. Use a matched sample in each comparison. Report both algorithm and test effects, regardless of outcome. A nominal 0.01 sign-flip test needs at least 8 tumours. The biological data are unchanged.

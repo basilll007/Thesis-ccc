@@ -1,0 +1,117 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{changepage}
+
+\usepackage{textcomp,marvosym}
+
+\usepackage{cite}
+
+\usepackage{nameref,hyperref}
+
+\usepackage[right]{lineno}
+
+\usepackage[nopatch=eqnum]{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+\usepackage[table]{xcolor}
+
+\usepackage{array}
+
+\newcolumntype{+}{!{\vrule width 2pt}}
+
+\newlength\savedwidth
+\newcommand\thickcline[1]{%
+  \noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+  \cline{#1}%
+  \noalign{\vskip\arrayrulewidth}%
+  \noalign{\global\arrayrulewidth\savedwidth}%
+}
+
+\newcommand\thickhline{\noalign{\global\savedwidth\arrayrulewidth\global\arrayrulewidth 2pt}%
+\hline
+\noalign{\global\arrayrulewidth\savedwidth}}
+
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in
+\textheight 8.75in
+
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+\renewcommand{\figurename}{Fig}
+
+\bibliographystyle{plos2025}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+\pagestyle{fancy}
+\fancyhf{}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+\fancyheadoffset[L]{2.25in}
+\fancyfootoffset[L]{2.25in}
+\lfoot{\today}
+
+\begin{document}
+\vspace*{0.2in}
+
+\begin{flushleft}
+{\Large
+\textbf{Separating expression from spatial proximity in cell-cell communication scores}
+}
+\newline
+\\
+%%FIXED-START authors
+\mbox{}[PENDING: author names, order and affiliations, to be supplied by the authors]
+\\
+\bigskip
+* [PENDING: corresponding author e-mail]
+%%FIXED-END authors
+\end{flushleft}
+
+\section*{Abstract}
+
+\section*{Author summary}
+
+\clearpage
+\newgeometry{top=0.85in,left=1in,right=1in,footskip=0.75in}
+\linenumbers
+
+\section*{Introduction}
+
+\section*{Results}
+
+\section*{Discussion}
+
+\section*{Materials and methods}
+
+%%FIXED-START declarations
+\subsection*{Ethics statement}
+[PENDING: ethics and consent statements of the original data collections, to be confirmed by the authors]
+
+\subsection*{Data and code availability}
+The breast data are available from 10x Genomics (Xenium human breast, 2 fields of view, CC BY 4.0). The pancreatic data are available from Mendeley Data (doi: 10.17632/kx6b69n3cb.1, CC BY 4.0). [PENDING: public code archive DOI and licence]
+
+\subsection*{Use of artificial intelligence tools}
+[PENDING: authors to complete from AI\_USAGE.md, naming each tool, how it was used, what it affected, and how its output was checked]
+%%FIXED-END declarations
+
+\section*{Supporting information}
+
+%%FIXED-START ending
+\section*{Acknowledgments}
+[PENDING: acknowledgments, to be supplied by the authors; do not list funding here]
+
+\nolinenumbers
+
+\bibliography{references}
+%%FIXED-END ending
+
+\end{document}

@@ -1,0 +1,13 @@
+setting,axis,tumours,sections,matched,positive,median_r,median_unadjusted,median_split_r,coverage_tumours,p,flip_p,holm,flip_holm,interpretation,exploratory_flip
+guard24,CAF_CXCL12_T_cytotoxic,0,0,0,0,,,,0,1.0,1.0,1.0,1.0,sensitivity only,sensitivity only
+guard24,CAF_CXCL12_mac_C1Q,10,13,4013,5,0.004839568345295939,0.04508335529310284,-0.0017900121496288168,10,1.0,0.958984375,1.0,1.0,sensitivity only,sensitivity only
+guard24,T_IFNG_mac_IFN,10,13,8853,7,0.012225979422912092,-0.004565426263593082,0.04990533810322897,4,0.34375,0.970703125,1.0,1.0,sensitivity only,sensitivity only
+primary,CAF_CXCL12_T_cytotoxic,3,3,607,1,-0.01324429326026971,-0.011931842893989021,0.2406299892180624,3,1.0,1.0,1.0,1.0,"INCONCLUSIVE | significance unreachable at this sample size, few tumours, limited half-split sensitivity","INCONCLUSIVE | significance unreachable at this sample size, few tumours, limited half-split sensitivity"
+primary,CAF_CXCL12_mac_C1Q,13,16,22864,9,0.011528532172914401,0.05308536308608357,0.20011349696292435,13,0.266845703125,0.778564453125,0.800537109375,1.0,INCONCLUSIVE | limited half-split sensitivity,INCONCLUSIVE | limited half-split sensitivity
+primary,T_IFNG_mac_IFN,11,14,18479,6,0.012180102102245951,-0.014728003746147203,0.0887173202575207,4,1.0,0.7412109375,1.0,1.0,"INCONCLUSIVE | limited probe coverage, weak split agreement, limited half-split sensitivity","INCONCLUSIVE | limited probe coverage, weak split agreement, decoy calibration, limited half-split sensitivity"
+radius30,CAF_CXCL12_T_cytotoxic,3,4,707,1,-0.09946335143652106,-0.0002888165820794132,0.3095702135485384,3,1.0,1.0,1.0,1.0,sensitivity only,sensitivity only
+radius30,CAF_CXCL12_mac_C1Q,13,16,23113,8,0.0026444404847172746,0.04581502266985765,0.1764743692504779,13,0.5810546875,0.279052734375,1.0,0.837158203125,sensitivity only,sensitivity only
+radius30,T_IFNG_mac_IFN,11,14,12120,7,0.00990153233769456,-0.020651331897204417,0.1322582892982854,4,0.548828125,0.6044921875,1.0,1.0,sensitivity only,sensitivity only
+shift60,CAF_CXCL12_T_cytotoxic,3,3,596,2,0.04853181102824275,-0.022315241049718538,0.3319609068542742,3,1.0,0.5,1.0,1.0,sensitivity only,sensitivity only
+shift60,CAF_CXCL12_mac_C1Q,13,16,22874,10,0.04111176232417364,0.052200623881865436,0.2653386419976369,13,0.09228515625,0.02490234375,0.27685546875,0.07470703125,sensitivity only,sensitivity only
+shift60,T_IFNG_mac_IFN,11,14,18492,5,-1.54737715893084e-05,-0.01209524989819265,0.07824913905138273,4,1.0,0.921875,1.0,1.0,sensitivity only,sensitivity only
