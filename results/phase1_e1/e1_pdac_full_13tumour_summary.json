@@ -1,0 +1,500 @@
+{
+  "source_h5ad": "/Users/basil/Documents/Thesis-ccc/data/pdac/mendeley_pdac_smi/raw_meta_data_final.h5ad",
+  "columns_used": {
+    "section": "sample_id",
+    "tumour": "folds.csv crosswalk",
+    "cell_type": "annotation_majortypes",
+    "x": "CenterX_global_px",
+    "y": "CenterY_global_px"
+  },
+  "n_sections": 16,
+  "n_tumours": 13,
+  "unmapped_sections": [],
+  "S_genes_present_in_cosmx": [
+    "CD274",
+    "CTLA4",
+    "LAG3",
+    "HAVCR2",
+    "TIGIT",
+    "FOXP3",
+    "CD86",
+    "MRC1",
+    "PDCD1"
+  ],
+  "S_genes_absent_from_cosmx": [],
+  "S_genes_informative": [
+    "CD274",
+    "CTLA4",
+    "LAG3",
+    "HAVCR2",
+    "TIGIT",
+    "FOXP3",
+    "CD86",
+    "MRC1",
+    "PDCD1"
+  ],
+  "per_section": [
+    {
+      "section": "U4-b",
+      "n_cells": 46798,
+      "n_T": 756,
+      "n_tumour": 18141,
+      "n_qc_fail_cells": 1708,
+      "qc_fail_area_fraction": 0.030361,
+      "tumour": "011",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 84.47,
+      "size_factor_nan": 0,
+      "size_factor_median": 353.0,
+      "panck_malignant_over_other": 15.289,
+      "cd3_T_over_nonT": 2.0711
+    },
+    {
+      "section": "T6-b",
+      "n_cells": 12473,
+      "n_T": 67,
+      "n_tumour": 222,
+      "n_qc_fail_cells": 1035,
+      "qc_fail_area_fraction": 0.089663,
+      "tumour": "2462",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 80.64,
+      "size_factor_nan": 0,
+      "size_factor_median": 189.0,
+      "panck_malignant_over_other": 30.8942,
+      "cd3_T_over_nonT": 1.0831
+    },
+    {
+      "section": "T1-b",
+      "n_cells": 31084,
+      "n_T": 733,
+      "n_tumour": 5507,
+      "n_qc_fail_cells": 1314,
+      "qc_fail_area_fraction": 0.038421,
+      "tumour": "2540",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 93.02,
+      "size_factor_nan": 0,
+      "size_factor_median": 268.0,
+      "panck_malignant_over_other": 24.8565,
+      "cd3_T_over_nonT": 2.5688
+    },
+    {
+      "section": "T2-b",
+      "n_cells": 43658,
+      "n_T": 94,
+      "n_tumour": 7133,
+      "n_qc_fail_cells": 2000,
+      "qc_fail_area_fraction": 0.041873,
+      "tumour": "2675",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 78.41,
+      "size_factor_nan": 0,
+      "size_factor_median": 159.0,
+      "panck_malignant_over_other": 40.4026,
+      "cd3_T_over_nonT": 1.7097
+    },
+    {
+      "section": "T4-b",
+      "n_cells": 42432,
+      "n_T": 1215,
+      "n_tumour": 6000,
+      "n_qc_fail_cells": 2985,
+      "qc_fail_area_fraction": 0.064875,
+      "tumour": "2762",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 83.88,
+      "size_factor_nan": 0,
+      "size_factor_median": 269.0,
+      "panck_malignant_over_other": 22.7866,
+      "cd3_T_over_nonT": 0.8908
+    },
+    {
+      "section": "T3-b",
+      "n_cells": 33800,
+      "n_T": 230,
+      "n_tumour": 5896,
+      "n_qc_fail_cells": 1261,
+      "qc_fail_area_fraction": 0.035334,
+      "tumour": "2997",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 76.98,
+      "size_factor_nan": 0,
+      "size_factor_median": 255.0,
+      "panck_malignant_over_other": 11.0588,
+      "cd3_T_over_nonT": 1.0954
+    },
+    {
+      "section": "U3-b",
+      "n_cells": 15019,
+      "n_T": 243,
+      "n_tumour": 3646,
+      "n_qc_fail_cells": 803,
+      "qc_fail_area_fraction": 0.041944,
+      "tumour": "B10",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 98.92,
+      "size_factor_nan": 0,
+      "size_factor_median": 213.0,
+      "panck_malignant_over_other": 12.6554,
+      "cd3_T_over_nonT": 1.344
+    },
+    {
+      "section": "U1-b",
+      "n_cells": 24894,
+      "n_T": 628,
+      "n_tumour": 4920,
+      "n_qc_fail_cells": 2157,
+      "qc_fail_area_fraction": 0.080277,
+      "tumour": "C4",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 81.06,
+      "size_factor_nan": 0,
+      "size_factor_median": 150.0,
+      "panck_malignant_over_other": 39.8676,
+      "cd3_T_over_nonT": 0.9835
+    },
+    {
+      "section": "U2-b",
+      "n_cells": 34334,
+      "n_T": 120,
+      "n_tumour": 20191,
+      "n_qc_fail_cells": 970,
+      "qc_fail_area_fraction": 0.024323,
+      "tumour": "D10",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 111.46,
+      "size_factor_nan": 0,
+      "size_factor_median": 234.0,
+      "panck_malignant_over_other": 7.6593,
+      "cd3_T_over_nonT": 0.9555
+    },
+    {
+      "section": "U5-a",
+      "n_cells": 74793,
+      "n_T": 879,
+      "n_tumour": 41216,
+      "n_qc_fail_cells": 6583,
+      "qc_fail_area_fraction": 0.101591,
+      "tumour": "004",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 158.57,
+      "size_factor_nan": 0,
+      "size_factor_median": 635.0,
+      "panck_malignant_over_other": 3.5981,
+      "cd3_T_over_nonT": 1.4557
+    },
+    {
+      "section": "U4-a",
+      "n_cells": 47432,
+      "n_T": 867,
+      "n_tumour": 16685,
+      "n_qc_fail_cells": 1768,
+      "qc_fail_area_fraction": 0.032716,
+      "tumour": "011",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 139.61,
+      "size_factor_nan": 0,
+      "size_factor_median": 416.0,
+      "panck_malignant_over_other": 9.5941,
+      "cd3_T_over_nonT": 0.8632
+    },
+    {
+      "section": "U6-a_1",
+      "n_cells": 72318,
+      "n_T": 255,
+      "n_tumour": 37451,
+      "n_qc_fail_cells": 1363,
+      "qc_fail_area_fraction": 0.0184,
+      "tumour": "2626",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 136.63,
+      "size_factor_nan": 0,
+      "size_factor_median": 405.0,
+      "panck_malignant_over_other": 12.6194,
+      "cd3_T_over_nonT": 1.2663
+    },
+    {
+      "section": "U6-a_2",
+      "n_cells": 68410,
+      "n_T": 270,
+      "n_tumour": 34732,
+      "n_qc_fail_cells": 2122,
+      "qc_fail_area_fraction": 0.031002,
+      "tumour": "2626",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 139.09,
+      "size_factor_nan": 0,
+      "size_factor_median": 549.0,
+      "panck_malignant_over_other": 8.9232,
+      "cd3_T_over_nonT": 1.344
+    },
+    {
+      "section": "T5-a",
+      "n_cells": 43794,
+      "n_T": 822,
+      "n_tumour": 16057,
+      "n_qc_fail_cells": 2090,
+      "qc_fail_area_fraction": 0.039288,
+      "tumour": "2692",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 171.56,
+      "size_factor_nan": 0,
+      "size_factor_median": 299.0,
+      "panck_malignant_over_other": 17.1352,
+      "cd3_T_over_nonT": 0.9417
+    },
+    {
+      "section": "T4-a",
+      "n_cells": 55369,
+      "n_T": 3333,
+      "n_tumour": 5218,
+      "n_qc_fail_cells": 2575,
+      "qc_fail_area_fraction": 0.039277,
+      "tumour": "2762",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 144.28,
+      "size_factor_nan": 0,
+      "size_factor_median": 406.0,
+      "panck_malignant_over_other": 18.1048,
+      "cd3_T_over_nonT": 1.0307
+    },
+    {
+      "section": "U7-a",
+      "n_cells": 70885,
+      "n_T": 1045,
+      "n_tumour": 22511,
+      "n_qc_fail_cells": 4139,
+      "qc_fail_area_fraction": 0.055127,
+      "tumour": "2924",
+      "area_source": "obs['Area'] * 0.18^2",
+      "median_cell_area_um2": 130.44,
+      "size_factor_nan": 0,
+      "size_factor_median": 199.0,
+      "panck_malignant_over_other": 12.2473,
+      "cd3_T_over_nonT": 0.8692
+    }
+  ],
+  "anchor_counts_by_radius": {
+    "30.0": {
+      "anchors": 118073,
+      "TESTABLE": 0,
+      "testable_fraction": 0.0,
+      "is_immune_desert": 118048,
+      "no_compartment_support": 30945,
+      "median_n_T": 0.0
+    },
+    "65.0": {
+      "anchors": 118073,
+      "TESTABLE": 10,
+      "testable_fraction": 8.5e-05,
+      "is_immune_desert": 116879,
+      "no_compartment_support": 6819,
+      "median_n_T": 0.0
+    },
+    "100.0": {
+      "anchors": 118073,
+      "TESTABLE": 58,
+      "testable_fraction": 0.000491,
+      "is_immune_desert": 111675,
+      "no_compartment_support": 2449,
+      "median_n_T": 0.0
+    }
+  },
+  "patient_level_independence": {
+    "30.0": {
+      "E_vs_S": {
+        "status": "NOT_TESTABLE",
+        "y": "S_suppression",
+        "n_testable_anchors": 0,
+        "n_groups": 0,
+        "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+      },
+      "E_vs_S_resid": {
+        "status": "NOT_TESTABLE",
+        "y": "S_resid",
+        "n_testable_anchors": 0,
+        "n_groups": 0,
+        "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+      }
+    },
+    "65.0": {
+      "E_vs_S": {
+        "status": "NOT_TESTABLE",
+        "y": "S_suppression",
+        "n_testable_anchors": 10,
+        "n_groups": 1,
+        "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+      },
+      "E_vs_S_resid": {
+        "status": "NOT_TESTABLE",
+        "y": "S_resid",
+        "n_testable_anchors": 10,
+        "n_groups": 1,
+        "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+      }
+    },
+    "100.0": {
+      "E_vs_S": {
+        "status": "EVALUATED",
+        "y": "S_suppression",
+        "n_testable_anchors": 58,
+        "n_groups": 4,
+        "resampling_unit": "tumour",
+        "n_valid_bootstrap": 1882,
+        "spearman_rho": -0.3967,
+        "ci95_low": -0.4686,
+        "ci95_high": 0.3118,
+        "excludes_zero": false
+      },
+      "E_vs_S_resid": {
+        "status": "EVALUATED",
+        "y": "S_resid",
+        "n_testable_anchors": 58,
+        "n_groups": 4,
+        "resampling_unit": "tumour",
+        "n_valid_bootstrap": 1869,
+        "spearman_rho": -0.3315,
+        "ci95_low": -0.3755,
+        "ci95_high": 0.3147,
+        "excludes_zero": false
+      }
+    }
+  },
+  "protein_if_audit": {
+    "description": "E_protein = log2((peritumoral Mean.CD3 + 1)/(intratumoral Mean.CD3 + 1)). Built from immunofluorescence only, no transcripts: an orthogonal anti-circularity control on the transcriptomic E.",
+    "per_radius": {
+      "30.0": {
+        "E_transcriptomic_vs_E_protein": {
+          "status": "NOT_TESTABLE",
+          "y": "S_suppression",
+          "n_testable_anchors": 0,
+          "n_groups": 0,
+          "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+        },
+        "E_protein_vs_S": {
+          "status": "NOT_TESTABLE",
+          "y": "S_suppression",
+          "n_testable_anchors": 0,
+          "n_groups": 0,
+          "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+        },
+        "E_protein_vs_S_resid": {
+          "status": "NOT_TESTABLE",
+          "y": "S_resid",
+          "n_testable_anchors": 0,
+          "n_groups": 0,
+          "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+        }
+      },
+      "65.0": {
+        "E_transcriptomic_vs_E_protein": {
+          "status": "NOT_TESTABLE",
+          "y": "S_suppression",
+          "n_testable_anchors": 10,
+          "n_groups": 1,
+          "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+        },
+        "E_protein_vs_S": {
+          "status": "NOT_TESTABLE",
+          "y": "S_suppression",
+          "n_testable_anchors": 10,
+          "n_groups": 1,
+          "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+        },
+        "E_protein_vs_S_resid": {
+          "status": "NOT_TESTABLE",
+          "y": "S_resid",
+          "n_testable_anchors": 10,
+          "n_groups": 1,
+          "reason": "fewer than 3 independent clusters; no patient-level inference possible"
+        }
+      },
+      "100.0": {
+        "E_transcriptomic_vs_E_protein": {
+          "status": "EVALUATED",
+          "y": "S_suppression",
+          "n_testable_anchors": 58,
+          "n_groups": 4,
+          "resampling_unit": "tumour",
+          "n_valid_bootstrap": 1875,
+          "spearman_rho": 0.7377,
+          "ci95_low": -0.1355,
+          "ci95_high": 0.8243,
+          "excludes_zero": false
+        },
+        "E_protein_vs_S": {
+          "status": "EVALUATED",
+          "y": "S_suppression",
+          "n_testable_anchors": 58,
+          "n_groups": 4,
+          "resampling_unit": "tumour",
+          "n_valid_bootstrap": 1878,
+          "spearman_rho": -0.4648,
+          "ci95_low": -0.5227,
+          "ci95_high": 0.6084,
+          "excludes_zero": false
+        },
+        "E_protein_vs_S_resid": {
+          "status": "EVALUATED",
+          "y": "S_resid",
+          "n_testable_anchors": 58,
+          "n_groups": 4,
+          "resampling_unit": "tumour",
+          "n_valid_bootstrap": 1894,
+          "spearman_rho": -0.4054,
+          "ci95_low": -0.4412,
+          "ci95_high": 0.6024,
+          "excludes_zero": false
+        }
+      }
+    }
+  },
+  "per_tumour": [
+    {
+      "tumour": "004",
+      "radius_um": 100.0,
+      "n_anchors": 2,
+      "median_E": 0.4766727315406496,
+      "median_S": 2.9039106050365606,
+      "median_S_resid": 3.10571684311326
+    },
+    {
+      "tumour": "011",
+      "radius_um": 65.0,
+      "n_anchors": 10,
+      "median_E": 11.963916277166579,
+      "median_S": 0.4144325206645365,
+      "median_S_resid": 0.6177942870244973
+    },
+    {
+      "tumour": "011",
+      "radius_um": 100.0,
+      "n_anchors": 40,
+      "median_E": 11.160663039020527,
+      "median_S": 0.18412598535522284,
+      "median_S_resid": 0.40920741029404745
+    },
+    {
+      "tumour": "2692",
+      "radius_um": 100.0,
+      "n_anchors": 1,
+      "median_E": 9.988563182264384,
+      "median_S": 0.8982536403352294,
+      "median_S_resid": 1.195297200803676
+    },
+    {
+      "tumour": "2762",
+      "radius_um": 100.0,
+      "n_anchors": 15,
+      "median_E": 10.527397168724049,
+      "median_S": 0.8313120613757818,
+      "median_S_resid": 0.8927546785639734
+    }
+  ],
+  "caveats": [
+    "sections from one tumour are dependent; all CIs resample TUMOURS, never sections",
+    "per-cell areas unavailable in CosMx: breast median used as a declared constant",
+    "cell-type calls are author/marker derived: residual circularity declared"
+  ]
+}

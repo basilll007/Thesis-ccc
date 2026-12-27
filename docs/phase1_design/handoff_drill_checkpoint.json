@@ -1,0 +1,11 @@
+{
+  "stage": 2,
+  "stage1_agent": "codex",
+  "file": "results/baseline_lr_ranked.csv",
+  "sha256": "12f6052452fd8876168286e268dd2e74ec452ce85adc0846cdf05c0ec8a99451",
+  "data_rows": 22,
+  "stage2_agent": "claude",
+  "stage2_sha256": "12f6052452fd8876168286e268dd2e74ec452ce85adc0846cdf05c0ec8a99451",
+  "stage2_data_rows": 22,
+  "verified_match": true
+}

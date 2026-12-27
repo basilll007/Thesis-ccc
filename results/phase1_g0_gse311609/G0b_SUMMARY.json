@@ -1,0 +1,334 @@
+{
+  "bytes": 315092060,
+  "cohort": "GSE311609_breast_xenium",
+  "complete_lr_axes": [
+    "CXCL12-CXCR4",
+    "CD274-PDCD1",
+    "CD86-CTLA4",
+    "CD80-CTLA4",
+    "PDCD1LG2-PDCD1",
+    "PTN-SDC4"
+  ],
+  "coordinate_source": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/analysis/xoa-output-understanding-outputs",
+  "files": 76,
+  "geo": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311609&targ=gsm&form=text&view=brief",
+  "identical_panels": true,
+  "manifest_sha256": "b0e57af081558219bafed98fccbaa33e9095063578d1502254393feb31e08bd7",
+  "n_cells": 1749131,
+  "n_genes_intersection": 280,
+  "n_genes_union": 280,
+  "n_patients": 17,
+  "n_sections": 19,
+  "output_sha256": {
+    "gse311609_cohort_manifest.csv": "b020506e1c153c0bad3b789b7d102aca4221f2988c5f5ada238931b3b5b00894",
+    "gse311609_h1_gene_detection_by_section.csv": "aec314627a1cfed87d7560fdf048eae1479e2de65a6e978f4e4b24b7e1633c53",
+    "gse311609_h1_lr_axis_testability.csv": "aa9baa0e03dde173d645b37ef1da7bcce1142ffa06ce068745bfec021ffe3b7a"
+  },
+  "patient_area": {
+    "B1": {
+      "max_area_um2": 1441.5230210758746,
+      "median_area_um2": 122.32828569039702,
+      "min_area_um2": 4.696250170469284,
+      "n_cells": 374620,
+      "n_sections": 3,
+      "p10_area_um2": 50.439533080905676,
+      "p90_area_um2": 288.2323542125523
+    },
+    "B10": {
+      "max_area_um2": 1539.6475558876991,
+      "median_area_um2": 157.55016196891665,
+      "min_area_um2": 6.457343984395266,
+      "n_cells": 66382,
+      "n_sections": 1,
+      "p10_area_um2": 60.50937719643116,
+      "p90_area_um2": 345.400168787688
+    },
+    "B11": {
+      "max_area_um2": 1489.5692728199065,
+      "median_area_um2": 79.42984663322568,
+      "min_area_um2": 3.7931251376867294,
+      "n_cells": 96936,
+      "n_sections": 1,
+      "p10_area_um2": 35.899220053106546,
+      "p90_area_um2": 223.36539873294532
+    },
+    "B12": {
+      "max_area_um2": 1379.6138000786304,
+      "median_area_um2": 86.97094065696001,
+      "min_area_um2": 4.064062647521496,
+      "n_cells": 153505,
+      "n_sections": 1,
+      "p10_area_um2": 41.00187648832798,
+      "p90_area_um2": 252.28797790780663
+    },
+    "B13": {
+      "max_area_um2": 1473.9903660044074,
+      "median_area_um2": 111.62625405192375,
+      "min_area_um2": 5.238125190138817,
+      "n_cells": 49268,
+      "n_sections": 1,
+      "p10_area_um2": 45.15625163912773,
+      "p90_area_um2": 575.200333379209
+    },
+    "B14": {
+      "max_area_um2": 1466.449271980673,
+      "median_area_um2": 101.82734744623303,
+      "min_area_um2": 5.554218951612711,
+      "n_cells": 77467,
+      "n_sections": 1,
+      "p10_area_um2": 43.711251586675644,
+      "p90_area_um2": 271.40713485181374
+    },
+    "B15": {
+      "max_area_um2": 1409.3266136571765,
+      "median_area_um2": 181.03141282126307,
+      "min_area_um2": 5.102656435221434,
+      "n_cells": 38610,
+      "n_sections": 1,
+      "p10_area_um2": 69.67609627917409,
+      "p90_area_um2": 445.69671930335454
+    },
+    "B16": {
+      "max_area_um2": 2314.2578965052962,
+      "median_area_um2": 177.68985019996762,
+      "min_area_um2": 4.470468912273645,
+      "n_cells": 16617,
+      "n_sections": 1,
+      "p10_area_um2": 43.079064063727856,
+      "p90_area_um2": 760.4854651048779
+    },
+    "B17": {
+      "max_area_um2": 1681.1220922730863,
+      "median_area_um2": 146.44172406569123,
+      "min_area_um2": 4.922031428664923,
+      "n_cells": 69014,
+      "n_sections": 1,
+      "p10_area_um2": 57.93547085300088,
+      "p90_area_um2": 356.4047473121436
+    },
+    "B2": {
+      "max_area_um2": 1516.5727113001049,
+      "median_area_um2": 87.78375318646431,
+      "min_area_um2": 4.876875177025795,
+      "n_cells": 148150,
+      "n_sections": 1,
+      "p10_area_um2": 37.75062637031078,
+      "p90_area_um2": 310.1782925091684
+    },
+    "B3": {
+      "max_area_um2": 1357.89364304021,
+      "median_area_um2": 134.88172364607453,
+      "min_area_um2": 5.328437693417072,
+      "n_cells": 136232,
+      "n_sections": 1,
+      "p10_area_um2": 59.96750217676163,
+      "p90_area_um2": 298.3473545797169
+    },
+    "B4": {
+      "max_area_um2": 1695.6172490492463,
+      "median_area_um2": 273.15016616508365,
+      "min_area_um2": 8.263594049960375,
+      "n_cells": 38578,
+      "n_sections": 1,
+      "p10_area_um2": 85.6930187355727,
+      "p90_area_um2": 687.5626343328507
+    },
+    "B5": {
+      "max_area_um2": 1394.4702068679035,
+      "median_area_um2": 109.9103164896369,
+      "min_area_um2": 5.283281441777945,
+      "n_cells": 187577,
+      "n_sections": 1,
+      "p10_area_um2": 47.63984547927976,
+      "p90_area_um2": 235.89625856280327
+    },
+    "B6": {
+      "max_area_um2": 1554.3233376704156,
+      "median_area_um2": 188.7079755999148,
+      "min_area_um2": 7.179844010621309,
+      "n_cells": 96116,
+      "n_sections": 1,
+      "p10_area_um2": 78.88797161355615,
+      "p90_area_um2": 413.9473587758839
+    },
+    "B7": {
+      "max_area_um2": 1437.3234896734357,
+      "median_area_um2": 114.74203541502357,
+      "min_area_um2": 5.9606252163648605,
+      "n_cells": 53057,
+      "n_sections": 1,
+      "p10_area_um2": 42.62750154733658,
+      "p90_area_um2": 358.45032551139593
+    },
+    "B8": {
+      "max_area_um2": 1413.8422388210893,
+      "median_area_um2": 104.2206287831068,
+      "min_area_um2": 6.592812739312649,
+      "n_cells": 48553,
+      "n_sections": 1,
+      "p10_area_um2": 42.13078277930617,
+      "p90_area_um2": 272.8250411532821
+    },
+    "B9": {
+      "max_area_um2": 1546.2403686270118,
+      "median_area_um2": 79.65562789142132,
+      "min_area_um2": 4.38015640899539,
+      "n_cells": 98449,
+      "n_sections": 1,
+      "p10_area_um2": 33.912344980984926,
+      "p90_area_um2": 182.891850388795
+    }
+  },
+  "patient_detection": {
+    "CD274": {
+      "min_median_max_rate": [
+        0.007485107485107485,
+        0.018383766001107457,
+        0.05339820617781796
+      ],
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 12,
+      "n_measured": 17
+    },
+    "CD86": {
+      "min_median_max_rate": [
+        0.013761467889908258,
+        0.05543141917201394,
+        0.17320752760640779
+      ],
+      "n_ge_10pct": 4,
+      "n_ge_1pct": 17,
+      "n_measured": 17
+    },
+    "CTLA4": {
+      "min_median_max_rate": [
+        0.006112406112406112,
+        0.019575738256006028,
+        0.09951345366636533
+      ],
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 13,
+      "n_measured": 17
+    },
+    "CXCL12": {
+      "min_median_max_rate": [
+        0.12735206734340182,
+        0.38909887672795707,
+        0.5958064171693983
+      ],
+      "n_ge_10pct": 17,
+      "n_ge_1pct": 17,
+      "n_measured": 17
+    },
+    "CXCR4": {
+      "min_median_max_rate": [
+        0.09373223999350491,
+        0.22658428272122916,
+        0.5722760007719733
+      ],
+      "n_ge_10pct": 16,
+      "n_ge_1pct": 17,
+      "n_measured": 17
+    },
+    "FOXP3": {
+      "min_median_max_rate": [
+        0.007509945603637249,
+        0.02432839713681282,
+        0.053702418450696704
+      ],
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 15,
+      "n_measured": 17
+    },
+    "HAVCR2": {
+      "min_median_max_rate": [
+        0.021413493545506212,
+        0.10279510714891532,
+        0.21398206231530925
+      ],
+      "n_ge_10pct": 9,
+      "n_ge_1pct": 17,
+      "n_measured": 17
+    },
+    "LAG3": {
+      "min_median_max_rate": [
+        0.0038361614029390275,
+        0.016098182977366912,
+        0.05456632368028116
+      ],
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 10,
+      "n_measured": 17
+    },
+    "MRC1": {
+      "min_median_max_rate": [
+        0.009401709401709401,
+        0.05301289603736066,
+        0.20037326973922961
+      ],
+      "n_ge_10pct": 6,
+      "n_ge_1pct": 16,
+      "n_measured": 17
+    },
+    "PDCD1": {
+      "min_median_max_rate": [
+        0.00030374620317246033,
+        0.001807257819455477,
+        0.006968074840780505
+      ],
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 0,
+      "n_measured": 17
+    },
+    "TGFB1": {
+      "min_median_max_rate": null,
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 0,
+      "n_measured": 0
+    },
+    "TIGIT": {
+      "min_median_max_rate": [
+        0.005033693269464967,
+        0.01515634508940215,
+        0.07567369907261629
+      ],
+      "n_ge_10pct": 0,
+      "n_ge_1pct": 13,
+      "n_measured": 17
+    }
+  },
+  "population_pass": [
+    "CXCL12-CXCR4",
+    "CD86-CTLA4",
+    "CD80-CTLA4",
+    "PTN-SDC4",
+    "CD274",
+    "CTLA4",
+    "LAG3",
+    "HAVCR2",
+    "TIGIT",
+    "FOXP3",
+    "CD86",
+    "MRC1"
+  ],
+  "s_absent": [],
+  "s_present": [
+    "CD274",
+    "CD86",
+    "CTLA4",
+    "FOXP3",
+    "HAVCR2",
+    "LAG3",
+    "MRC1",
+    "PDCD1",
+    "TIGIT"
+  ],
+  "screening": "All cells before QC. Patient detection is positive cells divided by observed cells, combining B1 sections within B1. Require each component on all sections. Pair rate is minimum of component rates. Population summary uses median of 17 patient-level limiting rates, threshold >=0.01. A descriptive screen only, without cell-type restriction, background calibration, power or spatial coexpression inference.",
+  "script_sha256": "2f667d4b55a39cadb11726642ec0352dc78cb94c0bae621a82879a82e56bd29a",
+  "units": "Xenium cell summary fields in um and um2 per vendor schema. Centroid alignment checked against boundary boxes. No independent image calibration.",
+  "versions": {
+    "h5py": "3.12.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  }
+}

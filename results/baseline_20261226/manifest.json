@@ -1,0 +1,105 @@
+{
+  "schema_version": "1",
+  "run_id": "baseline_20261226",
+  "created_at": "2026-12-26T21:11:59.655444-05:00",
+  "seed": 42,
+  "metrics_file": "metrics.csv",
+  "artifacts": [
+    "metrics.csv"
+  ],
+  "device": "cpu",
+  "sklearn": "1.5.2",
+  "model": "StandardScaler + L2 logistic regression (C=1, balanced, cutoff=0.5)",
+  "cv": "StratifiedGroupKFold, shuffled, unweighted fold mean",
+  "purpose": "PLUMBING SMOKE TEST ONLY — Provisional PDAC treatment-status example; DO NOT CITE as a scientific baseline",
+  "smoke_test_only": true,
+  "scientific_validity_status": "PLUMBING_SMOKE_TEST_ONLY_DO_NOT_CITE",
+  "permutation_audit": {
+    "verdict": "STATISTICALLY_INDISTINGUISHABLE_FROM_CHANCE",
+    "claude_audit_seed0_valid1740": {
+      "observed_mean_auc": 0.8333,
+      "null_mean_auc": 0.509,
+      "null_sd_auc": 0.241,
+      "p_value": 0.126,
+      "observed_balanced_accuracy": 0.4722,
+      "null_balanced_accuracy": 0.509
+    },
+    "antigravity_repro_seed42_valid430": {
+      "observed_mean_auc": 0.8333,
+      "null_mean_auc": 0.5112,
+      "null_sd_auc": 0.2487,
+      "add_one_p_auc": 0.1392,
+      "observed_balanced_accuracy": 0.4722,
+      "null_balanced_accuracy": 0.5129,
+      "add_one_p_balanced_accuracy": 0.652
+    },
+    "wrong_scientific_target": "Classifies CRT/CRTL vs Untreated treatment status, not immune exclusion vs suppression"
+  },
+  "target": "CRT or CRTL vs Untreated (0)",
+  "group": "tumour, averaged across sections",
+  "priors": {
+    "sender": "CAF_fibroblast",
+    "receiver": "T_cell",
+    "axes": [
+      "CXCL12-CXCR4",
+      "TGFB1-TGFBR1",
+      "TGFB1-TGFBR2"
+    ]
+  },
+  "inputs": [
+    "results/pdac/phase3/cross_section_6NN_all_rows.csv",
+    "model_dev/results/phase1/folds.csv"
+  ],
+  "features": [
+    "edge_obs_CXCL12-CXCR4",
+    "edge_obs_TGFB1-TGFBR1",
+    "edge_obs_TGFB1-TGFBR2",
+    "ratio_z_CXCL12-CXCR4",
+    "ratio_z_TGFB1-TGFBR1",
+    "ratio_z_TGFB1-TGFBR2"
+  ],
+  "splits": [
+    {
+      "fold": 1,
+      "test_groups": [
+        "004",
+        "2626",
+        "2692",
+        "2997"
+      ],
+      "train_rows": 9,
+      "test_rows": 4,
+      "positives": 2
+    },
+    {
+      "fold": 2,
+      "test_groups": [
+        "011",
+        "2540",
+        "2762",
+        "B10",
+        "D10"
+      ],
+      "train_rows": 8,
+      "test_rows": 5,
+      "positives": 2
+    },
+    {
+      "fold": 3,
+      "test_groups": [
+        "2462",
+        "2675",
+        "2924",
+        "C4"
+      ],
+      "train_rows": 9,
+      "test_rows": 4,
+      "positives": 2
+    }
+  ],
+  "n_splits": 3,
+  "sha256": {
+    "results/pdac/phase3/cross_section_6NN_all_rows.csv": "4795b4b3ad8906d2712729ec1520da180f3f09b1d1d21a6dc3eb7d3907651380",
+    "model_dev/results/phase1/folds.csv": "07ff14d7d35d94188da10d167b4c796decdb528f1711c3ad35ef8f5128e090c6"
+  }
+}

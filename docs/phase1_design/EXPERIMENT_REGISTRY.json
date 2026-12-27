@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-26T21:34:00-05:00",
+  "run_id": "run_118e4d098523",
+  "milestone": "Phase 1 Research Design (Brainstorming & Audit — NO model training or GPU allocation executed)",
+  "historical_and_in_flight_experiments": [
+    {
+      "experiment_id": "HIST-E01_E31",
+      "source": "research/experiment_inventory.csv",
+      "status": "HISTORICAL_PRIOR_WORK",
+      "summary": "31 prior experiments across Breast Xenium 2-FOV, PDAC CosMx (16 sections / 13 tumours), GSE310352 (8 slides, unverified scale/independence), GSE277783 Visium, Chain v1, Model Dev v1-v2, and CellGemma local RTX 5060 experiments.",
+      "key_inherited_constraints": [
+        "Q audit zero power at ~25 T cells; max pooled Q power 0.33 under zonation-safe null (PDAC v3).",
+        "All nulls except block200 yield 42-88% FPR under 200 um zonation.",
+        "CAF->macrophage cross-type lead EXPLAINED_BY_SPILLOVER (+23% [17%, 26%] excess CAF RNA in touching macrophages).",
+        "GPU GraphSAGE did not beat XGBoost (+0.0025 [-0.013, 0.015] R2) and failed external transfer (+0.014 vs +0.072).",
+        "Phase B pooled hypoxia survival HR 1.383 (FINDINGS.md) is WITHDRAWN (C17) due to GSE28735 subset of GSE62452 overlap."
+      ]
+    },
+    {
+      "experiment_id": "SMOKE-20261226",
+      "source": "results/baseline_20261226/manifest.json",
+      "script": "src/baseline/train_niche_baseline.py",
+      "status": "PLUMBING_SMOKE_TEST_ONLY_DO_NOT_CITE",
+      "target": "PDAC treatment status (CRT/CRTL vs Untreated, n=13 tumours, 6 CAF->T features)",
+      "reported_metrics": {
+        "mean_roc_auc": 0.8333,
+        "mean_average_precision": 0.8611,
+        "mean_balanced_accuracy": 0.4722
+      },
+      "independent_audit_verdict": "STATISTICALLY_INDISTINGUISHABLE_FROM_CHANCE",
+      "audit_evidence": [
+        "Claude patient-level permutation test (2000 draws, 1740 valid, seed 0): null AUC = 0.509 +/- 0.241, P(null >= 0.833) = 0.126; observed balanced accuracy 0.472 < null 0.509.",
+        "Antigravity independent reproduction (500 draws, 430 valid, seed 42): null AUC = 0.5112 +/- 0.2487, add-one p = 0.1392; null balanced accuracy = 0.5129 +/- 0.1636, add-one p = 0.6520.",
+        "Wrong scientific target (treatment status, not immune exclusion vs suppression)."
+      ]
+    }
+  ],
+  "planned_phase1_experiments_pending_director_approval": [
+    {
+      "experiment_id": "P1-G0-DATA-INTAKE",
+      "title": "Dataset acquisition, coordinate/unit verification, and panel detection-floor audit",
+      "status": "BLOCKED_ON_DATA_AND_APPROVAL",
+      "compute": "Local CPU (macOS)",
+      "gpu_required": false,
+      "prerequisites": ["Director approval of RESEARCH_PROTOCOL.md", "Acquisition/mounting of target datasets into data/raw/"]
+    },
+    {
+      "experiment_id": "P1-E1-CONTINUOUS-ES",
+      "title": "Continuous (E, S) two-axis neighborhood mapping & independence test (with NOT_TESTABLE routing)",
+      "status": "PROPOSED_PENDING_APPROVAL",
+      "compute": "Local CPU",
+      "gpu_required": false
+    },
+    {
+      "experiment_id": "P1-E2-SCALE-NULL-LR",
+      "title": "Mechanism-matched radius sweep {contact/Delaunay, 20, 30, 40, 65, 100, 150 um} with block200 + spillover controls & BH FDR via ccc_audit",
+      "status": "PROPOSED_PENDING_APPROVAL",
+      "compute": "Local CPU (multicore)",
+      "gpu_required": false
+    },
+    {
+      "experiment_id": "P1-E3-TABULAR-ML",
+      "title": "Patient-grouped nested CV traditional ML baselines (Prevalence, Technical-only, L2 Logistic, Elastic Net, RF, Shallow XGBoost + calibration) on disjoint features",
+      "status": "PROPOSED_PENDING_APPROVAL",
+      "compute": "Local CPU",
+      "gpu_required": false
+    },
+    {
+      "experiment_id": "P1-E4-GNN-GATE",
+      "title": "Conditional minimal 1-hop residual GraphSAGE vs MLP/DeepSets/rewired-graph ablation (ONLY if P1-G0 + independent/disjoint target + tabular gate pass)",
+      "status": "DEFERRED_CONDITIONAL_ON_E3",
+      "compute": "Local CPU profiling first; RTX 5060 or scheduled Colab Pro GPU only after density profiling and coordinator sign-off",
+      "gpu_required": true
+    }
+  ]
+}

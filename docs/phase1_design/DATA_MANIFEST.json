@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.1",
+  "audited_at": "2026-12-26T21:46:00-05:00",
+  "workspace_root": "/Users/basil/Documents/Thesis-ccc",
+  "git_head": "f22b79a41358e17ab878cdfe7a2a61abe0507aa1",
+  "local_raw_data_directory_present": true,
+  "datasets": [
+    {
+      "dataset_id": "10x_xenium_v1_human_breast_2fov",
+      "modality": "10x Genomics Xenium V1",
+      "cancer_type": "Breast cancer",
+      "license": "CC BY 4.0",
+      "source_url": "https://cf.10xgenomics.com/samples/xenium/2.0.0/Xenium_V1_human_Breast_2fov/Xenium_V1_human_Breast_2fov_outs.zip",
+      "verified_archive_sha256": "cc1e987b06aa748a6b24d3d6f51fc0d6765daa4836c483f14ec4f1bd18b1779b",
+      "local_raw_present": true,
+      "local_raw_path": "data/raw/10x_xenium_breast/",
+      "verified_files": [
+        "cell_feature_matrix.h5",
+        "cells.csv.gz",
+        "cell_boundaries.csv.gz",
+        "nucleus_boundaries.csv.gz",
+        "experiment.xenium",
+        "gene_panel.json",
+        "metrics_summary.csv"
+      ],
+      "suitability_for_phase1": "SMOKE_TEST_AND_SINGLE_SPECIMEN_H1_ILLUSTRATION_ONLY (n=1 patient, 280 genes; no population inference)"
+    },
+    {
+      "dataset_id": "mendeley_pdac_smi_cosmx",
+      "modality": "NanoString CosMx SMI (NOT 10x Xenium)",
+      "cancer_type": "PDAC",
+      "license": "CC BY 4.0 (doi:10.17632/kx6b69n3cb.1)",
+      "expected_h5ad_sha256": "7c65c0719d4242dcb4cc6e6d2d5798c4ad7bed64008ac66e791395251f3a4157",
+      "expected_h5ad_bytes": 300718306,
+      "local_raw_present": true,
+      "local_raw_path": "data/pdac/mendeley_pdac_smi/raw_meta_data_final.h5ad",
+      "verified_h5ad_sha256": "7c65c0719d4242dcb4cc6e6d2d5798c4ad7bed64008ac66e791395251f3a4157",
+      "raw_download_status": "VERIFIED_LOCAL_MANUAL_DOWNLOAD_20261226 (717,493 cells x 1,009 vars: 960 Base + 30 Spike-in + 19 Negprob; CenterX/Y_global_px * 0.18 = um verified vs benchmark_crop_cells.csv; per-cell Area px2 * 0.0324 = um2; includes protein IF channels Mean.PanCK, Mean.CD3, Mean.CD45, Mean.DAPI)",
+      "local_verified_derived_artifacts": [
+        "results/pdac/phase3/cross_section_section_info.csv",
+        "results/pdac/phase3/background_check_detection_vs_negprobes.csv",
+        "results/pdac/phase3/background_check_summary_by_gene.csv",
+        "results/pdac/phase3/mendeley_pdac_smi__U5-a_gene_detection_counts.csv",
+        "results/pdac/phase3/mendeley_pdac_smi__U5-a_radius_sensitivity_headline_pair.csv",
+        "results/pdac/phase3/mendeley_pdac_smi__U5-a_k_sensitivity.csv",
+        "results/pdac/phase4/benchmark_crop_cells.csv (8,000 real U5-a cells with verified x_um/y_um)",
+        "results/pdac/phaseB/sections/*_labels.csv.gz",
+        "results/pdac/v3_phase1/",
+        "results/pdac/v3_phase2/",
+        "results/pdac/v3_phase3/",
+        "model_dev/results/phase1/folds.csv"
+      ],
+      "suitability_for_phase1": "PRIMARY_MULTI_PATIENT_TRACK (16 sections / 13 tumours; strictly separate from Breast Xenium; full-cohort raw-matrix (E,S) ready to re-run once raw_meta_data_final.h5ad is placed manually)"
+    },
+    {
+      "dataset_id": "candidate_public_multi_patient_xenium_breast_cohorts",
+      "search_status": "VETTED_20261226_READY_FOR_APPROVAL",
+      "candidates": [
+        {
+          "name": "NCBI GEO GSE311609 (CHUV / Gottardo & Homicsko, PubMed 42062553) — Multi-Patient Archival FFPE Breast Xenium Cohort",
+          "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311609",
+          "ftp_base": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9509nnn/",
+          "modality": "10x Genomics Xenium Human Breast Gene Panel (FFPE)",
+          "patient_count": 17,
+          "section_count": 19,
+          "patient_ids": "B1 (3 sections: B1_1..B1_3), B2..B17 (16 distinct patients)",
+          "direct_open_https_access": true,
+          "estimated_download_size_selected_files": "~150-200 MB total for all 19 sections (cell_feature_matrix.h5 + cells.parquet.gz + cell_boundaries.parquet.gz; excludes 179 GB RAW.tar and multi-GB OME-TIFFs)",
+          "recommendation": "TOP_CANDIDATE_FOR_MULTI_PATIENT_BREAST_XENIUM_TRACK (direct open GEO HTTPS, no Cloudflare, exact 10x Xenium breast panel + cell/nucleus boundaries, patient-grouped CV across 17 independent donors)"
+        },
+        {
+          "name": "Broad Single Cell Portal SCP3851 — Spatial Single-Cell Transcriptomic Atlas of Metastatic Breast Cancer Progression (Dauyey, Zwart et al.)",
+          "source": "https://singlecell.broadinstitute.org/single_cell/study/SCP3851",
+          "modality": "10x Genomics Xenium Prime 5K Pan Tissue & Pathways Panel",
+          "patient_count": 44,
+          "sample_count": 126,
+          "cell_count": 520850,
+          "notes": "High-coverage 5K panel across 44 metastatic breast patients (180 cores); ideal secondary high-panel-depth H1/H2 comparator pending portal login/license verification."
+        },
+        {
+          "name": "10x Genomics Xenium v1 Human Breast FFPE 12-Sample Custom Panel (DCIS & IDC progression)",
+          "source": "https://www.10xgenomics.com/datasets/xenium-v1-human-breast-ffpe-with-biomarkers-housekeeping-genes-custom-panel",
+          "notes": "Multi-patient FFPE breast cohort across stages/grades/hormone status; verify exact donor multiplicity before acquisition."
+        },
+        {
+          "name": "NCBI GEO GSE243280 / GSE243168 (Janesick et al., Nature Communications)",
+          "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243280",
+          "notes": "Matched Xenium + Visium + Chromium breast cancer study; limited independent donor count (predominantly replicates) — lower priority than GSE311609/SCP3851."
+        }
+      ]
+    }
+  ]
+}

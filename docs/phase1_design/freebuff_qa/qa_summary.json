@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "failed": 0,
+  "pending": 0,
+  "passed": 45,
+  "checks": [
+    {
+      "name": "C17 withdrawal",
+      "status": "PASS",
+      "detail": "3 C17 lines"
+    },
+    {
+      "name": "Smoke test and manifest schema",
+      "status": "PASS",
+      "detail": "PLUMBING SMOKE TEST ONLY \u2014 Provisional PDAC treatment-status example; DO NOT CITE as a scientific baseline"
+    },
+    {
+      "name": "G0 provenance",
+      "status": "PASS",
+      "detail": "54 digests, differences []"
+    },
+    {
+      "name": "G0 measurement schema",
+      "status": "PASS",
+      "detail": "1493 gene rows"
+    },
+    {
+      "name": "G0 population and axis keys",
+      "status": "PASS",
+      "detail": "18 scopes, 561 screens"
+    },
+    {
+      "name": "G0 unittest rerun",
+      "status": "PASS",
+      "detail": "........ ---------------------------------------------------------------------- Ran 8 tests in 0.037s  OK"
+    },
+    {
+      "name": "Matrix alignment",
+      "status": "PASS",
+      "detail": "(7275, 280)"
+    },
+    {
+      "name": "PDCD1 cells versus transcripts",
+      "status": "PASS",
+      "detail": "Raw matrix 5 positive cells, 6 transcripts. Plan statements [('6', '6'), ('6', '6'), ('5', '6')]"
+    },
+    {
+      "name": "Preregistered marker sets",
+      "status": "PASS",
+      "detail": "Nine S genes distinct from typing genes"
+    },
+    {
+      "name": "S inclusion",
+      "status": "PASS",
+      "detail": "['CTLA4', 'LAG3', 'HAVCR2', 'TIGIT', 'FOXP3', 'CD86', 'MRC1']"
+    },
+    {
+      "name": "Breast anchor schema",
+      "status": "PASS",
+      "detail": "10974 anchor-radius rows"
+    },
+    {
+      "name": "Breast compartment identifiability",
+      "status": "PASS",
+      "detail": "10249 rows with intratumour T, 2427 with peritumour T. Cell identity alone cannot define compartment."
+    },
+    {
+      "name": "Breast undefined density guard",
+      "status": "PASS",
+      "detail": "6235 rows must be flagged with missing E"
+    },
+    {
+      "name": "Breast routing",
+      "status": "PASS",
+      "detail": "395 eligible, 10579 retained as NOT_TESTABLE"
+    },
+    {
+      "name": "Primary 65 um supported estimate",
+      "status": "PASS",
+      "detail": "Both areas positive in 24 non-edge eligible anchors, rho 0.0287. Summary reports 24 and 0.0287."
+    },
+    {
+      "name": "S composite 30 um",
+      "status": "PASS",
+      "detail": "3658 anchors"
+    },
+    {
+      "name": "S composite 65 um",
+      "status": "PASS",
+      "detail": "3658 anchors"
+    },
+    {
+      "name": "S composite 100 um",
+      "status": "PASS",
+      "detail": "3658 anchors"
+    },
+    {
+      "name": "Nine-gene pre-transform mask",
+      "status": "PASS",
+      "detail": "0/10974 rows differ from independently excluding all nine S genes including CD274 and PDCD1"
+    },
+    {
+      "name": "PDAC anchor schema",
+      "status": "PASS",
+      "detail": "9060 anchor-radius rows"
+    },
+    {
+      "name": "PDAC compartment identifiability",
+      "status": "PASS",
+      "detail": "2406 rows with intratumour T, 841 with peritumour T. Cell identity alone cannot define compartment."
+    },
+    {
+      "name": "PDAC undefined density guard",
+      "status": "PASS",
+      "detail": "1808 rows must be flagged with missing E"
+    },
+    {
+      "name": "PDAC routing",
+      "status": "PASS",
+      "detail": "0 eligible, 9060 retained as NOT_TESTABLE"
+    },
+    {
+      "name": "No fabricated PDAC S",
+      "status": "PASS",
+      "detail": "Crop S placeholder retained. Full status checked against both full-cohort outputs."
+    },
+    {
+      "name": "Breast independent 6-neighbour reconstruction",
+      "status": "PASS",
+      "detail": "3658 interface anchors, 0 count discrepancies"
+    },
+    {
+      "name": "Breast positive area for primary analysis",
+      "status": "PASS",
+      "detail": "6235 rows lack one compartment, 0 eligible non-edge rows affected. An absent compartment has undefined density."
+    },
+    {
+      "name": "PDAC independent 6-neighbour reconstruction",
+      "status": "PASS",
+      "detail": "3020 interface anchors, 0 count discrepancies"
+    },
+    {
+      "name": "PDAC positive area for primary analysis",
+      "status": "PASS",
+      "detail": "1808 rows lack one compartment, 0 eligible non-edge rows affected. An absent compartment has undefined density."
+    },
+    {
+      "name": "Pooled power and zonation",
+      "status": "PASS",
+      "detail": "0 of 80 joint passes, 60 within effect ceiling"
+    },
+    {
+      "name": "No unsupported joint flags",
+      "status": "PASS",
+      "detail": "0 nonpooled positive adequacy flags"
+    },
+    {
+      "name": "analytical fields",
+      "status": "PASS",
+      "detail": "48 rows"
+    },
+    {
+      "name": "empirical_v3_by_section fields",
+      "status": "PASS",
+      "detail": "100 rows"
+    },
+    {
+      "name": "empirical_v3_pooled fields",
+      "status": "PASS",
+      "detail": "80 rows"
+    },
+    {
+      "name": "observed_breast_panel fields",
+      "status": "PASS",
+      "detail": "22 rows"
+    },
+    {
+      "name": "One section per tumour",
+      "status": "PASS",
+      "detail": "120 rows, 0 mismatches across 8 selections \u00d7 15 strata"
+    },
+    {
+      "name": "E2 topology",
+      "status": "PASS",
+      "detail": "16 cohort-graph rows"
+    },
+    {
+      "name": "E2 complete null families",
+      "status": "PASS",
+      "detail": "1728 null rows and 576 distinct comparisons"
+    },
+    {
+      "name": "E2 BH global_label",
+      "status": "PASS",
+      "detail": "Recalculated four families independently"
+    },
+    {
+      "name": "E2 BH within_type_expr",
+      "status": "PASS",
+      "detail": "Recalculated four families independently"
+    },
+    {
+      "name": "E2 BH within_type_tile_expr",
+      "status": "PASS",
+      "detail": "Recalculated four families independently"
+    },
+    {
+      "name": "E2 PDAC provenance",
+      "status": "PASS",
+      "detail": "78 matched tumour rows. Fisher aggregation inherits repeated-section dependence."
+    },
+    {
+      "name": "pdac_immune_excluded_geometry_candidate",
+      "status": "PASS",
+      "detail": "335 node expression maps, 904 distance and endpoint checks"
+    },
+    {
+      "name": "pdac_tumor_infiltrated_geometry_candidate",
+      "status": "PASS",
+      "detail": "322 node expression maps, 2353 distance and endpoint checks"
+    },
+    {
+      "name": "breast_tumor_fibroblast_immune_interface",
+      "status": "PASS",
+      "detail": "406 node expression maps, 3192 distance and endpoint checks"
+    },
+    {
+      "name": "Stable input snapshot",
+      "status": "PASS",
+      "detail": "Changed during QA []"
+    }
+  ],
+  "input_sha256": {
+    "FINDINGS.md": "0be706e973b2c47d487fd8546f09909148100219b73bc9a0985c7d3bfe99c158",
+    "results/baseline_20261226/manifest.json": "fcf0f837d45ef51b1b42742309d99cc5deef7693c42531bfc747186c1b3bd29a",
+    "results/baseline_20261226/metrics.csv": "5d783ef0eeeb527c04d01dc5867b3f6668d8ab46607c213e96872c24fc51190c",
+    "results/phase1_g0/g0_data_manifest_verified.json": "431b878bc65cf713bd346c986f8a2fd7df86f99db1dd70568e23da0cf7760cc3",
+    "data/raw/10x_xenium_breast/cell_feature_matrix.h5": "119c7bcd7da398f20cf2f83ff3699d44a0e610285f1cd1a9596a54354fed316d",
+    "data/raw/10x_xenium_breast/cells.csv.gz": "f78ec6e53e949849c6b6a425b72beda5bf476b179d77309bb83b70e15896ca0f",
+    "data/raw/10x_xenium_breast/cells.zarr.zip": "06a30091f862f990a227c14abbaf5ddc403607e958fbf26da55587cb201e2d02",
+    "data/raw/10x_xenium_breast/experiment.xenium": "5951e6f328daff8b987ec8ffb68aaf7e7e02dfb1161e1c8a0de32c0b1529a245",
+    "data/raw/10x_xenium_breast/gene_panel.json": "aef65acbe10e6837631ffb63ce978a4767d771bc3c603c868757122bb12257ee",
+    "model_dev/results/phase0/gene_set.csv": "2f130155f191c1fe978d34bce6a0a9286f43cead892142b55cf26fc2682baeaf",
+    "model_dev/results/phase0/panel_intersection.json": "1b7b522a1acad7728a73faffac66716a042b45314250b13287608e9e26e35837",
+    "model_dev/results/phase1/folds.csv": "07ff14d7d35d94188da10d167b4c796decdb528f1711c3ad35ef8f5128e090c6",
+    "results/pdac/phase3/background_check_detection_vs_negprobes.csv": "f343c7e393bf614cfada2aa5fe611d03f7453051e6b7d0cea3af1e23069cc246",
+    "results/pdac/phase3/background_check_summary_by_gene.csv": "58ec6e73b566392db08f00fd20022a85e678c42e0b9d105025c6d5e65f231a0b",
+    "results/pdac/phase3/background_flag_per_axis.csv": "7c3c9d05f2810591e029cc4e802ee5a05024a9ae4b7964335741cf071e1e3e90",
+    "results/pdac/phase3/cross_section_section_info.csv": "0730acdd4504ad65ea691777a5d5574b5fc680e321f1230495bdae3b5e25fb72",
+    "results/pdac/phase3/mendeley_pdac_smi__U5-a_gene_detection_counts.csv": "4a0918bf852e336bb573e0ebfeb676ca513465de13bf7b4679372cab784201b0",
+    "results/pdac/phase4/benchmark_crop_cells.csv": "7def0bfb2418cd1b954f601cf91c92dbfca49de62b1d44f4d9e360b6c729a7eb",
+    "results/pdac/phaseB/sections/T1-b_consensus_labels.csv.gz": "eb0815b7ca943ea43617c036cc023ef9277b83a4f708b5f97a007793de585b97",
+    "results/pdac/phaseB/sections/T1-b_labels.csv.gz": "de399189c25b192fb4fd2eaceaed3feb423ef2efcb94414aaada5220da9ecaca",
+    "results/pdac/phaseB/sections/T2-b_consensus_labels.csv.gz": "b8ec30522e12274c8eda50dc969f8c97e83c95907f8088a07f1dca76a6f2666f",
+    "results/pdac/phaseB/sections/T2-b_labels.csv.gz": "0b692e9d9bec7f9f40a56ee3b7953c6b2e25aace266d340702c8521884397907",
+    "results/pdac/phaseB/sections/T3-b_consensus_labels.csv.gz": "32f34092397b62394be71f98a4934e9e7dfd48ce2edeb92ad825a9bf01697965",
+    "results/pdac/phaseB/sections/T3-b_labels.csv.gz": "d6d41bea49d33fefed46df4906492ddf979238093db735c93284c50e21a0bc68",
+    "results/pdac/phaseB/sections/T4-a_consensus_labels.csv.gz": "3ff3b37a9f51beea968601249235db0089c296a9f59e744ebb4ff3e14af333b2",
+    "results/pdac/phaseB/sections/T4-a_labels.csv.gz": "568a916bd74fc92590198283c8daeecbe0ddcd766a3dc50818c546f1a820f494",
+    "results/pdac/phaseB/sections/T4-b_consensus_labels.csv.gz": "b5844ed0276e23f6642ffcfb015229509f489a717976e26d1d6273084c4714ee",
+    "results/pdac/phaseB/sections/T4-b_labels.csv.gz": "99b9a35d02d56458935d8352f4fe7e72667bd7ef78148198b5f673581248fe75",
+    "results/pdac/phaseB/sections/T5-a_consensus_labels.csv.gz": "266e35fdfc29359eb03bff33bf8bc0c3c69892686d8861e2c54a70fe66d5cd62",
+    "results/pdac/phaseB/sections/T5-a_labels.csv.gz": "34f8f96f122cf093314aefbf755a69790d5001885de071e7171646a29dcc8ed8",
+    "results/pdac/phaseB/sections/T6-b_consensus_labels.csv.gz": "b55e5e474b6d50d66e4010cc36a998ae83daefe72a5abcacc1b3364fdeb78633",
+    "results/pdac/phaseB/sections/T6-b_labels.csv.gz": "3207b15b933dd8a1ee56f584aca545b78818e365f66b59ae877d4b9e92e84fec",
+    "results/pdac/phaseB/sections/U1-b_consensus_labels.csv.gz": "7a8c6950a4787f9f367736bb83cba043ff460588829473a7fe21ba9301c13ae1",
+    "results/pdac/phaseB/sections/U1-b_labels.csv.gz": "e0d56cd68f63acf2fd3a72e847f577d08be6739194adda21662ead672f500ed8",
+    "results/pdac/phaseB/sections/U2-b_consensus_labels.csv.gz": "fd6897e1f8b84b5ea0ab5cf5232ae4b17c0d0cde971701764b7dc0855fc60c41",
+    "results/pdac/phaseB/sections/U2-b_labels.csv.gz": "ab4ec526466f1e3545d698c8132c14ee7ac4ba1dceadc4267553007fe807063e",
+    "results/pdac/phaseB/sections/U3-b_consensus_labels.csv.gz": "18f0a96f454ebbfebf82e27fa4dac5d7da4da576e40e59a054f899317d47cd69",
+    "results/pdac/phaseB/sections/U3-b_labels.csv.gz": "1e05ff7ea4181d182974ba66528942d97d2769b0f53535d02613a0fc2d51d7c0",
+    "results/pdac/phaseB/sections/U4-a_consensus_labels.csv.gz": "8f1d839717efdc150a14e3f4e5d2f8c77b7bac9909a66c598469e622aebdb525",
+    "results/pdac/phaseB/sections/U4-a_labels.csv.gz": "16ed379ead9e516d2dfcbc1327fa24b5549a7cc89a4df13291e9582f2c745daa",
+    "results/pdac/phaseB/sections/U4-b_consensus_labels.csv.gz": "cb88b62dbbbf154d8e5f2915e4296d2970916d0b7ef6c22c3064e2358d4d12b0",
+    "results/pdac/phaseB/sections/U4-b_labels.csv.gz": "acd6277c6ae3219a79dabab35e9f02d0368fcf428f09bc126e670f73d10a10f7",
+    "results/pdac/phaseB/sections/U5-a_consensus_labels.csv.gz": "8b7596a786826e4fdacdda02c0f3afd6359150c5abfe70ab81c4dce4029221ce",
+    "results/pdac/phaseB/sections/U5-a_labels.csv.gz": "4495a9b35c7e0ec910470c04e3873d80c16ef3964aaa114318b598d739b1d1a4",
+    "results/pdac/phaseB/sections/U6-a_1_consensus_labels.csv.gz": "bab5bdd35faeefc28506bde677ec8d03dc356e136451c7ed6225104a4224a400",
+    "results/pdac/phaseB/sections/U6-a_1_labels.csv.gz": "916cba8dff4159c1c8b344316e1817b23fcbf73d8daeb1cc16509ee3304dd4ee",
+    "results/pdac/phaseB/sections/U6-a_2_consensus_labels.csv.gz": "eee86f9aa82c3aa5ec069a99fe115e97098c9359014a15e32ae38ddc1bce7276",
+    "results/pdac/phaseB/sections/U6-a_2_labels.csv.gz": "740968e830ea06604abac83709298f5147e9beede0ca7345d7273cec7577ec5e",
+    "results/pdac/phaseB/sections/U7-a_consensus_labels.csv.gz": "ac9a6bede4e67ce73fdc98aabec8ca5ee73c6918aad2773ffff7a0d75f4b9c6e",
+    "results/pdac/phaseB/sections/U7-a_labels.csv.gz": "3b6f8c024b3073c93f8261b6d1d446a5cd2d10ee697cd1ce95ba525f4783e71e",
+    "src/pdac/pdac_loaders.py": "46378a4cbc0a120da8d9472062c56d006fa5e91e2eabf4a28bd2a5da1f6231c1",
+    "src/pdac/phase3f_background_check.py": "8e78bdd2d68fd378b31669f19b9b91a0c4dc57b6fda293a4766a96425a599804",
+    "src/pdac/phase4a_ours_and_squidpy.py": "623e741cb588e68f04d3c4c38809f4a306cbf49c3f42419a7965917706e9ae61",
+    "src/phase1/g0_intake_and_detectability.py": "0f4dbae523a1556a85296ccb9d4fc0031e043935421cd4faad52c565a165695d",
+    "tests/test_phase1_g0.py": "6e046016053cb2e6870ffabd875f4e0907c20732b539ca724c839dbf9d403bfe",
+    "results/phase1_g0/h1_celltype_and_tcell_counts.csv": "2cf59eb0b43fae25da61bec9317aaa6fdc07d41b2e5a54b4baa18b10694a5527",
+    "results/phase1_g0/h1_gene_detection_table.csv": "dd9adb77937722499e8c00f54298986418e15c86a8825788b48853adcfb5aed6",
+    "results/phase1_g0/h1_not_testable_stratification.csv": "6780eaddd070e1b84a7fe6fc998a2b7fd5a2f1ad6b3692d02de43e115af09b5e",
+    "docs/phase1_design/PRE_REGISTERED_ANALYSIS_PLAN.md": "f18238aeb1818a720e10227284a7d04abbf2b830e8b880b7aa7368d2de460a98",
+    "results/phase1_e1/e1_independence_and_summary.json": "128797052f6f1384d519e0deaa23725f2e2c3a75eb98c25378f73bb02deac19e",
+    "src/phase1/e1_continuous_es_and_power.py": "a4aca4e00d6942d64735373433c87b1e83533c2a1ccee2c3fc53b65a4e865e4c",
+    "results/phase1_e1/e1_breast_xenium_es_anchors.csv": "86ec9e8177bae30d64ee696c3db1f22657d9201628f3b4a18177393ada35f087",
+    "results/phase1_e1/e1_pdac_u5a_crop_geometric_e.csv": "da63f146b5abf4486a3dc6b5fc18d3c9b6fe4004a4add4d4b9dbe6da95aca5a4",
+    "results/phase1_e1/h1_power_mde_curves.csv": "99541a6edd44ee3ed0e94e0ee0388c1de3fa1c55cd4a15f8915c094041847e46",
+    "results/pdac/v3_phase2/calibration_deliverable.csv": "d9c2c5af59566b5402d6bf53a03e0b5274f569cc08f3cbf7cb325c8f968ef876",
+    "results/phase1_e1/e1_pdac_one_section_per_tumour_sensitivity.csv": "19ccbba38e4dffe04ed0652ef1776c8e1f04df51b5f4f0180f81f9082cbc3ef6",
+    "results/pdac/v3_phase1/headline_by_null.csv": "02d0afe9a851ad59fba4b30bfb1376708434f2d47bf6b07a7c4ac893a12d7401",
+    "src/phase1/e2_scale_ladder_lr_and_graphs.py": "80d40c0c05be92ecd36c0b9d1d0458a004c140d4346c2341225e97591b44396e",
+    "results/phase1_e2/e2_graph_topology_sensitivity.csv": "ac22bb6b1d65f4010bae539656dcb057f90508b9c528400492bfac40655dd965",
+    "results/phase1_e2/e2_breast_lr_scale_ladder_verdicts.csv": "1489cb6d7c0573bc3fe7d38c1544e5b63d1dcc8df0be9957e96fbc7c867913bb",
+    "results/phase1_e2/e2_pdac_v3_consolidated_verdicts.csv": "854b44c631c6e2c983a510c51b199faf3b488258b0861bcd09fca929caa93d22",
+    "results/pdac/v3_phase1/tumour_level_headline_by_null.csv": "e20e62dbd5e05efae12f47b255432ecc19c5256f1e4a967ec9be7f0ea4e2c30e",
+    "results/phase1_e2/e2_roi_biological_graphs.json": "43bc5a23eb4251442681eecd9f8a945f19913ff044872b8810356fc623e6b66d"
+  }
+}

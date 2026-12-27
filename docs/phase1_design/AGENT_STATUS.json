@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-27T14:50:00-05:00",
+  "run_id": "run_118e4d098523",
+  "orca_runtime": {
+    "app_version": "1.4.323",
+    "host": "local (Basil's MacBook Pro, darwin)",
+    "state": "ready",
+    "paired_environments": ["Windows (ws://100.93.190.113:6768, win32, Orca 1.4.323, connected)"],
+    "ssh_hosts": [
+      {
+        "name": "ec2-3-12-100-141.us-east-2.compute.amazonaws.com",
+        "connected": false
+      }
+    ],
+    "windows_ryzen9_workstation_paired": true,
+    "independent_coordinator_failover_active": false,
+    "failover_note": "No autonomous external daemon watches Antigravity for crash/quota failover. Recovery relies on persisted coordination state in docs/phase1_design/ (TASK_REGISTRY.json, AGENT_STATUS.json, HANDOFF.md) and manual or user-triggered resume by backup coordinator Codex (then Claude). Supervised worker recovery via `orca orchestration worker-stop` + `worker-start --retry-of` was empirically verified (task_699c99036651: Codex -> Claude)."
+  },
+  "compute_infrastructure": {
+    "local_macbook": {
+      "os": "macOS (darwin)",
+      "venv_python": "3.11.15",
+      "installed_packages": ["scanpy 1.10.3", "squidpy 1.6.5", "anndata 0.10.9", "liana 1.5.1", "numpy 1.26.4", "scipy 1.14.1", "pandas 2.2.3", "scikit-learn 1.5.2", "statsmodels 0.15.0", "networkx 3.4.2"],
+      "missing_in_venv": ["torch", "torch_geometric", "xgboost", "lightgbm", "lifelines", "pytest (available in system python3, not .venv)"]
+    },
+    "google_colab_pro_cli": {
+      "installed": true,
+      "authenticated": true,
+      "auth_provider": "oauth2",
+      "active_sessions": 0,
+      "compute_units_balance": 235.25,
+      "usage_rate_per_hr": 0.0,
+      "gpu_allocated_in_milestone": false
+    },
+    "windows_workstation_rtx5060": {
+      "orca_paired": true,
+      "environment_name": "Windows",
+      "endpoint": "ws://100.93.190.113:6768",
+      "repo_path": "F:/Thesis",
+      "git_head": "f22b79a",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU (8,151 MiB total, 6,759 MiB free)",
+      "pytorch_cuda": "torch 2.11.0.dev20260208+cu128 (cuda=True)",
+      "available_agents": ["claude (18 models)", "codex (9 models)", "antigravity (8 models)", "dsh (5 models)"],
+      "status": "CONNECTED_AND_VERIFIED_20261227 (awaiting code/branch sync from Mac local uncommitted Phase 1/2 work before remote GPU dispatch)"
+    }
+  },
+  "agents": {
+    "antigravity": {
+      "role": "Principal Research Coordinator",
+      "cli_installed": true,
+      "cli_path": "/Users/basil/.local/bin/agy",
+      "orca_agent_id": "antigravity",
+      "terminal_handle": "term_be582ddc-4eb8-4319-88cb-b5882ffaf7f8",
+      "orca_session_id": "ba692f00-6af2-49e6-b55a-5dc108ab1999",
+      "active_model": "Gemini 4 Neon (High)",
+      "available_models": ["gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen", "gemini-4-argon", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.1-pro"],
+      "native_orchestration": "operational",
+      "auth_status": "verified (Orca host consumer account; active)",
+      "backup_coordinators": ["codex", "claude"]
+    },
+    "claude": {
+      "role": "Biostatistics and Computational Biology",
+      "cli_installed": true,
+      "cli_version": "2.1.358 (Claude Code)",
+      "cli_path": "/Users/basil/.local/bin/claude",
+      "orca_agent_id": "claude",
+      "terminal_handle": "term_513ef10b-80b2-4f41-9378-ef61595b3c25",
+      "orca_session_id": "d1800831-951d-4542-a19f-f941a97d96fb",
+      "available_models": ["claude-opus-5-6", "claude-fable-5-2", "claude-sonnet-5-6", "claude-haiku-5-5"],
+      "native_orchestration": "operational (verified both peer messaging and supervised worker-start --retry-of on claude-haiku-5-5)",
+      "auth_status": "verified live; note orca account list reports API-key billing (rate-limit telemetry unavailable via subscription endpoint); peer terminal noted automatic switch to Opus 5 after a [bio] safety banner",
+      "replacement_order_if_unavailable": ["codex", "copilot", "freebuff"]
+    },
+    "codex": {
+      "role": "Machine Learning and Research Engineering (Backup Coordinator #1)",
+      "cli_installed": true,
+      "cli_version": "codex-cli 0.180.0-alpha.5.1",
+      "cli_path": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+      "orca_agent_id": "codex",
+      "terminal_handle": "term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35",
+      "orca_session_id": "e6ec97b4-3aaf-453b-8a73-bfa1685631aa",
+      "active_model": "gpt-6.3-astra (medium)",
+      "available_models": ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna", "gpt-5.6-luna"],
+      "native_orchestration": "operational (verified peer messaging, supervised worker-start on gpt-6-luna, and clean worker-stop)",
+      "auth_status": "PAUSED_QUOTA_NEAR_EXHAUSTION (<1% 5h limit confirmed 2026-12-26 23:00; STOP CONFIRMED msg_a531aa8db326 on task_7666fcaee098; all prior deliverables G0/G0b/E3a/E1_GSE311609 preserved and verified; E3_REAL reassigned to Claude per Section 6)",
+      "replacement_order_if_unavailable": ["claude", "copilot", "freebuff"]
+    },
+    "copilot": {
+      "role": "Deep Learning and Spatial Graph Modeling",
+      "cli_installed": true,
+      "cli_version": "GitHub Copilot CLI 1.0.127",
+      "cli_path": "/Users/basil/.nvm/versions/node/v24.12.0/bin/copilot",
+      "orca_agent_id": "copilot",
+      "terminal_handle": "term_1289ed8d-edaa-476e-9257-9669d2bf5b4b",
+      "orca_session_id": "0caf2584-a33c-4b72-b194-cb4b184e398a",
+      "active_model": "Copilot Fusion -> gpt-6-luna",
+      "available_models": [],
+      "model_probe_note": "orca agent models returned error 'The provider did not return a model listing for this host and workspace'; live terminal session operational via Copilot Fusion.",
+      "native_orchestration": "operational for peer messaging and question/reply; programmatic --model listing unavailable via Orca probe",
+      "auth_status": "verified (gh auth basilll007; live Copilot CLI session active)",
+      "replacement_order_if_unavailable": ["codex", "claude", "freebuff"]
+    },
+    "freebuff": {
+      "role": "Independent Validation and Quality Assurance",
+      "cli_installed": true,
+      "cli_version": "0.2.39",
+      "cli_path": "/Users/basil/.nvm/versions/node/v24.12.0/bin/freebuff",
+      "orca_agent_id": "freebuff",
+      "terminal_handle": "term_7897f733-0fc4-412c-bf0a-acccd955b048",
+      "orca_session_id": null,
+      "active_model": "Nemotron 3.5 Lightning",
+      "available_models": [],
+      "native_orchestration": "PARTIAL (terminal integration only — NOT push-wakeable by Orca; `orca orchestration send` queues mail for manual pull via `orca orchestration check --terminal ...`, and `orca agent models` does not list freebuff as a supervised worker-start backend)",
+      "auth_status": "verified live terminal session; restricted to approved non-sensitive public project files only",
+      "replacement_order_if_unavailable": ["copilot", "codex", "claude"]
+    }
+  }
+}

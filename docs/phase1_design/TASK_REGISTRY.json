@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_118e4d098523",
+  "updated_at": "2026-12-26T22:26:00-05:00",
+  "coordinator": "antigravity (term_be582ddc-4eb8-4319-88cb-b5882ffaf7f8)",
+  "backup_coordinators": ["codex", "claude"],
+  "working_directory": "/Users/basil/Documents/Thesis-ccc",
+  "branch": "main",
+  "git_head": "f22b79a41358e17ab878cdfe7a2a61abe0507aa1",
+  "tasks": [
+    {
+      "task_id": "task_28c573e36258",
+      "short_id": "T1",
+      "scientific_objective": "Independent biostatistical audit of existing baseline & spatial null constraints, plus Phase 1 research design proposal for continuous (E, S) axes, mechanism-matched scale ladder, spatial nulls, power, and multiplicity.",
+      "assigned_agent": "claude (term_513ef10b-80b2-4f41-9378-ef61595b3c25)",
+      "status": "completed",
+      "dependencies": [],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": [
+        "FINDINGS.md",
+        "docs/PDAC_SUMMARY_v2.md",
+        "docs/PDAC_SUMMARY_v3.md",
+        "src/baseline/train_niche_baseline.py",
+        "results/baseline_20261226/metrics.csv"
+      ],
+      "expected_deliverables": [
+        "docs/phase1_design/claude_biostats_proposal.md"
+      ],
+      "acceptance_criteria": [
+        "Addresses all 8 Section-5 design questions",
+        "Includes quantitative audit of results/baseline_20261226/",
+        "Exclusive write scope respected; no tracked files modified; no training/GPU"
+      ],
+      "latest_verified_checkpoint": "Completion report msg_f28d070ff0d3 verified; permutation audit (p=0.126) independently reproduced by Antigravity (p=0.1392); all 8 questions verified in docs/phase1_design/claude_biostats_proposal.md.",
+      "remaining_work": "None for Milestone 1.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "agent": "claude",
+          "mode": "existing_live_terminal_handoff",
+          "message_id": "msg_303d1e1a6da3",
+          "outcome": "succeeded",
+          "notes": "Peer-coordinated with Codex (msg_049e7b067c16) and Copilot (msg_64c1c480dfea)."
+        }
+      ]
+    },
+    {
+      "task_id": "task_1091c799595a",
+      "short_id": "T2",
+      "scientific_objective": "Non-destructive dataset/repository audit, versioned data contract, feature dictionary, traditional ML baseline architecture, nested patient-grouped CV protocol, leakage register, and CPU compute plan.",
+      "assigned_agent": "codex (term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35)",
+      "status": "completed",
+      "dependencies": [],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": [
+        "src/pipeline.py",
+        "src/baseline/train_niche_baseline.py",
+        "src/baseline/schemas.py",
+        "results/pdac/",
+        "model_dev/results/phase1/folds.csv"
+      ],
+      "expected_deliverables": [
+        "docs/ml_baseline_02/audit.py",
+        "docs/ml_baseline_02/evidence.json",
+        "docs/ml_baseline_02/DATASET_AUDIT.md",
+        "docs/ml_baseline_02/DATA_CONTRACT.md",
+        "docs/ml_baseline_02/FEATURE_DICTIONARY.md",
+        "docs/ml_baseline_02/ML_EXPERIMENT_PLAN.md",
+        "docs/ml_baseline_02/CROSS_VALIDATION_PROTOCOL.md",
+        "docs/ml_baseline_02/DATA_LEAKAGE_RISK_REGISTER.md",
+        "docs/ml_baseline_02/COMPUTE_REQUIREMENTS.md",
+        "docs/ml_baseline_02/HANDOFF_CODEX.md"
+      ],
+      "acceptance_criteria": [
+        "Deterministic audit script executes cleanly without modifying raw/tracked files",
+        "Addresses all 8 Section-5 design questions with anti-circularity & leakage controls",
+        "Exclusive write scope under docs/ml_baseline_02/ respected; no model training"
+      ],
+      "latest_verified_checkpoint": "Completion report msg_7da31412ded1 verified; all 10 artifacts present and read; coordinator independently executed python3 -B docs/ml_baseline_02/audit.py with exit code 0 matching evidence.json.",
+      "remaining_work": "None for Milestone 1.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "agent": "codex",
+          "mode": "existing_live_terminal_handoff",
+          "message_id": "msg_e82cc52f0aa2",
+          "outcome": "succeeded",
+          "notes": "Initiated early leakage alert msg_740eaa6462cb; coordinated with Claude and Copilot."
+        }
+      ]
+    },
+    {
+      "task_id": "task_fc0c88567e00",
+      "short_id": "T3",
+      "scientific_objective": "Spatial graph construction design (contact vs secreted, 65 um sensitivity ladder), candidate GNN architecture ranking, fair ablations vs tabular/MLP/DeepSets/rewired graphs, stop rules, and GPU/CPU compute plan.",
+      "assigned_agent": "copilot (term_1289ed8d-edaa-476e-9257-9669d2bf5b4b)",
+      "status": "completed",
+      "dependencies": [],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": [
+        "model_dev/plans/",
+        "model_dev/results/",
+        "model_dev/reports/MODEL_REPORT_v2.md",
+        "docs/PROJECT_CONTEXT.md"
+      ],
+      "expected_deliverables": [
+        "docs/phase1_design/copilot_gnn_proposal.md"
+      ],
+      "acceptance_criteria": [
+        "Addresses all 8 Section-5 design questions",
+        "Confronts prior GraphSAGE vs XGBoost null result with explicit stop rule",
+        "Exclusive write scope respected; zero GPU/Colab allocation or dependency installs"
+      ],
+      "latest_verified_checkpoint": "Completion report msg_b392d7e3a9f2 and T2-alignment update msg_9e0ab541bbe5 verified; docs/phase1_design/copilot_gnn_proposal.md now explicitly aligns anchor-level vs node-level benchmarks, hashed anchor/support IDs, patient-weighted AUPRC, and exclusion of the molecularly selected 2,822 PCST nodes.",
+      "remaining_work": "None for Milestone 1.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "agent": "copilot",
+          "mode": "existing_live_terminal_handoff",
+          "message_id": "msg_158b2ee72fa9",
+          "outcome": "succeeded",
+          "notes": "Asked two clarifying scope questions (msg_bc12417fdc87, msg_c3f197b09a69), both answered via orca orchestration reply."
+        }
+      ]
+    },
+    {
+      "task_id": "task_1c45abaebdac",
+      "short_id": "T4",
+      "scientific_objective": "Independent scientific QA, reproducibility checklist, statistical/ML/DL audits, experimental risk register, and simulated peer review on non-sensitive approved repository artifacts.",
+      "assigned_agent": "freebuff (term_7897f733-0fc4-412c-bf0a-acccd955b048)",
+      "status": "completed",
+      "dependencies": [],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": [
+        "research/research_audit.md",
+        "publication/audit/",
+        "publication/reviews/",
+        "FINDINGS.md"
+      ],
+      "expected_deliverables": [
+        "publication/reviews/INDEPENDENT_SCIENTIFIC_REVIEW.md",
+        "publication/reviews/REPRODUCIBILITY_CHECKLIST.md",
+        "publication/reviews/STATISTICAL_AUDIT.md",
+        "publication/reviews/ML_AUDIT.md",
+        "publication/reviews/DEEP_LEARNING_AUDIT.md",
+        "publication/reviews/NOVELTY_ASSESSMENT.md",
+        "publication/reviews/EXPERIMENTAL_RISK_REGISTER.md",
+        "publication/reviews/SIMULATED_PEER_REVIEW.md",
+        "publication/reviews/HANDOFF_FREEBUFF.md"
+      ],
+      "acceptance_criteria": [
+        "Strictly non-sensitive public repo files only",
+        "No tracked files silently modified",
+        "Coordinator independent inspection and verification of findings"
+      ],
+      "latest_verified_checkpoint": "All 9 review files created under publication/reviews/ and inspected by Antigravity. Coordinator QA caught factual conflation in EXPERIMENTAL_RISK_REGISTER.md (MR-3/MR-9/LR-7 erroneously listed 960 genes for Breast panel instead of 280 Breast Xenium vs 960 PDAC CosMx); logged in DECISION_LOG.md D08 and VALIDATION_REPORT.md.",
+      "remaining_work": "None for Milestone 1.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "agent": "freebuff",
+          "mode": "terminal_integration_pull_only",
+          "message_id": "msg_5ec08a44cc5f",
+          "outcome": "succeeded_with_orchestration_caveat",
+          "notes": "Orca queued msg_5ec08a44cc5f without push-wake (Freebuff terminal integration is pull-only); agent completed its independent 9-file audit in publication/reviews/ without colliding with any other agent."
+        }
+      ]
+    },
+    {
+      "task_id": "task_9edfa40665e9",
+      "short_id": "T5",
+      "scientific_objective": "Harmless two-stage supervised worker handoff and recovery drill verifying checkpoint preservation, clean worker-stop fencing, and Orca --retry-of reassignment across providers (Codex -> Claude).",
+      "assigned_agent": "codex (Stage 1) -> claude (Stage 2 replacement)",
+      "status": "completed",
+      "dependencies": [],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": [
+        "results/baseline_lr_ranked.csv"
+      ],
+      "expected_deliverables": [
+        "docs/phase1_design/handoff_drill_checkpoint.json"
+      ],
+      "acceptance_criteria": [
+        "Stage 1 worker writes verified SHA-256 and row count checkpoint and pauses",
+        "Coordinator fences and stops Stage 1 worker with confirmed exited liveness",
+        "Stage 2 replacement started via worker-start --task <id> --retry-of <dispatch_1> --agent claude",
+        "Stage 2 preserves Stage 1 keys, independently verifies exact match, and settles via worker_done"
+      ],
+      "latest_verified_checkpoint": "Child task task_699c99036651 completed via ctx_d55b8dd8cd92 (Codex gpt-6-luna, stopped & exited) -> ctx_33bf8086fd33 (Claude claude-haiku-5-5, worker_done msg_40d45be15fd2, verified_match=true). Both drill terminals released cleanly.",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "child_task_id": "task_699c99036651",
+          "dispatch_id": "ctx_d55b8dd8cd92",
+          "agent": "codex/gpt-6-luna",
+          "outcome": "stopped_by_coordinator_at_stage1_checkpoint",
+          "stop_receipt": "processAction=closed_agent_terminal, ptyKilled=true, liveness=exited"
+        },
+        {
+          "attempt": 2,
+          "child_task_id": "task_699c99036651",
+          "dispatch_id": "ctx_33bf8086fd33",
+          "retry_of": "ctx_d55b8dd8cd92",
+          "agent": "claude/claude-haiku-5-5",
+          "outcome": "succeeded",
+          "completion_message_id": "msg_40d45be15fd2",
+          "verified_sha256": "12f6052452fd8876168286e268dd2e74ec452ce85adc0846cdf05c0ec8a99451",
+          "verified_data_rows": 22
+        }
+      ]
+    },
+    {
+      "task_id": "task_0b3bb5f08a66",
+      "short_id": "G0",
+      "scientific_objective": "Phase 1 data intake, SHA-256 verification, and Hypothesis 1 detectability/NOT_TESTABLE stratification.",
+      "assigned_agent": "codex (term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35)",
+      "status": "completed",
+      "dependencies": ["task_1091c799595a"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["data/raw/10x_xenium_breast/", "results/pdac/phase3/"],
+      "expected_deliverables": [
+        "src/phase1/g0_intake_and_detectability.py",
+        "tests/test_phase1_g0.py",
+        "results/phase1_g0/h1_not_testable_stratification.csv"
+      ],
+      "acceptance_criteria": ["8/8 unit tests pass", "All 45/45 QA checks pass"],
+      "latest_verified_checkpoint": "8/8 unittest + pytest pass; 45/45 QA pass.",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_71a04946de63",
+      "short_id": "E1",
+      "scientific_objective": "Pre-registered analysis plan, continuous (E, S) axes, H1 power/MDE curves, and 13-tumour one-section sensitivity.",
+      "assigned_agent": "claude (term_513ef10b-80b2-4f41-9378-ef61595b3c25)",
+      "status": "completed",
+      "dependencies": ["task_0b3bb5f08a66"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["results/phase1_g0/", "results/pdac/v3_phase1/"],
+      "expected_deliverables": [
+        "docs/phase1_design/PRE_REGISTERED_ANALYSIS_PLAN.md",
+        "src/phase1/e1_continuous_es_and_power.py",
+        "results/phase1_e1/e1_independence_and_summary.json"
+      ],
+      "acceptance_criteria": ["Pre-registration locked with Amendments 1-2", "45/45 QA checks pass"],
+      "latest_verified_checkpoint": "All 5 QA defects resolved and verified 45/45 PASS.",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_9076e723ae62",
+      "short_id": "E2",
+      "scientific_objective": "Scale-ladder graph topology sensitivity, Breast L-R scale-ladder null verdicts, PDAC consolidated verdicts, and ROI biological cell graphs.",
+      "assigned_agent": "copilot (term_1289ed8d-edaa-476e-9257-9669d2bf5b4b)",
+      "status": "completed",
+      "dependencies": ["task_0b3bb5f08a66"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["data/raw/10x_xenium_breast/", "results/pdac/"],
+      "expected_deliverables": [
+        "src/phase1/e2_scale_ladder_lr_and_graphs.py",
+        "results/phase1_e2/e2_breast_lr_scale_ladder_verdicts.csv",
+        "results/phase1_e2/e2_roi_biological_graphs.json"
+      ],
+      "acceptance_criteria": ["All 8 scales evaluated", "45/45 QA checks pass"],
+      "latest_verified_checkpoint": "Verified 45/45 PASS and rendered in Fig 2, Fig 4, Fig 5.",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_815d6b005ae7",
+      "short_id": "QA1",
+      "scientific_objective": "Independent automated Phase 1 QA verification (reassigned from Freebuff due to single-session lock).",
+      "assigned_agent": "codex (term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35)",
+      "status": "completed",
+      "dependencies": ["task_0b3bb5f08a66", "task_71a04946de63", "task_9076e723ae62"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["results/phase1_g0/", "results/phase1_e1/", "results/phase1_e2/"],
+      "expected_deliverables": [
+        "src/phase1/qa_verify_phase1.py",
+        "docs/phase1_design/freebuff_qa/PHASE1_QA_REPORT.md"
+      ],
+      "acceptance_criteria": ["0 FAIL, 0 PENDING across all checks"],
+      "latest_verified_checkpoint": "45/45 PASS verified independently by coordinator.",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "agent": "freebuff",
+          "dispatch_id": "ctx_5687b35f2b63",
+          "outcome": "stopped_single_session_account_lock",
+          "notes": "Reassigned to Codex per Section 6 replacement order."
+        }
+      ]
+    },
+    {
+      "task_id": "task_a03391997f18",
+      "short_id": "E1b",
+      "scientific_objective": "Upgrade E1 for memory-safe (backed='r') full 16-section / 13-tumour PDAC (E, S), orthogonal is_immune_desert, density-adjusted S_resid, strict pre-transform S masking, and 13-tumour cluster bootstrap.",
+      "assigned_agent": "claude (term_513ef10b-80b2-4f41-9378-ef61595b3c25)",
+      "status": "completed",
+      "dependencies": ["task_71a04946de63"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["src/phase1/e1_continuous_es_and_power.py"],
+      "expected_deliverables": [
+        "src/phase1/e1_continuous_es_and_power.py",
+        "src/phase1/test_e1b_synthetic.py"
+      ],
+      "acceptance_criteria": ["All synthetic checks pass", "45/45 existing QA invariants preserved"],
+      "latest_verified_checkpoint": "Coordinator independently verified 23/23 synthetic checks PASS + 45/45 existing QA PASS.",
+      "remaining_work": "Run on real raw_meta_data_final.h5ad once dropped on disk.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_a4c382c57941",
+      "short_id": "E3a",
+      "scientific_objective": "Build and unit-test Stage E3 traditional ML baseline ladder (constant, technical, ridge, elastic, RF, HistGB) with nested patient-grouped CV, pre-transform masking, and paired 2,000-draw patient bootstrap.",
+      "assigned_agent": "codex (term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35)",
+      "status": "completed",
+      "dependencies": ["task_815d6b005ae7"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["src/baseline/schemas.py"],
+      "expected_deliverables": [
+        "src/phase1/e3_traditional_ml_baselines.py",
+        "tests/test_phase1_e3.py"
+      ],
+      "acceptance_criteria": ["All unit tests pass in venv unittest and pytest", "Synthetic only, zero real-tissue execution"],
+      "latest_verified_checkpoint": "Coordinator independently verified 11/11 unittest + 11/11 pytest PASS.",
+      "remaining_work": "Run on real multi-patient PDAC/Breast anchor tables once h5ad/GSE311609 lands.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_0987f3432519",
+      "short_id": "E4a",
+      "scientific_objective": "Build and unit-test Stage E4 graph memory/VRAM profiler (8 scales), degree+distance-stratified within-section rewiring, and paired patient-bootstrap stop-rule evaluator.",
+      "assigned_agent": "copilot (term_1289ed8d-edaa-476e-9257-9669d2bf5b4b)",
+      "status": "completed",
+      "dependencies": ["task_815d6b005ae7"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["docs/phase1_design/copilot_gnn_proposal.md"],
+      "expected_deliverables": [
+        "src/phase1/e4_spatial_ablation_contract.py",
+        "tests/test_phase1_e4.py"
+      ],
+      "acceptance_criteria": ["All unit tests pass in venv unittest and pytest", "Zero GNN training or GPU usage"],
+      "latest_verified_checkpoint": "Coordinator independently verified 8/8 unittest + 8/8 pytest PASS.",
+      "remaining_work": "Evaluate E4 stop rule after E3 produces real multi-patient OOF predictions.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_47c8d780eda3",
+      "short_id": "E1c",
+      "scientific_objective": "Full 16-section / 13-tumour PDAC (E, S, S_resid) + Protein IF audit on verified raw_meta_data_final.h5ad.",
+      "assigned_agent": "claude (term_513ef10b-80b2-4f41-9378-ef61595b3c25)",
+      "status": "completed",
+      "dependencies": ["task_a03391997f18"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["data/pdac/mendeley_pdac_smi/raw_meta_data_final.h5ad", "model_dev/results/phase1/folds.csv"],
+      "expected_deliverables": ["results/phase1_e1/e1_pdac_full_16sec_es_anchors.csv.gz", "results/phase1_e1/e1_pdac_full_13tumour_summary.json"],
+      "acceptance_criteria": ["16 sections / 13 tumours verified", "23/23 real-schema synthetic tests pass"],
+      "latest_verified_checkpoint": "Completed & verified (118,073 anchors; 10/118,073=0.0085% testable at 65um all in tumour 011; 23/23 tests pass).",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_64a468da90c6",
+      "short_id": "E1d",
+      "scientific_objective": "Mechanistic 4-hypothesis dissection of PDAC Mean.CD3 < 1.0x paradox and -a/-b slide-arm batch effect.",
+      "assigned_agent": "claude (term_513ef10b-80b2-4f41-9378-ef61595b3c25)",
+      "status": "completed",
+      "dependencies": ["task_47c8d780eda3"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["data/pdac/mendeley_pdac_smi/raw_meta_data_final.h5ad"],
+      "expected_deliverables": ["src/phase1/e1d_protein_if_audit.py", "results/phase1_e1/e1d_pdac_protein_if_summary.json"],
+      "acceptance_criteria": ["Dissects H-A..H-D and consensus T-cell testability"],
+      "latest_verified_checkpoint": "Completed & verified: neutrophil autofluorescence (14/16 sections) explains CD3 paradox; 73.88% T cells CD3 RNA+; -a/-b slide-arm 1.65-1.72x area batch confirmed.",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_9a5a06a73e0b",
+      "short_id": "G0b",
+      "scientific_objective": "Download and H1 detectability audit of GSE311609 17-patient Breast Xenium cohort (19 sections, 315.09 MB).",
+      "assigned_agent": "codex (term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35)",
+      "status": "completed",
+      "dependencies": ["task_0b3bb5f08a66"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["NCBI GEO GSE311609"],
+      "expected_deliverables": ["data/raw/gse311609_breast_xenium/MANIFEST_SHA256.json", "results/phase1_g0_gse311609/G0b_SUMMARY.json"],
+      "acceptance_criteria": ["76/76 verified files", "6/6 unit tests pass"],
+      "latest_verified_checkpoint": "Completed & verified (1,749,131 cells, 17 patients, PDCD1 >=1% in 0/17 patients; 6/6 unittest + pytest pass).",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_c958a5f33a78",
+      "short_id": "E1_GSE311609",
+      "scientific_objective": "17-patient Breast Xenium continuous (E, S, S_resid) + 17-patient cluster bootstrap + scale-ladder L-R spatial null audit.",
+      "assigned_agent": "codex (term_8f7aa03a-9ee2-4014-a09f-05ad23b1ec35)",
+      "status": "completed",
+      "dependencies": ["task_9a5a06a73e0b"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["data/raw/gse311609_breast_xenium/"],
+      "expected_deliverables": ["results/phase1_gse311609/e1_gse311609_17patient_summary.json", "results/phase1_gse311609/e2_gse311609_lr_patient_verdicts.csv"],
+      "acceptance_criteria": ["8/8 unit tests pass", "Strict patient-level clustering (17 patients)"],
+      "latest_verified_checkpoint": "Completed & verified (67,891 non-edge testable anchors at 65um across 16 patients; equal-patient E~S_resid=-0.1017 [-0.1860,-0.0227] vs pooled +0.0054; 5/816 SUPPORTED all PTN-SDC4 in B12 only; 8/8 unittest + pytest pass).",
+      "remaining_work": "None.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_dc8c0b797a1e",
+      "short_id": "E4b",
+      "scientific_objective": "Profile real 16-section PDAC CosMx spatial graphs across 8 scales (section-global vs FOV-partitioned, VRAM/RAM budgets).",
+      "assigned_agent": "copilot (term_1289ed8d-edaa-476e-9257-9669d2bf5b4b)",
+      "status": "in_progress",
+      "dependencies": ["task_0987f3432519"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["data/pdac/mendeley_pdac_smi/raw_meta_data_final.h5ad"],
+      "expected_deliverables": ["src/phase1/e4_profile_pdac_graphs.py", "results/phase1_e4/e4_pdac_16sec_graph_memory_profile.csv"],
+      "acceptance_criteria": ["All 16 sections x 8 scales profiled CPU-only", "8/8 E4 tests preserved"],
+      "latest_verified_checkpoint": "Script written (e4_profile_pdac_graphs.py) and running on CPU background shell.",
+      "remaining_work": "Complete profiling run and emit CSV/JSON summary.",
+      "attempts_and_failure_history": []
+    },
+    {
+      "task_id": "task_7666fcaee098",
+      "short_id": "E3_REAL",
+      "scientific_objective": "Run multi-patient Traditional ML Baselines (GSE311609 Breast + PDAC CosMx, strictly separate) + non-spatial vs spatial contrast for E4 stop rule + 1-line QA fix.",
+      "assigned_agent": "claude (term_513ef10b-80b2-4f41-9378-ef61595b3c25) [REASSIGNED FROM CODEX]",
+      "status": "in_progress",
+      "dependencies": ["task_a4c382c57941", "task_47c8d780eda3", "task_c958a5f33a78"],
+      "working_directory": "/Users/basil/Documents/Thesis-ccc",
+      "branch": "main",
+      "required_input_artifacts": ["src/phase1/e3_traditional_ml_baselines.py", "results/phase1_gse311609/", "results/phase1_e1/", "data/pdac/mendeley_pdac_smi/raw_meta_data_final.h5ad"],
+      "expected_deliverables": ["src/phase1/run_e3_real_cohorts.py", "results/phase1_e3/gse311609_breast/", "results/phase1_e3/pdac_cosmx/"],
+      "acceptance_criteria": ["Strictly separate cohorts", "Zero leakage pre-transform masking", "Slide-arm (-a/-b) included in PDAC technical control", "45/45 qa_verify_phase1.py PASS"],
+      "latest_verified_checkpoint": "Cleanly reassigned from Codex (<1% 5h usage limit, STOP CONFIRMED msg_a531aa8db326, 0 edits made) to Claude (msg_a5c93a6729d1).",
+      "remaining_work": "Execute E3_REAL across both cohorts and update stale QA assertion.",
+      "attempts_and_failure_history": [
+        {
+          "attempt": 1,
+          "agent": "codex",
+          "message_id": "msg_2281e27cf54a",
+          "outcome": "stopped_quota_near_exhaustion",
+          "notes": "User alerted OpenAI/ChatGPT 5h limit (<1% left). Coordinator issued STOP (msg_a47069a9512d); Codex confirmed STOP (msg_a531aa8db326) with 0 edits/runs. All prior Codex deliverables preserved; task handed off to preferred replacement #1 (Claude, msg_a5c93a6729d1)."
+        }
+      ]
+    }
+  ]
+}
